@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ckdt_c1_01",
+    "question": "Trong chất bán dẫn loại N (Silicon pha tạp Photpho), hạt tải điện đa số là gì?",
+    "image": null,
+    "code": null,
+    "options": ["Lỗ trống (Hole)", "Electron tự do", "Ion dương", "Ion âm"],
+    "answer": 1,
+    "explanation": "Bán dẫn loại N được pha tạp nguyên tố nhóm V (như P, As), tạo ra nhiều electron tự do nên electron là hạt tải đa số."
+  },
+  {
+    "id": "ckdt_c1_02",
+    "question": "Điện áp mở ngưỡng $V_\\gamma$ của Diode Silicon (Si) thông thường xấp xỉ bằng bao nhiêu?",
+    "image": null,
+    "code": null,
+    "options": ["0.3 V", "0.7 V", "1.2 V", "5.0 V"],
+    "answer": 1,
+    "explanation": "Diode làm từ Silicon có điện áp ngưỡng $V_\\gamma \\approx 0.7\\text{ V}$ (với Germanium là $0.3\\text{ V}$)."
+  }
+]

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Tập Cơ Sở Ngành</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Thư viện hiển thị công thức toán học (KaTeX) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Thư viện tô màu code C++ (Highlight.js) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+  <!-- Thanh điều hướng trên cùng -->
+  <header class="navbar">
+    <div class="nav-brand" id="btn-home">📚 StudyQuiz</div>
+    <div class="nav-actions">
+      <input type="text" id="search-input" placeholder="Tìm kiếm môn học..." autocomplete="off">
+      <button id="btn-theme" title="Đổi giao diện Sáng/Tối">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. TRANG CHỦ: Danh sách môn học -->
+    <section id="view-home" class="view">
+      <h2>Các môn học</h2>
+      <div id="subject-grid" class="subject-grid"></div>
+    </section>
+
+    <!-- 2. TRANG MÔN HỌC: Chọn chương & Chế độ làm bài -->
+    <section id="view-subject" class="view hidden">
+      <button class="btn-back" id="btn-back-home">← Quay lại Trang chủ</button>
+      <h2 id="subject-title">Tên môn học</h2>
+      <p id="subject-desc" class="subtitle"></p>
+
+      <div class="settings-box">
+        <div class="setting-group">
+          <label><strong>Chế độ làm bài:</strong></label>
+          <div class="radio-group">
+            <label><input type="radio" name="quiz-mode" value="chill" checked> Ôn luyện chill (vừa làm vừa sửa)</label>
+            <label><input type="radio" name="quiz-mode" value="exam"> Thi thử (làm xong mới chấm)</label>
+          </div>
+        </div>
+        <div class="setting-group checkboxes">
+          <label><input type="checkbox" id="opt-shuffle-q" checked> Trộn câu hỏi</label>
+          <label><input type="checkbox" id="opt-shuffle-a"> Trộn đáp án</label>
+        </div>
+      </div>
+
+      <h3>Chọn chương để bắt đầu</h3>
+      <div id="chapter-list" class="chapter-list"></div>
+    </section>
+
+    <!-- 3. TRANG LÀM BÀI TRẮC NGHIỆM -->
+    <section id="view-quiz" class="view hidden">
+      <div class="quiz-header">
+        <button class="btn-back" id="btn-back-subject">← Thoát</button>
+        <div id="quiz-info" class="quiz-info">Chương 1</div>
+        <div class="timer-box">
+          <span id="timer-display">00:00</span>
+          <button id="btn-timer-toggle" class="btn-small">Bắt đầu</button>
+          <button id="btn-timer-reset" class="btn-small" title="Đặt lại về 0">↺</button>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <!-- Khu vực câu hỏi chính -->
+        <div class="quiz-main">
+          <div class="question-meta">
+            <span id="question-counter">Câu 1 / 10</span>
+            <button id="btn-flag" class="btn-small">🚩 Đánh dấu</button>
+          </div>
+
+          <div id="question-text" class="question-text"></div>
+          <img id="question-image" class="question-image hidden" alt="Hình minh họa">
+          <pre id="question-code-wrap" class="hidden"><code id="question-code" class="language-cpp"></code></pre>
+
+          <div id="options-list" class="options-list"></div>
+
+          <div id="explanation-box" class="explanation-box hidden">
+            <strong>Giải thích:</strong>
+            <div id="explanation-text"></div>
+          </div>
+
+          <div class="quiz-nav">
+            <button id="btn-prev" class="btn-secondary">← Câu trước</button>
+            <button id="btn-next" class="btn-primary">Câu tiếp →</button>
+            <button id="btn-submit" class="btn-success hidden">Nộp bài</button>
+          </div>
+        </div>
+
+        <!-- Bảng số thứ tự câu hỏi -->
+        <aside class="quiz-sidebar">
+          <h4>Danh sách câu hỏi</h4>
+          <div id="question-palette" class="question-palette"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. TRANG KẾT QUẢ -->
+    <section id="view-result" class="view hidden">
+      <div class="result-card">
+        <h2>Kết quả làm bài</h2>
+        <div id="result-score" class="result-score">0 / 0</div>
+        <p id="result-time" class="subtitle"></p>
+        <div class="result-actions">
+          <button id="btn-retry-wrong" class="btn-primary hidden">Làm lại các câu sai</button>
+          <button id="btn-review-all" class="btn-secondary">Xem lại bài làm</button>
+          <button id="btn-result-back" class="btn-secondary">Về danh sách chương</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

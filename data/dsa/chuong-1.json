@@ -1,0 +1,20 @@
+[
+  {
+    "id": "dsa_c1_01",
+    "question": "Độ phức tạp thời gian của đoạn code C++ sau là bao nhiêu?",
+    "image": null,
+    "code": "for (int i = 1; i < n; i *= 2) {\n    cout << i << endl;\n}",
+    "options": ["$O(1)$", "$O(\\log n)$", "$O(n)$", "$O(n \\log n)$"],
+    "answer": 1,
+    "explanation": "Biến $i$ tăng gấp đôi sau mỗi vòng lặp ($1, 2, 4, 8, ...$), nên số lần lặp xấp xỉ $\\log_2(n)$."
+  },
+  {
+    "id": "dsa_c1_02",
+    "question": "Cấu trúc dữ liệu nào hoạt động theo nguyên tắc LIFO (Vào sau ra trước)?",
+    "image": null,
+    "code": null,
+    "options": ["Queue (Hàng đợi)", "Stack (Ngăn xếp)", "Linked List", "Binary Tree"],
+    "answer": 1,
+    "explanation": "Stack (Ngăn xếp) hoạt động theo cơ chế Last-In, First-Out (LIFO)."
+  }
+]

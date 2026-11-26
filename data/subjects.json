@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ckdt",
+    "name": "Cấu kiện điện tử",
+    "description": "Chất bán dẫn, Diode, BJT, MOSFET và mạch khuếch đại",
+    "chapters": [
+      {
+        "id": "c1",
+        "title": "Chương 1: Chất bán dẫn & Diode",
+        "file": "data/ckdt/chuong-1.json"
+      }
+    ]
+  },
+  {
+    "id": "dsa",
+    "name": "Cấu trúc dữ liệu & Giải thuật",
+    "description": "Độ phức tạp, Danh sách liên kết, Stack, Queue, Tree, Graph",
+    "chapters": [
+      {
+        "id": "c1",
+        "title": "Chương 1: Phân tích thuật toán",
+        "file": "data/dsa/chuong-1.json"
+      }
+    ]
+  }
+]
