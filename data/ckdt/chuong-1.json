@@ -1,20 +1,1032 @@
 [
   {
     "id": "ckdt_c1_01",
-    "question": "Trong chất bán dẫn loại N (Silicon pha tạp Photpho), hạt tải điện đa số là gì?",
+    "question": "Diode bán dẫn có nội trở rất cao khi phân cực thuận.",
     "image": null,
     "code": null,
-    "options": ["Lỗ trống (Hole)", "Electron tự do", "Ion dương", "Ion âm"],
+    "options": ["Đúng", "Sai"],
     "answer": 1,
-    "explanation": "Bán dẫn loại N được pha tạp nguyên tố nhóm V (như P, As), tạo ra nhiều electron tự do nên electron là hạt tải đa số."
+    "explanation": "Khi phân cực thuận, vùng nghèo thu hẹp nên diode dẫn điện tốt và có nội trở rất nhỏ."
   },
   {
     "id": "ckdt_c1_02",
-    "question": "Điện áp mở ngưỡng $V_\\gamma$ của Diode Silicon (Si) thông thường xấp xỉ bằng bao nhiêu?",
+    "question": "Diode bán dẫn không có cực tính.",
     "image": null,
     "code": null,
-    "options": ["0.3 V", "0.7 V", "1.2 V", "5.0 V"],
+    "options": ["Đúng", "Sai"],
     "answer": 1,
-    "explanation": "Diode làm từ Silicon có điện áp ngưỡng $V_\\gamma \\approx 0.7\\text{ V}$ (với Germanium là $0.3\\text{ V}$)."
+    "explanation": "Diode là linh kiện có cực tính gồm 2 cực là Anode (P) và Cathode (N)."
+  },
+  {
+    "id": "ckdt_c1_03",
+    "question": "Diode bán dẫn được chế tạo từ các chất bán dẫn tạp chất.",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Diode được tạo thành từ việc ghép tiếp xúc giữa bán dẫn tạp chất loại P và loại N."
+  },
+  {
+    "id": "ckdt_c1_04",
+    "question": "Phương trình dùng để tính công suất tỏa ra trên Diode là:",
+    "image": null,
+    "code": null,
+    "options": ["Sai hết", "$P_d = U_d \\times I_d$", "$P_d = U_d \\times R_d$", "$P_d = U_d^2 \\times I_d$"],
+    "answer": 1,
+    "explanation": "Công suất tiêu thụ (tỏa nhiệt) trên diode bằng tích điện áp rơi trên diode và dòng điện chạy qua nó: $P_d = U_d \\times I_d$."
+  },
+  {
+    "id": "ckdt_c1_05",
+    "question": "Tại sao lại có hiện tượng nghèo hạt dẫn tại vùng tiếp giáp?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Lỗi trong quá trình sản xuất",
+      "Các phương án đưa ra đều sai",
+      "Do dòng trôi của các hạt dẫn trong điện trường",
+      "Sự khuếch tán của hạt dẫn đa số cho phép sự tái hợp xảy ra khá triệt để tại vùng tiếp giáp"
+    ],
+    "answer": 3,
+    "explanation": "Hạt dẫn đa số khuếch tán sang miền đối diện và tái hợp với nhau, để lại các ion cố định tạo nên vùng nghèo hạt dẫn tự do."
+  },
+  {
+    "id": "ckdt_c1_06",
+    "question": "Diode sẽ KHÔNG bị hỏng bởi nguyên nhân nào trong số đây?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Điện áp giữa hai đầu diode quá lớn",
+      "Tần số của dòng điện chạy qua diode quá lớn",
+      "Dòng điện chạy qua diode quá lớn",
+      "Sai hết"
+    ],
+    "answer": 1,
+    "explanation": "Tần số quá lớn chỉ làm giảm hiệu quả hoạt động (do điện dung tiếp giáp) chứ không gây đánh thủng hay cháy hỏng diode như quá áp hoặc quá dòng."
+  },
+  {
+    "id": "ckdt_c1_07",
+    "question": "Những dòng điện nào sẽ xuất hiện khi hai khối bán dẫn loại N và P ghép tiếp xúc với nhau?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Dòng trôi của hạt dẫn và ion",
+      "Dòng điện tử tự do và điện tử hóa trị",
+      "Dòng trôi và dòng khuếch tán của cả điện tử lẫn lỗ trống",
+      "Dòng khuếch tán của lỗ trống và dòng trôi của điện tử"
+    ],
+    "answer": 2,
+    "explanation": "Tại tiếp giáp PN luôn tồn tại đồng thời dòng khuếch tán (của hạt đa số) và dòng trôi (của hạt thiểu số) đối với cả electron và lỗ trống."
+  },
+  {
+    "id": "ckdt_c1_08",
+    "question": "Trong bán dẫn loại N, hạt dẫn đa số là gì?",
+    "image": null,
+    "code": null,
+    "options": ["Điện tử", "Ion dương", "Không có hạt dẫn nào là đa số", "Lỗ trống"],
+    "answer": 0,
+    "explanation": "Bán dẫn loại N được pha tạp nguyên tố nhóm V nên có rất nhiều điện tử tự do (hạt dẫn đa số)."
+  },
+  {
+    "id": "ckdt_c1_09",
+    "question": "Ý nào dưới đây là giải thích đúng nhất về nội trở xoay chiều của diode?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Là lượng biến thiên nội trở của diode khi làm việc với tín hiệu xoay chiều",
+      "Là nội trở của diode khi có điện áp đặt vào hai đầu diode",
+      "Là lượng biến thiên nội trở của diode khi diode chuyển từ phân cực thuận sang ngược",
+      "Là lượng biến thiên nội trở của diode theo thời gian"
+    ],
+    "answer": 0,
+    "explanation": "Nội trở xoay chiều (nội trở động) $r_d = \\frac{dU_d}{dI_d}$ đặc trưng cho trở kháng của diode đối với sự biến thiên của tín hiệu xoay chiều biên độ nhỏ."
+  },
+  {
+    "id": "ckdt_c1_10",
+    "question": "Trong mạch chỉnh lưu một nửa chu kỳ bằng diode lý tưởng, khi diode ở trạng thái phân cực ngược, dòng qua tải là:",
+    "image": null,
+    "code": null,
+    "options": ["Đạt max", "$< 0$", "$> 0$", "$= 0$"],
+    "answer": 3,
+    "explanation": "Diode lý tưởng khi phân cực ngược hoạt động như một khóa hở mạch nên dòng điện qua tải bằng $0$."
+  },
+  {
+    "id": "ckdt_c1_11",
+    "question": "Tên ba mô hình tương đương tần số thấp của diode là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Lý tưởng, tuyến tính hóa từng đoạn đơn giản, tuyến tính hóa từng đoạn (đầy đủ)",
+      "Lý tưởng, tuyến tính hóa từng đoạn đơn giản, tuyến tính hóa nhiều đoạn (phức tạp)",
+      "Lý tưởng, gần lý tưởng, thực tế",
+      "Lý tưởng, phi tuyến hóa từng đoạn đơn giản, phi tuyến hóa từng đoạn (đầy đủ)"
+    ],
+    "answer": 0,
+    "explanation": "Ba mô hình tần số thấp chuẩn của diode gồm: Lý tưởng, Tuyến tính hóa từng đoạn đơn giản (có $U_{d0}$), và Tuyến tính hóa từng đoạn đầy đủ (có $U_{d0}$ và $r_d$)."
+  },
+  {
+    "id": "ckdt_c1_12",
+    "question": "Với diode, sơ đồ tuyến tính hóa từng đoạn đơn giản và tuyến tính hóa từng đoạn (đầy đủ) khác nhau chỗ nào?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Nội trở $r_d$",
+      "Điện áp mở $U_{d0}$ và dung kháng khuếch tán (điện dung của tiếp giáp)",
+      "Điện áp mở $U_{d0}$",
+      "Nội trở $r_d$ và điện áp mở $U_{d0}$"
+    ],
+    "answer": 0,
+    "explanation": "Cả hai mô hình đều xét đến điện áp mở $U_{d0}$, nhưng mô hình đầy đủ xét thêm nội trở thuận $r_d$."
+  },
+  {
+    "id": "ckdt_c1_13",
+    "question": "Chức năng chính của diode Zener là:",
+    "image": null,
+    "code": null,
+    "options": ["Ổn dòng", "Ổn áp", "Chỉnh lưu", "Nhân áp"],
+    "answer": 1,
+    "explanation": "Diode Zener được thiết kế để làm việc ở vùng đánh thủng ngược nhằm ổn định điện áp (ổn áp)."
+  },
+  {
+    "id": "ckdt_c1_14",
+    "question": "Một tiếp xúc PN đang được phân cực ngược. Điện dung của tiếp xúc sẽ giảm khi:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Điện áp ngược tăng lên",
+      "Điện áp ngược giảm đi",
+      "Ngừng phân cực cho tiếp xúc",
+      "Các phương án đưa ra đều sai"
+    ],
+    "answer": 0,
+    "explanation": "Khi điện áp ngược tăng, bề rộng vùng nghèo $d$ tăng lên, làm điện dung tiếp giáp $C = \\frac{\\varepsilon S}{d}$ giảm đi."
+  },
+  {
+    "id": "ckdt_c1_15",
+    "question": "Điện thế nhiệt $U_T$ tại nhiệt độ $55^\\circ\\text{C}$ có giá trị xấp xỉ:",
+    "image": null,
+    "code": null,
+    "options": ["$28.3\\text{ mV}$", "$25\\text{ mV}$", "$26.1\\text{ mV}$", "$29.9\\text{ mV}$"],
+    "answer": 0,
+    "explanation": "Ta có $U_T = \\frac{kT}{q} = \\frac{1.38 \\times 10^{-23} \\times (273.15 + 55)}{1.6 \\times 10^{-19}} \\approx 28.3\\text{ mV}$."
+  },
+  {
+    "id": "ckdt_c1_16",
+    "question": "Số lượng diode tối thiểu trong một mạch chỉnh lưu cầu là:",
+    "image": null,
+    "code": null,
+    "options": ["1", "2", "3", "4"],
+    "answer": 3,
+    "explanation": "Mạch chỉnh lưu cầu tiêu chuẩn sử dụng 4 diode mắc theo sơ đồ cầu."
+  },
+  {
+    "id": "ckdt_c1_17",
+    "question": "Ứng dụng nào dưới đây KHÔNG phải ứng dụng đặc trưng của diode?",
+    "image": null,
+    "code": null,
+    "options": ["Khuếch đại tín hiệu", "Chỉnh lưu nửa chu kỳ", "Hạn mức điện áp", "Chỉnh lưu cả chu kỳ"],
+    "answer": 0,
+    "explanation": "Diode không có khả năng khuếch đại tín hiệu (đó là chức năng của Transistor BJT, FET hoặc Op-Amp)."
+  },
+  {
+    "id": "ckdt_c1_18",
+    "question": "Khi mạch chỉnh lưu cầu hoạt động:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Có duy nhất 1 diode dẫn thông, các diode còn lại đều khóa",
+      "Có 2 diode dẫn thông, các diode còn lại đều khóa",
+      "Có 3 diode dẫn thông, các diode còn lại đều khóa",
+      "Tất cả các diode cùng dẫn thông"
+    ],
+    "answer": 1,
+    "explanation": "Trong mỗi nửa chu kỳ của nguồn xoay chiều, luôn có một cặp 2 diode đối diện nhau dẫn thông và 2 diode còn lại khóa."
+  },
+  {
+    "id": "ckdt_c1_19",
+    "question": "Nhiệt độ tăng ảnh hưởng như thế nào tới hoạt động của diode?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Dòng ngược bão hòa của diode giảm",
+      "Điện áp mở của diode giảm",
+      "Diode không hoạt động được",
+      "Dòng điện thuận cực đại tăng"
+    ],
+    "answer": 1,
+    "explanation": "Khi nhiệt độ tăng, điện áp mở $U_d$ giảm (khoảng $-2\\text{ mV}/^\\circ\\text{C}$), còn dòng ngược bão hòa $I_S$ tăng nhanh."
+  },
+  {
+    "id": "ckdt_c1_20",
+    "question": "Mạch chỉnh lưu có nhiệm vụ:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Biến đổi dòng điện xoay chiều sang dòng điện một chiều",
+      "Biến đổi dòng điện một chiều sang dòng điện xoay chiều",
+      "Giảm độ nhấp nhô (gợn) cho điện áp ra của các bộ nguồn",
+      "Lưu trữ năng lượng trong một nửa chu kỳ và giải phóng trong nửa chu kỳ còn lại của hình sin"
+    ],
+    "answer": 0,
+    "explanation": "Chỉnh lưu (Rectifier) là quá trình biến đổi dòng/áp xoay chiều (AC) thành một chiều (DC)."
+  },
+  {
+    "id": "ckdt_c1_21",
+    "question": "Đặt điện áp dương vào vùng P và điện áp âm vào vùng N của một tiếp xúc PN sẽ khiến:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Dòng điện qua lớp tiếp xúc tăng lên",
+      "Dòng điện qua lớp tiếp xúc giảm đi",
+      "Bề rộng vùng nghèo tăng lên",
+      "Trở kháng của lớp tiếp xúc tăng lên"
+    ],
+    "answer": 0,
+    "explanation": "Đây là trạng thái phân cực thuận: vùng nghèo thu hẹp, trở kháng giảm và dòng điện qua tiếp xúc tăng mạnh."
+  },
+  {
+    "id": "ckdt_c1_22",
+    "question": "Khi diode phân cực thuận, vùng nghèo hạt dẫn sẽ:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Thu hẹp vào ở cả hai phía",
+      "Thu hẹp vào ở 1 phía",
+      "Mở rộng ra về cả 2 phía",
+      "Mở rộng ra về 1 phía",
+      "Cơ bản là không đổi"
+    ],
+    "answer": 0,
+    "explanation": "Điện trường ngoài ngược chiều với điện trường tiếp xúc làm giảm rào thế, khiến vùng nghèo thu hẹp lại ở cả hai miền P và N."
+  },
+  {
+    "id": "ckdt_c1_23",
+    "question": "Điện áp tiếp xúc tại vùng nghèo của diode chế tạo bằng silic là xấp xỉ:",
+    "image": null,
+    "code": null,
+    "options": ["$0.7\\text{ V}$", "$0.3\\text{ V}$", "$1.2\\text{ V}$", "$0\\text{ V}$"],
+    "answer": 0,
+    "explanation": "Điện áp tiếp xúc (điện áp mở) của diode Silic xấp xỉ $0.7\\text{ V}$ (Germanium là $0.3\\text{ V}$)."
+  },
+  {
+    "id": "ckdt_c1_24",
+    "question": "Trong bán dẫn tạp chất loại P, mỗi lỗ trống trong mạng tinh thể có xu hướng:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hút lỗ trống lân cận lại gần",
+      "Đẩy lỗ trống lân cận ra xa",
+      "Lấy một điện tử ở liên kết bên cạnh để lấp đầy vị trí trống của mình",
+      "Lấy một điện tử nằm gần hạt nhân của nguyên tử tạp chất ra để lấp đầy vị trí trống của mình"
+    ],
+    "answer": 2,
+    "explanation": "Lỗ trống có xu hướng nhận một điện tử hóa trị từ liên kết cộng hóa trị bên cạnh để lấp đầy, tạo ra sự di chuyển của lỗ trống."
+  },
+  {
+    "id": "ckdt_c1_25",
+    "question": "Trong tiếp giáp PN, vùng nghèo hạt dẫn mở rộng nhiều hơn sang miền bán dẫn:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Kích thước nhỏ hơn",
+      "Có nồng độ pha tạp lớn hơn",
+      "Có nồng độ pha tạp nhỏ hơn",
+      "Kích thước lớn hơn",
+      "Loại P",
+      "Loại N"
+    ],
+    "answer": 2,
+    "explanation": "Để đảm bảo cân bằng điện tích ở hai bên tiếp giáp ($N_A x_p = N_D x_n$), miền nào có nồng độ pha tạp nhỏ hơn thì vùng nghèo sẽ mở rộng sâu hơn."
+  },
+  {
+    "id": "ckdt_c1_26",
+    "question": "Số lượng diode tối thiểu trong một mạch chỉnh lưu một nửa chu kỳ là:",
+    "image": null,
+    "code": null,
+    "options": ["1", "2", "3", "4"],
+    "answer": 0,
+    "explanation": "Mạch chỉnh lưu nửa chu kỳ chỉ cần tối thiểu 1 diode mắc nối tiếp với tải."
+  },
+  {
+    "id": "ckdt_c1_27",
+    "question": "Để tạo ra bán dẫn thuần, tại sao phải yêu cầu độ sạch rất cao trong phòng sản xuất?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hạn chế tối đa bụi bay vào mạng tinh thể",
+      "Giúp dây chuyền sản xuất trơn tru, không bị tác động bởi bên ngoài",
+      "Các phương án trên đều sai",
+      "Sản xuất bán dẫn có hại cho sức khỏe, độ sạch cao giúp bảo vệ sức khỏe người lao động"
+    ],
+    "answer": 0,
+    "explanation": "Bán dẫn thuần yêu cầu độ tinh khiết cực cao; chỉ một lượng rất nhỏ tạp chất hoặc hạt bụi rơi vào cũng làm sai lệch tính chất mạng tinh thể."
+  },
+  {
+    "id": "ckdt_c1_28",
+    "question": "Khi diode phân cực ngược, phát biểu nào sau đây đúng?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Dòng khuếch tán tăng mạnh còn dòng trôi giảm",
+      "Dòng khuếch tán và dòng trôi cùng tăng",
+      "Dòng khuếch tán giảm còn dòng trôi tăng nhưng nhanh chóng đạt giá trị bão hòa",
+      "Dòng khuếch tán giảm còn dòng trôi tăng mạnh"
+    ],
+    "answer": 2,
+    "explanation": "Khi phân cực ngược, rào thế tăng làm dòng khuếch tán gần như triệt tiêu, chỉ còn dòng trôi của hạt dẫn thiểu số và nhanh chóng đạt giá trị bão hòa $I_S$."
+  },
+  {
+    "id": "ckdt_c1_29",
+    "question": "Đặt điện áp dương vào vùng P, điện áp âm vào vùng N của 1 tiếp giáp PN sẽ khiến:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Trở kháng của lớp tiếp giáp tăng lên",
+      "Dòng điện qua lớp tiếp giáp tăng lên",
+      "Dòng điện qua lớp tiếp giáp giảm đi",
+      "Bề rộng vùng nghèo hạt dẫn tăng lên"
+    ],
+    "answer": 1,
+    "explanation": "Đây là phân cực thuận nên điện trở tiếp giáp giảm và dòng điện qua tiếp giáp tăng lên."
+  },
+  {
+    "id": "ckdt_c1_30",
+    "question": "Số lượng diode tối thiểu trong một mạch chỉnh lưu hai nửa chu kỳ dùng biến áp có điểm giữa là:",
+    "image": null,
+    "code": null,
+    "options": ["1", "2", "3", "4"],
+    "answer": 1,
+    "explanation": "Mạch chỉnh lưu hai nửa chu kỳ dùng biến áp có điểm giữa chỉ cần dùng 2 diode."
+  },
+  {
+    "id": "ckdt_c1_31",
+    "question": "Gọi $R_d$ là nội trở một chiều của diode. $U_d$ và $I_d$ lần lượt là điện áp giữa hai đầu và dòng điện chạy qua diode. $R_d$ có thể được tính bởi công thức nào?",
+    "image": null,
+    "code": null,
+    "options": ["$R_d = \\frac{dU_d}{dI_d}$", "$R_d = \\frac{U_d}{I_d}$", "Sai hết", "$R_d = P_d \\times I_d$"],
+    "answer": 1,
+    "explanation": "Nội trở một chiều (nội trở tĩnh) tại một điểm làm việc được tính bằng tỉ số $R_d = \\frac{U_d}{I_d}$."
+  },
+  {
+    "id": "ckdt_c1_32",
+    "question": "Nguyên tố nào sau đây được dùng để sản xuất bán dẫn đơn chất?",
+    "image": null,
+    "code": null,
+    "options": ["Kẽm", "Silic", "Chì", "Đồng"],
+    "answer": 1,
+    "explanation": "Silic (Si) và Germanium (Ge) là hai nguyên tố nhóm IV điển hình dùng làm bán dẫn đơn chất."
+  },
+  {
+    "id": "ckdt_c1_33",
+    "question": "Về tính chất dẫn điện ở nhiệt độ thường:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Chất bán dẫn dẫn điện kém hơn chất cách điện",
+      "Chất bán dẫn dẫn điện tốt hơn chất cách điện",
+      "Sai hết",
+      "Chất bán dẫn dẫn điện tốt hơn chất dẫn điện"
+    ],
+    "answer": 1,
+    "explanation": "Độ dẫn điện của chất bán dẫn nằm ở mức trung gian: tốt hơn chất cách điện nhưng kém hơn chất dẫn điện (kim loại)."
+  },
+  {
+    "id": "ckdt_c1_34",
+    "question": "Trong mạng tinh thể silic, liên kết giữa hai nguyên tử silic là:",
+    "image": null,
+    "code": null,
+    "options": ["Liên kết đẳng thế", "Sai hết", "Liên kết đồng đều", "Liên kết cộng hóa trị"],
+    "answer": 3,
+    "explanation": "Mỗi nguyên tử Si có 4 electron lớp ngoài cùng, góp chung với 4 nguyên tử Si lân cận tạo thành liên kết cộng hóa trị."
+  },
+  {
+    "id": "ckdt_c1_35",
+    "question": "Dòng điện khuếch tán là dòng của các hạt dẫn trong điều kiện:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Có sự chênh lệch về nồng độ hạt dẫn giữa hai khối bán dẫn được ghép tiếp xúc với nhau",
+      "Có dòng điện ngoài chạy qua khối bán dẫn",
+      "Có sự chênh lệch về kích thước giữa hai khối bán dẫn được ghép tiếp xúc với nhau",
+      "Có điện trường ngoài đặt vào khối bán dẫn"
+    ],
+    "answer": 0,
+    "explanation": "Dòng khuếch tán sinh ra do sự chênh lệch nồng độ, các hạt dẫn di chuyển từ nơi có nồng độ cao sang nơi có nồng độ thấp."
+  },
+  {
+    "id": "ckdt_c1_36",
+    "question": "Khi không có điện trường ngoài, dòng điện trong diode $= 0$ do:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Sai hết",
+      "Điện tử tự do đã kết hợp hết với lỗ trống",
+      "Dòng trôi và dòng khuếch tán cân bằng với nhau và triệt tiêu lẫn nhau",
+      "Mật độ các loại hạt dẫn ở hai bên tiếp giáp đã cân bằng nên không còn dòng"
+    ],
+    "answer": 2,
+    "explanation": "Ở trạng thái cân bằng nhiệt (không có điện áp ngoài), dòng trôi và dòng khuếch tán ngược chiều nhau và có độ lớn bằng nhau nên dòng tổng bằng 0."
+  },
+  {
+    "id": "ckdt_c1_37",
+    "question": "Để tạo ra điện tử tự do trong mạng tinh thể một khối bán dẫn thuần đang ở $0\\text{ K}$, phương án nào sau đây là SAI?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Nung nóng khối bán dẫn",
+      "Không cần làm gì vì đã có sẵn nhiều điện tử tự do trong mạng tinh thể",
+      "Đặt một nguồn phóng xạ cạnh khối bán dẫn",
+      "Chiếu sáng khối bán dẫn bằng ánh sáng có bước sóng ngắn"
+    ],
+    "answer": 1,
+    "explanation": "Ở $0\\text{ K}$, bán dẫn thuần không có điện tử tự do (hoạt động như chất cách điện). Cần cung cấp năng lượng (nhiệt, ánh sáng, bức xạ) để phá vỡ liên kết cộng hóa trị."
+  },
+  {
+    "id": "ckdt_c1_38",
+    "question": "Diode rơi vào vùng đánh thủng do điện khi:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Điện áp ngược trên diode lớn hơn giá trị đánh thủng",
+      "Điện áp thuận trên diode lớn hơn giá trị đánh thủng",
+      "Điện áp ngược đặt lên diode bằng 0 nhưng diode quá nóng",
+      "Dòng điện thuận chạy qua diode quá lớn"
+    ],
+    "answer": 0,
+    "explanation": "Đánh thủng do điện (hiệu ứng Zener hoặc thác lũ) xảy ra khi điện áp phân cực ngược vượt quá điện áp đánh thủng $U_{BR}$."
+  },
+  {
+    "id": "ckdt_c1_39",
+    "question": "Khi một diode silic phân cực thuận, dòng điện trong diode tăng mạnh khi điện áp thuận bắt đầu vượt quá:",
+    "image": null,
+    "code": null,
+    "options": ["$0.7\\text{ V}$", "$0.3\\text{ V}$", "$1.3\\text{ V}$", "$1.7\\text{ V}$"],
+    "answer": 0,
+    "explanation": "Ngưỡng dẫn của diode Silic là khoảng $0.7\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c1_40",
+    "question": "Dòng điện trôi là dòng:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Của các điện tử khi có sự chênh lệch về nồng độ",
+      "Sai hết",
+      "Của các lỗ trống khi có sự chênh lệch về nồng độ",
+      "Của cả hai loại hạt dẫn dưới tác động của điện trường"
+    ],
+    "answer": 3,
+    "explanation": "Dòng trôi (drift current) là dòng chuyển dời có hướng của cả điện tử và lỗ trống dưới tác dụng của điện trường."
+  },
+  {
+    "id": "ckdt_c1_41",
+    "question": "Trong vùng đánh thủng do điện, dòng điện qua diode:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$= 0$",
+      "Là dòng thuận và giảm mạnh theo điện áp",
+      "Là dòng ngược bão hòa",
+      "Là dòng ngược nhưng tăng mạnh theo điện áp",
+      "Là dòng thuận cực lớn làm cho diode hỏng ngay lập tức"
+    ],
+    "answer": 3,
+    "explanation": "Khi bị đánh thủng ngược, điện áp gần như giữ nguyên còn dòng điện ngược tăng rất mạnh."
+  },
+  {
+    "id": "ckdt_c1_42",
+    "question": "Tác dụng của tụ điện mắc song song với tải đầu ra của mạch chỉnh lưu là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Nắn điện áp xoay chiều thành 1 chiều",
+      "Tăng điện áp đầu ra lên gấp đôi",
+      "Giảm độ gợn điện áp đầu ra",
+      "Không cho các nhiễu điện tần số cao đi xuống cực âm của nó"
+    ],
+    "answer": 2,
+    "explanation": "Tụ lọc nạp khi điện áp tăng và xả qua tải khi điện áp giảm, giúp san phẳng và giảm độ gợn sóng (ripple) của điện áp một chiều đầu ra."
+  },
+  
+  {
+    "id": "ckdt_c1_43",
+    "question": "Tên gọi thông dụng cho các vùng trên đặc tuyến vôn-ampe của diode là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Phân cực thuận, phân cực ngược, quá dòng, đánh thủng do nhiệt",
+      "Phân cực thuận, phân cực ngược, quá dòng, quá nhiệt",
+      "Phân cực thuận, phân cực ngược, đánh thủng do điện (zener), đánh thủng do nhiệt",
+      "Phân cực thuận, phân cực ngược, đánh thủng do điện (zener), đánh thủng do từ"
+    ],
+    "answer": 2,
+    "explanation": "Đặc tuyến V-A của diode gồm 4 vùng: phân cực thuận, phân cực ngược, đánh thủng do điện (Zener/thác lũ) và đánh thủng do nhiệt."
+  },
+  {
+    "id": "ckdt_c1_44",
+    "question": "Trong liên kết cộng hóa trị, mỗi nguyên tử silic của bán dẫn thuần góp bao nhiêu điện tử cho mỗi liên kết chung?",
+    "image": null,
+    "code": null,
+    "options": ["2", "7", "8", "1"],
+    "answer": 3,
+    "explanation": "Mỗi nguyên tử Si có 4 electron hóa trị, góp 1 electron với mỗi nguyên tử lân cận để tạo thành 4 liên kết cộng hóa trị."
+  },
+  {
+    "id": "ckdt_c1_45",
+    "question": "Trong diode, hạt dẫn đa số là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Lỗ trống",
+      "Điện tử bên bán dẫn loại N, lỗ trống bên bán dẫn loại P",
+      "Điện tử",
+      "Điện tử bên bán dẫn loại P, lỗ trống bên bán dẫn loại N",
+      "Tất cả các phương án đều đúng"
+    ],
+    "answer": 1,
+    "explanation": "Miền N có hạt dẫn đa số là điện tử tự do, miền P có hạt dẫn đa số là lỗ trống."
+  },
+  {
+    "id": "ckdt_c1_46",
+    "question": "Bán dẫn tạp chất loại P bao gồm các nguyên tố nào sau đây?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Nhóm III",
+      "Nhóm III pha với nhóm IV",
+      "Nhóm IV",
+      "Nhóm V",
+      "Nhóm III pha với nhóm V"
+    ],
+    "answer": 1,
+    "explanation": "Bán dẫn loại P được tạo ra bằng cách pha tạp nguyên tố hóa trị III (như Bo, Nhôm, Gali) vào chất bán dẫn thuần nhóm IV (Si, Ge)."
+  },
+  {
+    "id": "ckdt_c1_47",
+    "question": "[Cần chèn ảnh] Các hình A, B và C lần lượt thể hiện giản đồ năng lượng của các chất:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Dẫn điện, cách điện, bán dẫn",
+      "Dẫn điện, bán dẫn, cách điện",
+      "Cách điện, bán dẫn, dẫn điện",
+      "Bán dẫn, cách điện, dẫn điện"
+    ],
+    "answer": 2,
+    "explanation": "Cách nhận biết trên giản đồ: Vùng cấm rộng nhất là chất cách điện, vùng cấm hẹp là bán dẫn, vùng dẫn và vùng hóa trị chồng lấn nhau là chất dẫn điện."
+  },
+  {
+    "id": "ckdt_c1_48",
+    "question": "Trong quá trình sinh ra điện tử và lỗ trống bên trong mạng tinh thể bán dẫn thuần, số lượng hạt dẫn loại nào nhiều hơn?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Điện tử nhiều hơn lỗ trống",
+      "Chỉ có điện tử hoặc lỗ trống được sinh ra",
+      "Số lượng điện tử và lỗ trống là bằng nhau",
+      "Lỗ trống nhiều hơn điện tử"
+    ],
+    "answer": 2,
+    "explanation": "Trong bán dẫn thuần, mỗi liên kết cộng hóa trị bị phá vỡ sẽ tạo ra đúng 1 cặp điện tử - lỗ trống nên số lượng hai loại bằng nhau."
+  },
+  {
+    "id": "ckdt_c1_49",
+    "question": "Nếu một diode ổn áp có $U_z = 4.7\\text{ V}$, phát biểu sau đây là đúng:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Điện áp thuận cực đại là $4.7\\text{ V}$",
+      "Điện áp mở là $4.7\\text{ V}$",
+      "Các phương án đưa ra đều sai",
+      "Điện áp đánh thủng do điện là $4.7\\text{ V}$"
+    ],
+    "answer": 3,
+    "explanation": "$U_z$ là điện áp ổn áp (điện áp đánh thủng do điện) khi diode Zener phân cực ngược."
+  },
+  {
+    "id": "ckdt_c1_50",
+    "question": "[Cần chèn ảnh] Cho mạch điện gồm nguồn $E = 5\\text{ V}$ nối tiếp với diode Si ($r_d = 1\\,\\Omega$) và điện trở $R = 8\\,\\Omega$. Để tính toán các tham số của mạch với sai số không quá 10%, áp dụng sơ đồ tương đương nào của diode là hợp lý nhất?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Tuyến tính hóa từng đoạn đầy đủ",
+      "Lý tưởng",
+      "Tuyến tính hóa từng đoạn đơn giản",
+      "Tần số cao"
+    ],
+    "answer": 0,
+    "explanation": "Ta có $\\frac{U_{d0}}{E} = \\frac{0.7}{5} = 14\\% > 10\\%$ và $\\frac{r_d}{R} = \\frac{1}{8} = 12.5\\% > 10\\%$, nên cần xét cả $U_{d0}$ và $r_d$ (mô hình tuyến tính hóa từng đoạn đầy đủ)."
+  },
+  {
+    "id": "ckdt_c1_51",
+    "question": "Đặt điện áp ngược $12\\text{ V}$ lên mạch điện gồm 1 diode zener mắc nối tiếp với 1 điện trở $R$. Nếu $U_z = 3\\text{ V}$ thì giá trị điện áp đo được trên diode zener sẽ là:",
+    "image": null,
+    "code": null,
+    "options": ["$12\\text{ V}$", "$3\\text{ V}$", "$9\\text{ V}$", "$6\\text{ V}$"],
+    "answer": 1,
+    "explanation": "Vì điện áp nguồn ngược ($12\\text{ V}$) lớn hơn $U_z$ ($3\\text{ V}$), diode Zener hoạt động ở vùng ổn áp nên điện áp trên hai đầu nó ghim ở mức $3\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c1_52",
+    "question": "Một diode lý tưởng hoạt động như:",
+    "image": null,
+    "code": null,
+    "options": ["Một công tắc", "Một dây dẫn"],
+    "answer": 0,
+    "explanation": "Diode lý tưởng đóng mạch (điện trở bằng 0) khi phân cực thuận và hở mạch (điện trở vô cùng) khi phân cực ngược, giống như một công tắc."
+  },
+  {
+    "id": "ckdt_c1_53",
+    "question": "Với diode, sơ đồ tuyến tính hóa từng đoạn đầy đủ và tuyến tính hóa từng đoạn cơ bản khác nhau ở:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Điện áp mở $U_d$",
+      "Nội trở $r_d$ và điện áp mở $U_d$",
+      "Nội trở $r_d$",
+      "Điện áp mở $U_d$ và dung kháng khuếch tán (điện dung của tiếp giáp)"
+    ],
+    "answer": 2,
+    "explanation": "Mô hình đầy đủ có thêm thành phần nội trở thuận $r_d$ so với mô hình đơn giản/cơ bản."
+  },
+  {
+    "id": "ckdt_c1_54",
+    "question": "Diode zener có đặc điểm quan trọng gì khác so với diode thông thường?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Cho phép dòng điện thuận lớn hơn đi qua, phù hợp với các ứng dụng công suất lớn",
+      "Có vùng đánh thủng do điện (zener) rất dốc, phù hợp với ứng dụng ổn áp",
+      "Có dòng ngược bão hòa lớn hơn",
+      "Có điện áp mở lớn hơn"
+    ],
+    "answer": 1,
+    "explanation": "Đặc tuyến vùng đánh thủng ngược của Zener gần như thẳng đứng (rất dốc), giúp điện áp giữ ổn định dù dòng điện thay đổi."
+  },
+  {
+    "id": "ckdt_c1_55",
+    "question": "Đặc tuyến Volt-Ampere của 1 diode KHÔNG phụ thuộc vào:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Loại chất bán dẫn dùng để chế tạo",
+      "Các điện trở và tụ điện trong mạch điện mà diode làm việc",
+      "Nhiệt độ của diode",
+      "Bức xạ ion hóa chiếu vào diode"
+    ],
+    "answer": 1,
+    "explanation": "Đặc tuyến V-A là tính chất nội tại của bản thân diode, không phụ thuộc vào các linh kiện mạch ngoài."
+  },
+  {
+    "id": "ckdt_c1_56",
+    "question": "Khi mạch chỉnh lưu cầu hoạt động:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Tất cả diode cùng dẫn thông",
+      "Có 2 diode dẫn thông, các diode còn lại đều khóa",
+      "Có 3 diode dẫn thông, các diode còn lại đều khóa",
+      "Có 1 diode dẫn thông, các diode còn lại đều khóa"
+    ],
+    "answer": 1,
+    "explanation": "Ở mỗi nửa chu kỳ, 2 diode phân cực thuận sẽ dẫn thông và 2 diode còn lại phân cực ngược nên bị khóa."
+  },
+  {
+    "id": "ckdt_c1_57",
+    "question": "Bản chất sự di chuyển của lỗ trống trong điện trường là sự di chuyển của:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Ion âm",
+      "Điện tử tự do nhưng theo chiều ngược lại",
+      "Lỗ trống không di chuyển được",
+      "Điện tử hóa trị (Valence electron) nhưng theo chiều ngược lại"
+    ],
+    "answer": 3,
+    "explanation": "Khi các điện tử hóa trị nhảy sang lấp đầy lỗ trống bên cạnh, vị trí lỗ trống dịch chuyển theo chiều ngược lại."
+  },
+  {
+    "id": "ckdt_c1_58",
+    "question": "Ý nào dưới đây giải thích đúng nhất về nội trở xoay chiều của diode?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Là lượng biến thiên nội trở của diode theo thời gian",
+      "Là lượng biến thiên nội trở của diode khi diode chuyển từ phân cực thuận sang phân cực ngược",
+      "Là lượng biến thiên nội trở của diode khi làm việc với tín hiệu xoay chiều",
+      "Là nội trở của diode khi có điện áp đặt vào 2 đầu diode"
+    ],
+    "answer": 2,
+    "explanation": "Nội trở xoay chiều (nội trở động) $r_d = \\frac{dU_d}{dI_d}$ dùng để phân tích diode với tín hiệu xoay chiều nhỏ."
+  },
+  {
+    "id": "ckdt_c1_59",
+    "question": "Tại hai điểm trên đường đặc tuyến Volt-Ampere của diode, người ta đo được nội trở một chiều lần lượt là $3.75\\,\\Omega$ (điểm 1) và $200\\text{ k}\\Omega$ (điểm 2). Nhận định nào sau đây là HỢP LÝ NHẤT về vị trí của 2 điểm trên đặc tuyến?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Cả 2 điểm đều ở trên nhánh phân cực thuận",
+      "Điểm 1 ở gốc tọa độ, điểm 2 ở nhánh phân cực ngược",
+      "Điểm 1 ở nhánh phân cực thuận, điểm 2 ở nhánh phân cực ngược",
+      "Điểm 1 ở nhánh phân cực thuận, điểm 2 ở vùng đánh thủng"
+    ],
+    "answer": 2,
+    "explanation": "Khi phân cực thuận, nội trở diode rất nhỏ (vài $\\Omega$); khi phân cực ngược, nội trở diode rất lớn (hàng trăm $\\text{k}\\Omega$ đến $\\text{M}\\Omega$)."
+  },
+  {
+    "id": "ckdt_c1_60",
+    "question": "Bán dẫn loại P có thêm mức năng lượng nào so với bán dẫn thuần?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Mức năng lượng của vùng hóa trị",
+      "Mức năng lượng của tạp chất cho",
+      "Mức năng lượng của tạp chất nhận",
+      "Mức năng lượng của vùng dẫn"
+    ],
+    "answer": 2,
+    "explanation": "Pha tạp chất nhóm III (tạp chất nhận - Acceptor) tạo thêm mức năng lượng nhận nằm gần đỉnh vùng hóa trị."
+  },
+  {
+    "id": "ckdt_c1_61",
+    "question": "Phát biểu nào sau đây là SAI khi so sánh mạch chỉnh lưu hai nửa chu kỳ sử dụng biến áp có điểm giữa (1) với mạch chỉnh lưu cầu (2)?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Số lượng diode của (1) ít hơn (2)",
+      "Hao tụt điện áp đầu ra của (1) thấp hơn (2)",
+      "Điện áp ngược đặt lên diode trong (1) thấp hơn trong (2)",
+      "Loại biến áp cấp điện cho (1) yêu cầu phức tạp hơn loại cấp điện cho (2)"
+    ],
+    "answer": 2,
+    "explanation": "Điện áp ngược cực đại (PIV) đặt lên diode ở mạch điểm giữa là $2U_{max}$, lớn gấp đôi so với mạch cầu ($U_{max}$)."
+  },
+  {
+    "id": "ckdt_c1_62",
+    "question": "Công thức nào dưới đây dùng để tính nội trở xoay chiều của diode?",
+    "image": null,
+    "code": null,
+    "options": [
+      "$r_d = m \\times U_T / I_s$",
+      "$r_d = U_d / I_d$",
+      "$r_d = dU_d / dI_d$",
+      "Các phương án đều sai"
+    ],
+    "answer": 2,
+    "explanation": "Nội trở xoay chiều (nội trở động) được định nghĩa là đạo hàm điện áp theo dòng điện: $r_d = \\frac{dU_d}{dI_d}$."
+  },
+  {
+    "id": "ckdt_c1_63",
+    "question": "Cho mạch điện gồm 1 nguồn điện cấp cho 1 diode mắc nối tiếp với 1 điện trở $R$. Gọi $U_n$ là điện áp của nguồn, $U_d$ là điện áp mở và $r_d$ là nội trở của diode. Sơ đồ tuyến tính hóa từng đoạn đơn giản của diode nên được áp dụng trong trường hợp nào?",
+    "image": null,
+    "code": null,
+    "options": [
+      "$U_d$ là đáng kể so với $U_n$ và $r_d$ là đáng kể so với $R$",
+      "$U_d$ là đáng kể so với $U_n$ và $r_d$ là rất nhỏ so với $R$",
+      "$U_d$ là rất nhỏ so với $U_n$ và $r_d$ là đáng kể so với $R$",
+      "$U_d$ là rất nhỏ so với $U_n$ và $r_d$ là rất nhỏ so với $R$"
+    ],
+    "answer": 1,
+    "explanation": "Mô hình đơn giản giữ lại $U_d$ (vì đáng kể so với $U_n$) và bỏ qua $r_d$ (vì $r_d \\ll R$)."
+  },
+  {
+    "id": "ckdt_c1_64",
+    "question": "[Cần chèn ảnh] Mạch điện trong hình vẽ (diode mắc song song với đầu ra, hướng lên trên) là mạch:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hạn chế mức dưới mắc song song",
+      "Hạn chế mức trên mắc song song",
+      "Hạn chế mức dưới mắc nối tiếp",
+      "Hạn chế mức trên mắc nối tiếp"
+    ],
+    "answer": 0,
+    "explanation": "Diode mắc song song với tải và dẫn khi điện áp vào giảm xuống dưới mức ngưỡng $E$, nên đây là mạch hạn chế mức dưới mắc song song."
+  },
+  {
+    "id": "ckdt_c1_65",
+    "question": "[Cần chèn ảnh] Mạch trong hình vẽ (diode mắc nối tiếp ở nhánh trên, cathode hướng về đầu vào) là mạch:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hạn chế mức dưới mắc song song",
+      "Hạn chế mức trên mắc song song",
+      "Hạn chế mức dưới mắc nối tiếp",
+      "Hạn chế mức trên mắc nối tiếp"
+    ],
+    "answer": 3,
+    "explanation": "Diode mắc nối tiếp với nguồn vào và khóa khi $U_v > E$ (giữ $U_{ra} = E$), nên là mạch hạn chế mức trên mắc nối tiếp."
+  },
+  {
+    "id": "ckdt_c1_66",
+    "question": "[Cần chèn ảnh] Cho đặc tuyến thể hiện mối liên hệ giữa $U_{ra}$ và $U_{vào}$ như hình vẽ. Đây là đặc tuyến của mạch:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hạn chế mức trên",
+      "Chỉnh lưu cầu",
+      "Hạn chế mức dưới",
+      "Chỉnh lưu nửa chu kỳ"
+    ],
+    "answer": 0,
+    "explanation": "Khi $U_{vào}$ vượt quá ngưỡng $E$, $U_{ra}$ bị cắt phẳng ở mức $E$ (hạn chế mức trên). Nếu cắt ở phần dưới thì là hạn chế mức dưới."
+  },
+  {
+    "id": "ckdt_c1_67",
+    "question": "Phương trình nào dưới đây là phương trình Shockley mô tả đặc tuyến của diode?",
+    "image": null,
+    "code": null,
+    "options": [
+      "$I_d = I_s (e^{\\frac{U_t}{m \\cdot U_d}} - 1)$",
+      "$I_d = I_s (e^{\\frac{U_d}{m \\cdot U_t}} - 1)$",
+      "$I_d = I_s \\cdot e^{\\frac{U_d}{m \\cdot U_t}} - 1$",
+      "$I_d = I_s (e^{m \\cdot U_d \\cdot U_t} - 1)$"
+    ],
+    "answer": 1,
+    "explanation": "Phương trình Shockley chuẩn: $I_d = I_s \\left(e^{\\frac{U_d}{m U_T}} - 1\\right)$, với $U_T = \\frac{kT}{q}$ là điện thế nhiệt."
+  },
+  {
+    "id": "ckdt_c1_68",
+    "question": "[Cần chèn ảnh] Tên sơ đồ tương đương của diode có đặc tuyến thẳng đứng tại $V_E = 0.7\\text{ V}$ là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Tuyến tính hóa từng đoạn đơn giản",
+      "Tuyến tính hóa từng đoạn đầy đủ",
+      "Lý tưởng",
+      "Tần số cao"
+    ],
+    "answer": 0,
+    "explanation": "Đặc tuyến có điện áp mở $0.7\\text{ V}$ và nhánh thuận thẳng đứng (bỏ qua $r_d$) là mô hình tuyến tính hóa từng đoạn đơn giản."
+  },
+  {
+    "id": "ckdt_c1_69",
+    "question": "Khi nhiệt độ của 1 diode (có $m = 1$) tăng từ $25^\\circ\\text{C}$ ($U_t = 25\\text{ mV}; I_s = 1\\text{ nA}; U_d = 0.5\\text{ V}$) lên $60^\\circ\\text{C}$ ($U_t = 28.7\\text{ mV}; I_s = 200\\text{ nA}; U_d = 0.45\\text{ V}$), dòng chạy qua diode tăng xấp xỉ bao nhiêu lần?",
+    "image": null,
+    "code": null,
+    "options": ["1,2 lần", "2,7 lần", "5 lần", "12 lần"],
+    "answer": 1,
+    "explanation": "Dùng Shockley: $I_{d1} = 10^{-9} \\cdot e^{0.5/0.025} \\approx 0.485\\text{ A}$; $I_{d2} = 200\\cdot 10^{-9} \\cdot e^{0.45/0.0287} \\approx 1.29\\text{ A}$. Tỉ số $\\frac{I_{d2}}{I_{d1}} \\approx 2.7$ lần."
+  },
+  {
+    "id": "ckdt_c1_70",
+    "question": "Cho một diode với các thông số sau: $m = 1; U_t = 25\\text{ mV}; I_s = 1\\text{ nA}; U_d = 0.4\\text{ V}$. Dòng chạy qua diode xấp xỉ:",
+    "image": null,
+    "code": null,
+    "options": ["$6.2\\text{ mA}$", "$3\\text{ mA}$", "$14\\text{ mA}$", "$8.9\\text{ mA}$"],
+    "answer": 3,
+    "explanation": "Áp dụng phương trình Shockley: $I_d = 10^{-9} \\cdot (e^{0.4 / 0.025} - 1) = 10^{-9} \\cdot (e^{16} - 1) \\approx 8.89\\text{ mA} \\approx 8.9\\text{ mA}$."
+  },
+  {
+    "id": "ckdt_c1_71",
+    "question": "[Cần chèn ảnh] Diode Zener trong mạch ổn áp đang hoạt động trong vùng đánh thủng do điện (vùng zener). Khi điện áp vào tăng trong một phạm vi cho phép để không làm hỏng diode thì:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Điện áp trên $R_t$ tăng theo",
+      "Dòng $I_z$ giảm",
+      "Điện áp trên $R_t$ giảm đi",
+      "Dòng $I$ giảm",
+      "Dòng $I_t$ không đổi"
+    ],
+    "answer": 4,
+    "explanation": "Khi Zener ổn áp, điện áp trên tải $U_{ra} = U_Z$ giữ không đổi, do đó dòng điện qua tải $I_t = \\frac{U_Z}{R_t}$ cũng không đổi."
+  },
+  {
+    "id": "ckdt_c1_72",
+    "question": "Tại $25^\\circ\\text{C}$, 1 diode có $P_{d\\max} = 1\\text{ W}, U_d = 0.7\\text{ V}$. Dòng điện tối đa cho phép qua diode giảm xấp xỉ bao nhiêu lần nếu nhiệt độ của diode tăng lên $60^\\circ\\text{C}$ (biết khi đó $P_{d\\max} = 0.4\\text{ W}, U_d = 0.55\\text{ V}$)?",
+    "image": null,
+    "code": null,
+    "options": ["4 lần", "2 lần", "1.3 lần", "2.8 lần"],
+    "answer": 1,
+    "explanation": "Ta có $I_{\\max 1} = \\frac{1}{0.7} \\approx 1.43\\text{ A}$; $I_{\\max 2} = \\frac{0.4}{0.55} \\approx 0.73\\text{ A}$. Tỉ lệ giảm: $\\frac{1.43}{0.73} \\approx 1.96 \\approx 2$ lần."
+  },
+  {
+    "id": "ckdt_c1_73",
+    "question": "[Cần chèn ảnh] Hình nào thể hiện đặc tuyến của mạch hạn chế mức dưới âm?",
+    "image": null,
+    "code": null,
+    "options": ["Hình A", "Hình B", "Hình C", "Hình D"],
+    "answer": 0,
+    "explanation": "Đặc tuyến mạch hạn chế mức dưới âm sẽ có phần đồ thị bị cắt ngang (giữ phẳng) tại một giá trị âm $-E$ ở phía dưới trục hoành."
+  },
+  {
+    "id": "ckdt_c1_74",
+    "question": "Cho 1 diode với các thông số sau: $U_d = 0.8\\text{ V}; U_t = 25\\text{ mV}; I_s = 1\\text{ nA}; I_d = 20\\text{ mA}$. Nội trở một chiều của diode là:",
+    "image": null,
+    "code": null,
+    "options": ["$20\\,\\Omega$", "$30\\,\\Omega$", "$40\\,\\Omega$", "$60\\,\\Omega$"],
+    "answer": 2,
+    "explanation": "Nội trở một chiều: $R_d = \\frac{U_d}{I_d} = \\frac{0.8}{20 \\times 10^{-3}} = 40\\,\\Omega$."
+  },
+  {
+    "id": "ckdt_c1_75",
+    "question": "Diode đang được phân cực thuận bằng nguồn điện một chiều. Khi cấp thêm 1 thành phần điện áp xoay chiều có biên độ là $0.1\\text{ V}$ vào diode, dòng điện qua diode biến thiên trong khoảng $20\\text{ mA}$. Vậy nội trở động của diode xấp xỉ:",
+    "image": null,
+    "code": null,
+    "options": ["$10\\,\\Omega$", "$20\\,\\Omega$", "$0.1\\,\\Omega$", "$1\\,\\Omega$"],
+    "answer": 0,
+    "explanation": "Điện áp xoay chiều biên độ $0.1\\text{ V}$ có khoảng biến thiên (đỉnh-đỉnh) là $\\Delta U_d = 2 \\times 0.1 = 0.2\\text{ V}$. Nội trở động $r_d = \\frac{\\Delta U_d}{\\Delta I_d} = \\frac{0.2}{0.02} = 10\\,\\Omega$."
+  },
+  {
+    "id": "ckdt_c1_76",
+    "question": "Diode bị phân cực ngược khi:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Dòng điện ngoài có xu hướng chạy cùng chiều với dòng khuếch tán",
+      "Điện trường ngoài cùng chiều với điện trường tiếp xúc ở vùng nghèo",
+      "Điện trường ngoài đủ nhỏ, chiều điện trường là không quan trọng",
+      "Từ trường ngoài ngược chiều với điện trường tiếp xúc ở vùng nghèo"
+    ],
+    "answer": 1,
+    "explanation": "Khi phân cực ngược, điện trường ngoài cùng chiều với điện trường tiếp xúc, làm tăng rào thế và mở rộng vùng nghèo."
+  },
+  {
+    "id": "ckdt_c1_77",
+    "question": "[Cần chèn ảnh] Mạch trong hình vẽ (gồm 2 diode $D_1, D_2$ mắc ngược chiều nhau song song với đầu ra cùng 2 nguồn $E_1, E_2$) là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hạn chế trái phải",
+      "Hạn chế trên dưới",
+      "Hạn chế trên",
+      "Hạn chế dưới"
+    ],
+    "answer": 1,
+    "explanation": "Hai nhánh diode ngược chiều nhau sẽ lần lượt cắt cả phần đỉnh trên và phần đáy dưới của tín hiệu (mạch hạn chế hai phía / trên dưới)."
+  },
+  {
+    "id": "ckdt_c1_78",
+    "question": "Cho 1 diode với các thông số sau: $m = 1; U_t = 25\\text{ mV}; I_s = 1\\text{ nA}; I_d = 500\\text{ mA}$. Điện áp trên diode xấp xỉ:",
+    "image": null,
+    "code": null,
+    "options": ["$1.2\\text{ V}$", "$0.5\\text{ V}$", "$0.8\\text{ V}$", "$0.1\\text{ V}$"],
+    "answer": 1,
+    "explanation": "Từ phương trình Shockley: $U_d \\approx m U_t \\ln\\left(\\frac{I_d}{I_s}\\right) = 0.025 \\cdot \\ln(5 \\times 10^8) \\approx 0.5\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c1_79",
+    "question": "Điện thế nhiệt $U_t$ tại nhiệt độ $55^\\circ\\text{C}$ xấp xỉ:",
+    "image": null,
+    "code": null,
+    "options": ["$28.3\\text{ mV}$", "$25\\text{ mV}$", "$29.9\\text{ mV}$", "$26.1\\text{ mV}$"],
+    "answer": 0,
+    "explanation": "$U_T = \\frac{kT}{q} = \\frac{1.38 \\times 10^{-23} \\times (273.15 + 55)}{1.6 \\times 10^{-19}} \\approx 28.3\\text{ mV}$."
+  },
+  {
+    "id": "ckdt_c1_80",
+    "question": "Bán dẫn loại P có đặc điểm gì khác với bán dẫn thuần?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Có 1 điện tử lớp ngoài cùng của tạp chất nhóm 5 không tham gia vào liên kết cộng hóa trị nào",
+      "Thiếu 1 điện tử lớp ngoài cùng của tạp chất nhóm 3 ở trong một liên kết cộng hóa trị",
+      "Không khác gì bán dẫn thuần",
+      "Tạp chất cung cấp điện tử tự do sẵn"
+    ],
+    "answer": 1,
+    "explanation": "Nguyên tử tạp chất nhóm III chỉ có 3 electron hóa trị nên bị thiếu 1 electron để hoàn thiện 4 liên kết cộng hóa trị, tạo ra lỗ trống."
+  },
+  {
+    "id": "ckdt_c1_81",
+    "question": "Nếu 1 diode zener có $U_z = 4.7\\text{ V}$, phát biểu nào sau đây đúng?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Điện áp mở là $4.7\\text{ V}$",
+      "Điện áp thuận cực đại là $4.7\\text{ V}$",
+      "Điện áp đánh thủng do điện là $4.7\\text{ V}$",
+      "Các phương án đưa ra đều sai"
+    ],
+    "answer": 2,
+    "explanation": "$U_z = 4.7\\text{ V}$ là điện áp đánh thủng do điện (điện áp ổn áp) của diode Zener."
+  },
+  {
+    "id": "ckdt_c1_82",
+    "question": "Dòng trôi là dòng:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Của các electron khi có sự chênh lệch về nồng độ",
+      "Của các lỗ trống khi có sự chênh lệch về nồng độ",
+      "Của cả 2 loại hạt dẫn dưới tác động của điện trường",
+      "Các phương án đưa ra đều sai"
+    ],
+    "answer": 2,
+    "explanation": "Dòng trôi là dòng chuyển động có hướng của cả electron và lỗ trống dưới tác dụng của điện trường."
+  },
+  {
+    "id": "ckdt_c1_83",
+    "question": "[Cần chèn ảnh] Mạch điện trong hình vẽ (diode mắc song song với đầu ra) là mạch:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hạn chế mức dưới mắc song song",
+      "Hạn chế mức trên mắc song song",
+      "Hạn chế mức dưới mắc nối tiếp",
+      "Hạn chế mức trên mắc nối tiếp"
+    ],
+    "answer": 0,
+    "explanation": "Tương tự câu 64: diode mắc song song với tải, chiều diode quyết định hạn chế mức trên (hướng xuống) hay mức dưới (hướng lên)."
   }
 ]

@@ -1,0 +1,930 @@
+[
+  {
+    "id": "ckdt_c2_01",
+    "question": "1 transistor tiếp xúc lưỡng cực (BJT) có cấu trúc gồm 3 tiếp xúc PN. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "BJT gồm 3 miền bán dẫn (E, B, C) nhưng chỉ có 2 tiếp xúc PN là tiếp xúc Base-Emitter (BE) và Collector-Base (CB)."
+  },
+  {
+    "id": "ckdt_c2_02",
+    "question": "Tiếp xúc PN có sự tham gia của miền base và miền emitter được gọi là tiếp xúc Base-Emitter. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Tiếp giáp giữa miền Base và miền Emitter được gọi là tiếp xúc Base-Emitter (viết tắt là BE hay $J_E$)."
+  },
+  {
+    "id": "ckdt_c2_03",
+    "question": "Trong BJT, hạt dẫn đa số trong miền emitter là hạt dẫn đa số trong miền base.",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Miền Emitter và miền Base là hai loại bán dẫn khác nhau (N-P hoặc P-N), nên hạt dẫn đa số của miền E sẽ là hạt dẫn thiểu số trong miền B."
+  },
+  {
+    "id": "ckdt_c2_04",
+    "question": "Đường tải tĩnh hay đường tải một chiều là 1 đường thẳng biểu diễn sự phụ thuộc giữa điện áp và dòng điện của BJT trong vùng bão hòa. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Đường tải tĩnh (DC load line) biểu diễn tập hợp tất cả các điểm làm việc có thể của BJT trên toàn bộ đặc tuyến ra (từ vùng cắt dòng, qua vùng khuếch đại đến vùng bão hòa)."
+  },
+  {
+    "id": "ckdt_c2_05",
+    "question": "Trong cùng 1 mạch điện, dòng collector ($I_C$) là lớn nhất khi BJT bão hòa. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Khi BJT bão hòa, $U_{CE} \\approx 0$ nên dòng $I_C$ đạt giá trị cực đại $I_{C,\\text{sat}} \\approx \\frac{V_{CC}}{R_C + R_E}$."
+  },
+  {
+    "id": "ckdt_c2_06",
+    "question": "Một BJT hoạt động ở chế độ khuếch đại, có thể coi $\\beta_{dc} \\approx \\beta_{ac} \\approx \\beta$. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Trong vùng khuếch đại tuyến tính, hệ số khuếch đại dòng một chiều $\\beta_{dc}$ và xoay chiều $\\beta_{ac}$ có giá trị gần như bằng nhau."
+  },
+  {
+    "id": "ckdt_c2_07",
+    "question": "Dòng điện base ($I_B$) của BJT rất nhỏ so với dòng điện collector ($I_C$) và dòng điện emitter ($I_E$). Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Vì $I_C = \\beta I_B$ với $\\beta$ thường từ vài chục đến vài trăm, nên $I_B$ rất nhỏ so với $I_C$ và $I_E$."
+  },
+  {
+    "id": "ckdt_c2_08",
+    "question": "BJT làm việc ở chế độ cắt dòng khi tiếp xúc base-emitter phân cực thuận. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "BJT ở chế độ cắt dòng (khóa) khi cả hai tiếp xúc BE và CB đều phân cực ngược."
+  },
+  {
+    "id": "ckdt_c2_09",
+    "question": "Hệ số khuếch đại có giá trị bằng điện áp đầu ra chia cho dòng điện đầu vào. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Hệ số khuếch đại điện áp là tỉ số điện áp ra trên điện áp vào ($A_v = U_{ra}/U_{vào}$), còn hệ số khuếch đại dòng điện là tỉ số dòng ra trên dòng vào."
+  },
+  {
+    "id": "ckdt_c2_10",
+    "question": "Thuật ngữ bipolar (lưỡng cực) liên quan tới việc dùng cả lỗ trống và điện tử như các hạt mang điện trong cấu trúc BJT. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "BJT (Bipolar Junction Transistor) hoạt động dựa trên sự tham gia của cả hai loại hạt mang điện là điện tử và lỗ trống."
+  },
+  {
+    "id": "ckdt_c2_11",
+    "question": "Chức năng chính của BJT là tạo dao động. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Hai chức năng chính và cơ bản nhất của BJT là khuếch đại tín hiệu và chuyển mạch (đóng/ngắt)."
+  },
+  {
+    "id": "ckdt_c2_12",
+    "question": "Hệ số $\\beta$ của BJT là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hệ số khuếch đại dòng điện",
+      "Hệ số truyền đạt dòng điện base",
+      "Tỉ số của dòng điện collector với dòng emitter",
+      "Hệ số khuếch đại công suất"
+    ],
+    "answer": 0,
+    "explanation": "$\\beta = \\frac{I_C}{I_B}$ là hệ số khuếch đại dòng điện của BJT (trong sơ đồ E chung)."
+  },
+  {
+    "id": "ckdt_c2_13",
+    "question": "Có mấy phương pháp phân cực BJT cơ bản?",
+    "image": null,
+    "code": null,
+    "options": ["2", "3", "4", "1"],
+    "answer": 2,
+    "explanation": "Có 4 phương pháp phân cực BJT phổ biến: phân cực Base (dòng cố định), phân cực Emitter, phân cực bằng cầu phân áp, và phân cực hồi tiếp Collector."
+  },
+  {
+    "id": "ckdt_c2_14",
+    "question": "Về mặt lý thuyết, nếu tăng $U_{CE}$ trong khi $U_{BE}$ của BJT được giữ nguyên thì:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Dòng điện base giảm nhẹ do tỷ lệ hạt dẫn tái hợp tại miền base giảm",
+      "Dòng điện base không đổi",
+      "Dòng điện base tăng nhẹ do tỷ lệ hạt dẫn tái hợp tại miền base tăng",
+      "Dòng điện base tăng tỷ lệ thuận với độ tăng của $U_{CE}$"
+    ],
+    "answer": 0,
+    "explanation": "Theo hiệu ứng Early, khi $U_{CE}$ tăng, vùng nghèo CB mở rộng làm thu hẹp bề rộng hiệu dụng của miền Base, giảm sự tái hợp tại miền B nên $I_B$ giảm nhẹ."
+  },
+  {
+    "id": "ckdt_c2_15",
+    "question": "Trong một BJT loại NPN, các miền được tạo nên từ bán dẫn loại N là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Base và emitter",
+      "Base và collector",
+      "Emitter và collector",
+      "Base"
+    ],
+    "answer": 2,
+    "explanation": "BJT NPN có hai miền ngoài cùng là Emitter (N) và Collector (N), kẹp giữa là miền Base (P)."
+  },
+  {
+    "id": "ckdt_c2_16",
+    "question": "Thông thường, đặc điểm miền emitter của 1 BJT là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Có kích thước lớn nhất, được pha tạp chất mạnh nhất",
+      "Có kích thước trung bình, được pha tạp chất mạnh nhất",
+      "Có kích thước lớn nhất, được pha tạp chất trung bình",
+      "Có kích thước trung bình, được pha tạp chất ít nhất"
+    ],
+    "answer": 1,
+    "explanation": "Miền Emitter có kích thước trung bình và được pha tạp mạnh nhất để phun thật nhiều hạt dẫn sang miền Base."
+  },
+  {
+    "id": "ckdt_c2_17",
+    "question": "Đặc điểm miền base của 1 BJT thông thường là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Có kích thước lớn nhất và được pha tạp chất mạnh nhất",
+      "Mỏng nhất và có nồng độ pha tạp trung bình",
+      "Mỏng nhất và có nồng độ pha tạp nhẹ nhất",
+      "Mỏng nhất và được pha tạp chất mạnh nhất"
+    ],
+    "answer": 2,
+    "explanation": "Miền Base rất mỏng và pha tạp nhẹ nhất để hạn chế sự tái hợp, giúp phần lớn hạt dẫn từ E đi thẳng sang C."
+  },
+  {
+    "id": "ckdt_c2_18",
+    "question": "Đặc điểm miền collector của 1 BJT thông thường là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Có kích thước lớn nhất, được pha tạp chất mạnh nhất",
+      "Có kích thước lớn nhất, được pha tạp chất ít nhất",
+      "Có kích thước lớn nhất, được pha tạp chất trung bình",
+      "Có kích thước trung bình, được pha tạp chất mạnh nhất"
+    ],
+    "answer": 2,
+    "explanation": "Miền Collector có kích thước lớn nhất (để tản nhiệt tốt và thu hạt dẫn) và nồng độ pha tạp ở mức trung bình."
+  },
+  {
+    "id": "ckdt_c2_19",
+    "question": "Dòng điện emitter của 1 BJT được tạo ra là do:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Tiếp xúc Emitter-base của nó phân cực thuận, các hạt dẫn đa số từ miền E khuếch tán sang miền B rồi phần lớn chuyển sang C",
+      "Tiếp xúc Emitter-base của nó phân cực ngược và các hạt dẫn đa số từ miền E khuếch tán sang miền B rồi phần nhỏ chuyển sang C",
+      "Tiếp xúc Emitter-base của nó phân cực thuận và các hạt dẫn thiểu số từ miền E khuếch tán sang B và C",
+      "Tiếp xúc Emitter-base của nó phân cực ngược và các hạt dẫn thiểu số từ miền E khuếch tán sang B và C"
+    ],
+    "answer": 0,
+    "explanation": "Khi tiếp xúc EB phân cực thuận, hạt dẫn đa số từ E khuếch tán ồ ạt sang B và phần lớn bị hút sang C, tạo nên dòng $I_E$."
+  },
+  {
+    "id": "ckdt_c2_20",
+    "question": "Khi đang hoạt động, dòng điện base của BJT được tạo ra là do:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Số lượng lớn các hạt dẫn đa số từ miền B khuếch tán sang miền E",
+      "Các hạt dẫn đa số từ miền E khuếch tán sang B, tất cả hạt dẫn này tái hợp với các hạt dẫn đa số tại B",
+      "Các hạt dẫn đa số từ miền E khuếch tán sang B, một lượng nhỏ hạt dẫn này tái hợp với các hạt dẫn đa số tại B",
+      "Số lượng lớn các hạt dẫn đa số từ miền B khuếch tán sang miền E và tái hợp với các hạt đa số tại miền E"
+    ],
+    "answer": 2,
+    "explanation": "Vì miền B rất mỏng và pha tạp nhẹ nên chỉ có một lượng rất nhỏ hạt dẫn từ E sang bị tái hợp tại B, tạo ra dòng $I_B$ nhỏ."
+  },
+  {
+    "id": "ckdt_c2_21",
+    "question": "Dòng điện collector của 1 BJT được tạo ra là do:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Tiếp xúc collector-base của nó phân cực ngược và các hạt dẫn đa số từ miền B bị hút sang miền C",
+      "Tiếp xúc collector-base của nó phân cực ngược và các hạt dẫn thiểu số từ miền B bị hút sang miền C",
+      "Tiếp xúc collector-base của nó phân cực ngược và các hạt dẫn thiểu số từ miền C khuếch tán sang miền B",
+      "Tiếp xúc collector-base của nó phân cực ngược và các hạt dẫn đa số từ miền C khuếch tán sang miền B"
+    ],
+    "answer": 1,
+    "explanation": "Hạt dẫn đa số từ E khi sang đến B trở thành hạt dẫn thiểu số của B; tiếp xúc CB phân cực ngược tạo điện trường mạnh hút toàn bộ hạt thiểu số này sang C."
+  },
+  {
+    "id": "ckdt_c2_22",
+    "question": "Thông thường, điện áp giữa cực base và emitter của BJT khi tiếp giáp này được phân cực thuận có giá trị xấp xỉ:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$0.3\\text{ V}$",
+      "$0.7\\text{ V}$",
+      "$0.3\\text{ V}$ hoặc $0.7\\text{ V}$ tùy thuộc vào vật liệu là Ge hay Si",
+      "$0.3\\text{ V}$ và $0.7\\text{ V}$"
+    ],
+    "answer": 2,
+    "explanation": "Tiếp giáp BE hoạt động như một diode: điện áp mở khoảng $0.7\\text{ V}$ với BJT Silic và $0.3\\text{ V}$ với BJT Germanium."
+  },
+  {
+    "id": "ckdt_c2_23",
+    "question": "Khi tiếp xúc emitter-base của BJT phân cực thuận, độ rộng vùng nghèo hạt dẫn của tiếp xúc này sẽ:",
+    "image": null,
+    "code": null,
+    "options": ["Tăng lên", "Giảm đi", "Không đổi", "Ban đầu không đổi sau đó tăng lên"],
+    "answer": 1,
+    "explanation": "Giống như diode, khi tiếp xúc PN phân cực thuận thì bề rộng vùng nghèo sẽ thu hẹp (giảm đi)."
+  },
+  {
+    "id": "ckdt_c2_24",
+    "question": "Để một BJT loại NPN làm việc ở chế độ khuếch đại, điện thế cực base phải:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Cao hơn cực emitter",
+      "Thấp hơn cực emitter",
+      "Cao hơn cực collector",
+      "Thấp hơn cực emitter và cao hơn cực collector"
+    ],
+    "answer": 0,
+    "explanation": "Với NPN khuếch đại: BE phân cực thuận ($V_B > V_E$) và CB phân cực ngược ($V_C > V_B$), tức là $V_C > V_B > V_E$."
+  },
+  {
+    "id": "ckdt_c2_25",
+    "question": "Để một BJT loại PNP làm việc ở chế độ khuếch đại, điện thế cực base phải:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Cao hơn cực emitter",
+      "Thấp hơn cực emitter",
+      "Thấp hơn cực collector",
+      "Cao hơn cực emitter và thấp hơn cực collector"
+    ],
+    "answer": 1,
+    "explanation": "Với PNP khuếch đại: EB phân cực thuận ($V_E > V_B$) và CB phân cực ngược ($V_B > V_C$), tức là $V_E > V_B > V_C$."
+  },
+  {
+    "id": "ckdt_c2_26",
+    "question": "Thông tin nào sau đây thể hiện BJT loại NPN làm việc ở chế độ khuếch đại?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Điện áp ở cực E lớn hơn điện áp ở cực C và nhỏ hơn điện áp ở cực B",
+      "Điện áp ở cực E lớn hơn điện áp ở cực C và cực B",
+      "Điện áp ở cực E nhỏ hơn điện áp ở cực C và cực B",
+      "Điện áp ở cực E nhỏ hơn điện áp ở cực C và lớn hơn điện áp ở cực B"
+    ],
+    "answer": 2,
+    "explanation": "Với NPN ở chế độ khuếch đại ta có $V_C > V_B > V_E$, do đó điện áp ở cực E nhỏ hơn cả cực C và cực B."
+  },
+  {
+    "id": "ckdt_c2_27",
+    "question": "Đối với BJT loại NPN, thông tin nào sau đây thể hiện nó làm việc ở chế độ khuếch đại?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Điện áp ở cực C lớn hơn điện áp ở cực B và điện áp ở cực E",
+      "Điện áp ở cực C lớn hơn điện áp ở cực B và nhỏ hơn điện áp ở cực E",
+      "Điện áp ở cực C nhỏ hơn điện áp ở cực B và lớn hơn điện áp ở cực E",
+      "Điện áp ở cực C nhỏ hơn điện áp ở cực B và E"
+    ],
+    "answer": 0,
+    "explanation": "NPN khuếch đại có thứ tự điện thế $V_C > V_B > V_E$, nên điện áp cực C lớn nhất."
+  },
+  {
+    "id": "ckdt_c2_28",
+    "question": "Khi 1 BJT đang hoạt động trong vùng khuếch đại, giá trị của dòng điện ở cực emitter luôn:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Lớn hơn giá trị dòng điện ở cực base",
+      "Nhỏ hơn giá trị dòng điện ở collector",
+      "Lớn hơn giá trị dòng điện ở collector",
+      "Lớn hơn giá trị dòng điện ở cực base và giá trị dòng điện ở collector"
+    ],
+    "answer": 3,
+    "explanation": "Vì $I_E = I_B + I_C$ nên dòng emitter luôn là dòng lớn nhất, lớn hơn cả $I_B$ và $I_C$."
+  },
+  {
+    "id": "ckdt_c2_29",
+    "question": "Khi 1 BJT đang hoạt động trong vùng khuếch đại, giá trị của dòng điện ở cực collector luôn:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Lớn hơn giá trị dòng điện ở cực base",
+      "Bằng giá trị dòng điện ở emitter",
+      "Lớn hơn giá trị dòng điện ở cực base và nhỏ hơn giá trị dòng điện ở emitter",
+      "Lớn hơn giá trị dòng điện ở cực emitter"
+    ],
+    "answer": 2,
+    "explanation": "Ta có $I_E > I_C \\gg I_B$, nên $I_C$ lớn hơn $I_B$ và nhỏ hơn $I_E$."
+  },
+  {
+    "id": "ckdt_c2_30",
+    "question": "Trong BJT, hệ số $\\alpha$ là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hệ số khuếch đại dòng điện",
+      "Tỉ số của dòng điện collector với dòng điện emitter",
+      "Hệ số khuếch đại công suất",
+      "Tỉ số của dòng điện collector với dòng điện base"
+    ],
+    "answer": 1,
+    "explanation": "Hệ số truyền đạt dòng điện $\\alpha = \\frac{I_C}{I_E}$ (thường có giá trị từ $0.95$ đến $0.99$)."
+  },
+  {
+    "id": "ckdt_c2_31",
+    "question": "Điện áp trên tiếp xúc BE của BJT loại Si khi phân cực thuận là:",
+    "image": null,
+    "code": null,
+    "options": ["$0\\text{ V}$", "$0.7\\text{ V}$", "$0.3\\text{ V}$", "$V_{BB}$"],
+    "answer": 1,
+    "explanation": "BJT chế tạo từ Silic có điện áp mở tiếp giáp BE xấp xỉ $0.7\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c2_32",
+    "question": "Đối với 1 BJT, nếu dòng điện collector bằng $0.95$ lần dòng điện emitter thì $\\alpha$ bằng:",
+    "image": null,
+    "code": null,
+    "options": ["$0.05$", "$20$", "$0.95$", "$1.05$"],
+    "answer": 2,
+    "explanation": "Theo định nghĩa $\\alpha = \\frac{I_C}{I_E} = 0.95$."
+  },
+  {
+    "id": "ckdt_c2_33",
+    "question": "Khi BJT hoạt động ở chế độ bão hòa, điện áp giữa cực C và cực E thường:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Nằm trong khoảng từ $0.3\\text{ V}$ đến điện áp của nguồn cung cấp",
+      "Nhỏ và không quá $0.3\\text{ V}$",
+      "Bằng điện áp giữa cực B và E",
+      "Xấp xỉ điện áp nguồn cung"
+    ],
+    "answer": 1,
+    "explanation": "Ở chế độ bão hòa, $U_{CE(\\text{sat})}$ rất nhỏ, thường khoảng $0.1\\text{ V} - 0.3\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c2_34",
+    "question": "Có thể dùng đặc tuyến ra của BJT mắc theo mô hình E chung (CE) để giải thích cho đặc tuyến ra của nó mắc theo mô hình nào dưới đây?",
+    "image": null,
+    "code": null,
+    "options": [
+      "B chung (CB)",
+      "C chung (CC)",
+      "C chung (CC) và B chung (CB)",
+      "Các phương án nêu ra đều sai"
+    ],
+    "answer": 1,
+    "explanation": "Do $I_E \\approx I_C$ nên đặc tuyến ra của mạch C chung ($I_E$ theo $U_{EC}$) có hình dạng gần như tương đương với đặc tuyến ra của mạch E chung ($I_C$ theo $U_{CE}$)."
+  },
+  {
+    "id": "ckdt_c2_35",
+    "question": "BJT có điểm làm việc tĩnh (một chiều) phụ thuộc vào nhiệt độ mạnh nhất khi được phân cực theo cách nào trong số sau đây?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Phân cực base",
+      "Phân cực emitter",
+      "Phân cực bằng phân áp",
+      "Phân cực bằng hồi tiếp collector"
+    ],
+    "answer": 0,
+    "explanation": "Phân cực base (dòng cố định) không có cơ chế hồi tiếp âm ổn định nhiệt, nên $I_C = \\beta I_B$ thay đổi mạnh khi $\\beta$ biến thiên theo nhiệt độ."
+  },
+  {
+    "id": "ckdt_c2_36",
+    "question": "Với 1 BJT tín hiệu nhỏ (small signal BJT), các điện trở $r'_e$, $r'_b$ và $r'_c$ trong mô hình tương đương $r_e$ thường có giá trị sắp xếp theo thứ tự tăng dần từ trái sang phải là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$R_E, R_B, R_C$",
+      "$R_B, R_E, R_C$",
+      "$R_C, R_B, R_E$",
+      "$R_E, R_C, R_B$"
+    ],
+    "answer": 0,
+    "explanation": "Trong BJT: điện trở tiếp giáp thuận $r'_e$ nhỏ nhất (vài chục $\\Omega$), tiếp đến là $r'_b$ (vài trăm $\\Omega$), và lớn nhất là điện trở tiếp giáp ngược $r'_c$ (hàng trăm $\\text{k}\\Omega$ đến $\\text{M}\\Omega$)."
+  },
+  {
+    "id": "ckdt_c2_37",
+    "question": "[Cần chèn ảnh] 1 BJT được làm từ silic, có $\\beta = 150$, đang ở trong mạch phân cực base ($V_{BB} = 5\\text{ V}, R_B = 10\\text{ k}\\Omega, R_C = 100\\,\\Omega, V_{CC} = 10\\text{ V}$). Nếu vì 1 lí do nào đó mà $\\beta$ tăng lên, dòng collector sẽ:",
+    "image": null,
+    "code": null,
+    "options": ["Tăng lên", "Giảm đi", "Không đổi", "Không kết luận được"],
+    "answer": 0,
+    "explanation": "Ta có $I_B = \\frac{5 - 0.7}{10\\text{k}} = 0.43\\text{ mA}$, $I_C = 150 \\times 0.43 = 64.5\\text{ mA} < I_{C,\\text{sat}} \\approx 100\\text{ mA}$. BJT đang ở vùng khuếch đại nên khi $\\beta$ tăng thì $I_C = \\beta I_B$ tăng lên."
+  },
+  {
+    "id": "ckdt_c2_38",
+    "question": "[Cần chèn ảnh] Phương pháp phân cực cho BJT trong hình (nguồn $V_{BB}$ nối qua $R_B = 10\\text{ k}\\Omega$ vào cực B, cực E nối đất) là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Phân áp",
+      "Phân cực base",
+      "Phân cực emitter",
+      "Phân cực hồi tiếp emitter"
+    ],
+    "answer": 1,
+    "explanation": "Mạch dùng nguồn $V_{BB}$ cấp trực tiếp qua điện trở $R_B$ vào cực B và cực E nối đất là mạch phân cực base."
+  },
+  {
+    "id": "ckdt_c2_39",
+    "question": "[Cần chèn ảnh] Một BJT được làm từ silic đang ở trong mạch phân cực base ($V_{BB} = 3\\text{ V}, R_B = 10\\text{ k}\\Omega, R_C = 1\\text{ k}\\Omega, \\beta = 50$). Nếu vì 1 lí do nào đó mà $\\beta$ tăng lên, dòng base sẽ:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Giảm đi",
+      "Tăng lên",
+      "Không đổi",
+      "Ban đầu không đổi, sau đó giảm mạnh"
+    ],
+    "answer": 2,
+    "explanation": "Dòng $I_B = \\frac{V_{BB} - U_{BE}}{R_B}$ chỉ phụ thuộc vào mạch đầu vào, không phụ thuộc vào $\\beta$."
+  },
+  {
+    "id": "ckdt_c2_40",
+    "question": "[Cần chèn ảnh] BJT trong hình vẽ được làm từ silic ($V_{BB} = 3\\text{ V}, R_B = 10\\text{ k}\\Omega, R_C = 1\\text{ k}\\Omega, \\beta = 50$). Nếu $V_{CC}$ tăng lên gấp đôi, dòng điện base sẽ:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Giảm đi một nửa",
+      "Tăng lên gấp đôi",
+      "Gần như không đổi",
+      "Ban đầu tăng lên, sau đó giảm đi"
+    ],
+    "answer": 2,
+    "explanation": "Dòng $I_B = \\frac{V_{BB} - 0.7}{R_B}$ được quyết định bởi nguồn $V_{BB}$ và $R_B$, nên khi $V_{CC}$ tăng thì $I_B$ gần như không đổi."
+  },
+
+ {
+    "id": "ckdt_c2_41",
+    "question": "[Cần chèn ảnh] BJT trong hình vẽ được chế tạo từ silic. Biết $V_{CC} = 10\\text{ V}$, $R_C = 1\\text{ k}\\Omega$, $U_{in} = 0\\text{ V}$. Tính $U_{out}$:",
+    "image": null,
+    "code": null,
+    "options": ["$0\\text{ V}$", "$10\\text{ V}$", "$0.3\\text{ V}$", "$9\\text{ V}$"],
+    "answer": 1,
+    "explanation": "Do $U_{in} = 0\\text{ V} < 0.7\\text{ V}$ nên BJT khóa ($I_B = 0, I_C = 0$). Điện áp đầu ra $U_{out} = V_{CC} - I_C R_C = 10\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c2_42",
+    "question": "[Cần chèn ảnh] BJT trong hình vẽ đang làm việc ở chế độ khuếch đại. Biết $r'_e = 50\\,\\Omega$, $R_C = 1\\text{ k}\\Omega$, và biên độ thành phần tín hiệu xoay chiều tại cực B là $V_b = 100\\text{ mV}$. Tính biên độ điện áp xoay chiều tại cực C ($U_{out}$):",
+    "image": null,
+    "code": null,
+    "options": ["$0\\text{ V}$", "$2\\text{ V}$", "$4.76\\text{ V}$", "$6.71\\text{ V}$"],
+    "answer": 1,
+    "explanation": "Hệ số khuếch đại điện áp $A_v = \\frac{R_C}{r'_e} = \\frac{1000}{50} = 20$. Biên độ điện áp ra: $U_{out} = A_v \\times V_b = 20 \\times 100\\text{ mV} = 2\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c2_43",
+    "question": "Tham số nào trong số sau đây liên quan đến việc tính hệ số ổn định của BJT khi đang hoạt động?",
+    "image": null,
+    "code": null,
+    "options": ["$\\alpha$", "$I_B$", "$U_{BE}$", "$U_{CE}$"],
+    "answer": 2,
+    "explanation": "Hệ số ổn định nhiệt của BJT được tính dựa trên sự biến thiên của 3 tham số: $I_{C0}$, $U_{BE}$ và $\\beta$."
+  },
+  {
+    "id": "ckdt_c2_44",
+    "question": "Một BJT đang hoạt động ở chế độ khuếch đại. Khi nhiệt độ BJT tăng hoặc giảm, tham số bị thay đổi là:",
+    "image": null,
+    "code": null,
+    "options": ["$\\beta$", "$U_{BE}$", "$I_C$", "Cả 3"],
+    "answer": 3,
+    "explanation": "Khi nhiệt độ thay đổi, cả $\\beta$, $U_{BE}$ và dòng $I_C$ đều bị biến thiên theo."
+  },
+  {
+    "id": "ckdt_c2_45",
+    "question": "Một BJT đang hoạt động ở chế độ khuếch đại. Khi nhiệt độ tăng thì tham số nào giảm?",
+    "image": null,
+    "code": null,
+    "options": ["$\\beta$", "$U_{BE}$", "$I_C$", "$\\beta$ và $I_C$"],
+    "answer": 1,
+    "explanation": "Khi nhiệt độ tăng, điện áp mở $U_{BE}$ giảm (khoảng $-2\\text{ mV}/^\\circ\\text{C}$), còn $\\beta$ và $I_C$ tăng lên."
+  },
+  {
+    "id": "ckdt_c2_46",
+    "question": "Một BJT đang hoạt động ở chế độ khuếch đại. Khi nhiệt độ tăng thì tham số nào tăng?",
+    "image": null,
+    "code": null,
+    "options": ["$I_C$", "$U_{BE}$", "$I_B$", "$U_{BE}$ và $I_B$"],
+    "answer": 0,
+    "explanation": "Nhiệt độ tăng làm tăng dòng rò $I_{C0}$ và hệ số $\\beta$, dẫn đến dòng collector $I_C$ tăng lên."
+  },
+  {
+    "id": "ckdt_c2_47",
+    "question": "Đối với BJT làm việc ở chế độ khuếch đại, điều kiện cần để điểm làm việc tĩnh (1 chiều) của nó nằm ở giữa đường tải tĩnh (1 chiều) là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Giá trị 1 chiều của $U_{CE}$ đạt cực đại và $I_C = I_{C,\\max}/2$",
+      "Giá trị 1 chiều của $U_{CE}$ bằng 1 nửa giá trị điện áp nguồn cung cấp và $I_C = I_{C,\\max}$",
+      "Các phương án đưa ra đều sai",
+      "Giá trị 1 chiều của $U_{CE}$ bằng 1 nửa giá trị điện áp nguồn cung và $I_C = I_{C,\\max}/2$"
+    ],
+    "answer": 3,
+    "explanation": "Điểm làm việc tĩnh Q nằm chính giữa đường tải một chiều khi $U_{CEQ} = \\frac{V_{CC}}{2}$ và $I_{CQ} = \\frac{I_{C,\\max}}{2}$."
+  },
+  {
+    "id": "ckdt_c2_48",
+    "question": "[Cần chèn ảnh] 1 BJT chế tạo từ silic được phân cực bằng mạch phân áp ($V_{CC} = 15\\text{ V}, R_1 = 22\\text{ k}\\Omega, R_2 = 4.7\\text{ k}\\Omega, R_C = 1.5\\text{ k}\\Omega, R_E = 680\\,\\Omega$). Nếu điều chỉnh $R_1$ để dòng điện collector tăng lên thì điện áp chênh lệch giữa hai cực C và E sẽ:",
+    "image": null,
+    "code": null,
+    "options": ["Không đổi", "Tăng lên", "Giảm đi", "Không kết luận được"],
+    "answer": 2,
+    "explanation": "Ta có $U_{CE} \\approx V_{CC} - I_C (R_C + R_E)$. Khi $I_C$ tăng lên thì sụt áp trên $R_C, R_E$ tăng nên $U_{CE}$ giảm đi."
+  },
+  {
+    "id": "ckdt_c2_49",
+    "question": "[Cần chèn ảnh] BJT trong hình vẽ (mạch phân cực base) được chế tạo từ silic. Biết $V_{CC} = 9\\text{ V}, V_{BB} = 3.5\\text{ V}, R_C = 1\\text{ k}\\Omega, R_B = 200\\text{ k}\\Omega$ và $\\beta = 100$. Điện áp giữa cực C và cực E của BJT là xấp xỉ:",
+    "image": null,
+    "code": null,
+    "options": ["$0\\text{ V}$", "$9\\text{ V}$", "$7.6\\text{ V}$", "$4.85\\text{ V}$"],
+    "answer": 2,
+    "explanation": "$I_B = \\frac{3.5 - 0.7}{200\\text{k}} = 14\\,\\mu\\text{A} \\Rightarrow I_C = 100 \\times 14\\,\\mu\\text{A} = 1.4\\text{ mA}$. Vậy $U_{CE} = 9 - 1.4\\text{ mA} \\times 1\\text{ k}\\Omega = 7.6\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c2_50",
+    "question": "[Cần chèn ảnh] BJT trong hình vẽ (mạch phân cực base) được chế tạo từ silic. Biết $V_{CC} = V_{BB} = 10\\text{ V}, R_C = 1.5\\text{ k}\\Omega, R_B = 470\\text{ k}\\Omega$ và $\\beta = 180$. Điện áp 2 đầu điện trở $R_C$ là xấp xỉ:",
+    "image": null,
+    "code": null,
+    "options": ["$0\\text{ V}$", "$10\\text{ V}$", "$5.3\\text{ V}$", "$4.7\\text{ V}$"],
+    "answer": 2,
+    "explanation": "$I_B = \\frac{10 - 0.7}{470\\text{k}} \\approx 19.8\\,\\mu\\text{A} \\Rightarrow I_C = 180 \\times 19.8\\,\\mu\\text{A} \\approx 3.56\\text{ mA}$. Điện áp trên $R_C$: $U_{R_C} = I_C R_C \\approx 3.56 \\times 1.5 \\approx 5.3\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c2_51",
+    "question": "[Cần chèn ảnh] BJT trong hình vẽ được chế tạo từ silic. Biết $V_{CC} = 10\\text{ V}, R_C = 1\\text{ k}\\Omega$ và $U_{in} = 5\\text{ V}$. Để tạo ra dòng $I_B$ không nhỏ hơn $50\\,\\mu\\text{A}$, điện trở $R_B$ không được lớn hơn:",
+    "image": null,
+    "code": null,
+    "options": ["$100\\text{ k}\\Omega$", "$88\\text{ k}\\Omega$", "$50\\text{ k}\\Omega$", "$94\\text{ k}\\Omega$"],
+    "answer": 1,
+    "explanation": "Lấy $U_{BE} \\approx 0.6\\text{ V}$ (hoặc $0.7\\text{ V}$), ta có $R_B \\le \\frac{U_{in} - U_{BE}}{I_B} = \\frac{5 - 0.6}{50 \\times 10^{-6}} = 88\\text{ k}\\Omega$."
+  },
+  {
+    "id": "ckdt_c2_52",
+    "question": "[Cần chèn ảnh] BJT trong hình vẽ được cấu tạo từ silic. Biết $V_{CC} = 10\\text{ V}, R_C = 1\\text{ k}\\Omega$ và $U_{in} = 5\\text{ V}$. Trong thực tế, dòng điện collector bão hòa của BJT là:",
+    "image": null,
+    "code": null,
+    "options": ["Khoảng $9.7\\text{ mA}$", "Xấp xỉ $0\\text{ mA}$", "Đúng bằng $10\\text{ mA}$", "Khoảng $100\\text{ mA}$"],
+    "answer": 0,
+    "explanation": "Trong thực tế khi bão hòa $U_{CE(\\text{sat})} \\approx 0.3\\text{ V}$, nên $I_{C(\\text{sat})} = \\frac{V_{CC} - U_{CE(\\text{sat})}}{R_C} = \\frac{10 - 0.3}{1\\text{k}} = 9.7\\text{ mA}$."
+  },
+  {
+    "id": "ckdt_c2_53",
+    "question": "[Cần chèn ảnh] BJT trong hình vẽ đang làm việc ở chế độ bão hòa. Nếu dòng điện base tăng lên, dòng collector sẽ:",
+    "image": null,
+    "code": null,
+    "options": ["Giảm đi", "Tăng lên", "Gần như không đổi", "Ban đầu tăng lên, sau đó giảm đi"],
+    "answer": 2,
+    "explanation": "Khi BJT đã bão hòa, dòng $I_C$ đã đạt mức cực đại bị giới hạn bởi mạch ngoài ($V_{CC}/R_C$), nên tăng $I_B$ thì $I_C$ gần như không đổi."
+  },
+  {
+    "id": "ckdt_c2_54",
+    "question": "[Cần chèn ảnh] BJT trong hình vẽ được cấu tạo từ silic. Biết $V_{CC} = 10\\text{ V}, R_C = 1\\text{ k}\\Omega$ và $U_{in} = 5\\text{ V}$. Nếu giảm giá trị của điện trở $R_C$ thì giá trị của dòng collector cực đại sẽ:",
+    "image": null,
+    "code": null,
+    "options": ["Không đổi", "Giảm đi", "Tăng lên", "Không kết luận được"],
+    "answer": 2,
+    "explanation": "Dòng collector cực đại $I_{C,\\max} \\approx \\frac{V_{CC}}{R_C}$ tỉ lệ nghịch với $R_C$, nên giảm $R_C$ thì $I_{C,\\max}$ tăng lên."
+  },
+  {
+    "id": "ckdt_c2_55",
+    "question": "Mạch khuếch đại dùng BJT mắc theo mô hình C chung (CC) có đặc điểm:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hệ số khuếch đại điện áp xấp xỉ 1 và hệ số khuếch đại dòng điện xấp xỉ $\\beta$",
+      "Hệ số khuếch đại điện áp xấp xỉ $\\beta$ và hệ số khuếch đại dòng điện xấp xỉ 1",
+      "Hệ số khuếch đại điện áp lớn hơn 1 và hệ số khuếch đại dòng điện lớn hơn $\\beta$",
+      "Hệ số khuếch đại điện áp xấp xỉ $\\beta$ và hệ số khuếch đại dòng điện lớn hơn 1"
+    ],
+    "answer": 0,
+    "explanation": "Mạch C chung (lặp emitter) có hệ số khuếch đại áp $A_v \\approx 1$ và hệ số khuếch đại dòng $A_i \\approx \\beta + 1 \\approx \\beta$."
+  },
+  {
+    "id": "ckdt_c2_56",
+    "question": "Về mặt lý thuyết, nếu tăng $U_{CE}$ trong khi $U_{BE}$ của BJT được giữ nguyên thì:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Dòng điện base giảm nhẹ do tỷ lệ hạt dẫn tái hợp tại miền base giảm",
+      "Dòng điện base tăng nhẹ do tỷ lệ hạt dẫn tái hợp tại miền base tăng",
+      "Dòng điện base không đổi",
+      "Dòng điện base tăng tỷ lệ thuận với độ tăng của $U_{CE}$"
+    ],
+    "answer": 0,
+    "explanation": "Khi tăng $U_{CE}$, vùng nghèo CB mở rộng làm giảm bề rộng hiệu dụng miền Base (hiệu ứng Early), giảm tỷ lệ tái hợp tại B nên $I_B$ giảm nhẹ."
+  },
+  {
+    "id": "ckdt_c2_57",
+    "question": "Một BJT đang làm việc ở chế độ khuếch đại và được phân cực theo kiểu hồi tiếp emitter bởi các điện trở $R_B, R_C$ và $R_E$ nối tới các cực tương ứng. Một trong những giải pháp để tăng độ ổn định của điểm làm việc tĩnh (1 chiều) là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Giảm giá trị điện trở $R_E$",
+      "Tăng giá trị điện trở $R_E$",
+      "Mắc nối tiếp với $R_E$ 1 tụ điện",
+      "Mắc song song với $R_E$ 1 tụ điện"
+    ],
+    "answer": 1,
+    "explanation": "$R_E$ đóng vai trò hồi tiếp âm một chiều ổn định nhiệt; tăng giá trị $R_E$ giúp tăng độ ổn định của điểm làm việc tĩnh."
+  },
+  {
+    "id": "ckdt_c2_58",
+    "question": "[Cần chèn ảnh] BJT trong hình vẽ được làm từ silic ($V_{BB} = 3\\text{ V}, R_B = 10\\text{ k}\\Omega, R_C = 1\\text{ k}\\Omega, \\beta = 50, V_{CC} = 10\\text{ V}$). Nếu $V_{BB}$ tăng lên, dòng điện collector sẽ:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Giảm đi",
+      "Tăng lên",
+      "Gần như không đổi",
+      "Ban đầu không đổi, sau đó tăng lên"
+    ],
+    "answer": 2,
+    "explanation": "Ta có $I_B = \\frac{3 - 0.7}{10\\text{k}} = 0.23\\text{ mA} \\Rightarrow \\beta I_B = 11.5\\text{ mA} > I_{C,\\text{sat}} \\approx 10\\text{ mA}$. BJT đã bão hòa sẵn nên tăng $V_{BB}$ thì $I_C$ gần như không đổi."
+  },
+  {
+    "id": "ckdt_c2_59",
+    "question": "[Cần chèn ảnh] 1 BJT chế tạo từ silic được phân cực bằng mạch phân áp ($V_{CC} = 15\\text{ V}, R_1 = 22\\text{ k}\\Omega, R_2 = 4.7\\text{ k}\\Omega, R_C = 1.5\\text{ k}\\Omega, R_E = 680\\,\\Omega, \\beta = 150$). Nếu giảm giá trị của $\\beta$ xuống còn 100, dòng collector sẽ:",
+    "image": null,
+    "code": null,
+    "options": ["Gần như không đổi", "Tăng lên", "Giảm đi", "Không kết luận được"],
+    "answer": 0,
+    "explanation": "Mạch phân cực cầu phân áp thỏa mãn điều kiện ổn định ($\\beta R_E \\gg 10 R_2$) nên điểm làm việc tĩnh và dòng $I_C$ gần như không phụ thuộc vào $\\beta$."
+  },
+  {
+    "id": "ckdt_c2_60",
+    "question": "[Cần chèn ảnh] 1 BJT chế tạo từ silic được phân cực bằng mạch phân áp như hình. Nếu tăng điện áp nguồn cung lên, điện áp tại cực E của BJT sẽ:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Gần như không đổi",
+      "Giảm đi",
+      "Tăng lên",
+      "Ban đầu không đổi, sau đó giảm dần"
+    ],
+    "answer": 2,
+    "explanation": "Khi $V_{CC}$ tăng, điện áp phân áp $U_B \\approx V_{CC} \\frac{R_2}{R_1 + R_2}$ tăng, dẫn đến $U_E = U_B - 0.7\\text{ V}$ tăng lên."
+  },
+  {
+    "id": "ckdt_c2_61",
+    "question": "[Cần chèn ảnh] Một BJT chế tạo từ silic được phân cực bằng mạch phân áp ($V_{CC} = 15\\text{ V}, R_1 = 22\\text{ k}\\Omega, R_2 = 4.7\\text{ k}\\Omega, R_C = 1.5\\text{ k}\\Omega, R_E = 680\\,\\Omega, \\beta = 150$). Giá trị dòng emitter xấp xỉ:",
+    "image": null,
+    "code": null,
+    "options": ["$0.28\\text{ mA}$", "$2.8\\text{ mA}$", "$0.28\\text{ A}$", "$28\\text{ A}$"],
+    "answer": 1,
+    "explanation": "Dùng Thevenin: $U_{TH} = 15 \\cdot \\frac{4.7}{22 + 4.7} \\approx 2.64\\text{ V}$; $R_{TH} = 22 \\parallel 4.7 \\approx 3.87\\text{ k}\\Omega$. Suy ra $I_E = \\frac{2.64 - 0.7}{0.68\\text{k} + 3.87\\text{k}/151} \\approx 2.75\\text{ mA} \\approx 2.8\\text{ mA}$."
+  },
+  {
+    "id": "ckdt_c2_62",
+    "question": "[Cần chèn ảnh] Một BJT silic được phân cực bằng mạch phân áp như hình. Nếu tăng $R_2$ lên, điện áp trên cực B của BJT sẽ:",
+    "image": null,
+    "code": null,
+    "options": ["Tăng lên", "Giảm đi", "Không đổi", "Không kết luận được"],
+    "answer": 0,
+    "explanation": "Vì $U_B \\approx V_{CC} \\frac{R_2}{R_1 + R_2}$ nên khi tăng $R_2$, điện áp trên cực B sẽ tăng lên."
+  },
+  {
+    "id": "ckdt_c2_63",
+    "question": "Khi BJT làm việc trong vùng khuếch đại tuyến tính, phương trình nào trong số sau đây đúng?",
+    "image": null,
+    "code": null,
+    "options": [
+      "$I_C = \\beta \\times I_B$",
+      "$I_C = \\beta \\times I_C$",
+      "$I_B = \\beta \\times I_C$",
+      "$I_B = \\beta \\times I_E$"
+    ],
+    "answer": 0,
+    "explanation": "Trong vùng khuếch đại tuyến tính, dòng collector tỉ lệ thuận với dòng base theo hệ số $\\beta$: $I_C = \\beta I_B$."
+  },
+  {
+    "id": "ckdt_c2_64",
+    "question": "Khi đang hoạt động, một BJT có $I_E = 10\\text{ mA}$ và $I_C = 9.95\\text{ mA}$. $I_B$ có giá trị:",
+    "image": null,
+    "code": null,
+    "options": ["$1\\text{ mA}$", "$19.95\\text{ mA}$", "$0.5\\text{ mA}$", "$0.05\\text{ mA}$"],
+    "answer": 3,
+    "explanation": "Ta có $I_E = I_B + I_C \\Rightarrow I_B = I_E - I_C = 10 - 9.95 = 0.05\\text{ mA}$."
+  },
+  {
+    "id": "ckdt_c2_65",
+    "question": "Để một BJT làm việc ở chế độ khuếch đại tín hiệu biên độ nhỏ thì:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Tiếp xúc giữa các cực E-B phân cực thuận, tiếp xúc giữa các cực C-B phân cực thuận",
+      "Tiếp xúc giữa các cực E-B phân cực thuận, tiếp xúc giữa các cực C-B phân cực ngược",
+      "Tiếp xúc giữa các cực E-B phân cực ngược, tiếp xúc giữa các cực C-B phân cực ngược",
+      "Sai hết"
+    ],
+    "answer": 1,
+    "explanation": "Điều kiện để BJT làm việc ở chế độ khuếch đại là tiếp giáp E-B phân cực thuận và tiếp giáp C-B phân cực ngược."
+  },
+  {
+    "id": "ckdt_c2_66",
+    "question": "Mạch khuếch đại E chung (CE) có khả năng và đặc điểm là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Khuếch đại dòng điện, khuếch đại điện áp, điện áp ra ngược pha với điện áp vào",
+      "Khuếch đại dòng điện, khuếch đại điện áp, điện áp ra cùng pha với điện áp vào",
+      "Khuếch đại dòng điện, không khuếch đại điện áp, điện áp ra cùng pha với điện áp vào",
+      "Không khuếch đại dòng điện, khuếch đại điện áp, điện áp ra cùng pha với điện áp vào"
+    ],
+    "answer": 0,
+    "explanation": "Mạch E chung khuếch đại tốt cả dòng điện lẫn điện áp, và tín hiệu điện áp đầu ra ngược pha ($180^\\circ$) so với đầu vào."
+  },
+  {
+    "id": "ckdt_c2_67",
+    "question": "Khi đo điện áp giữa các chân của BJT trong 1 mạch phân cực, người ta thu được các giá trị là $U_{BE} = 0\\text{ V}$ và $U_{CB} = U_{CE} = E_c$, với $E_c$ là điện áp nguồn cung cấp cho BJT. Kết luận nào có lý nhất?",
+    "image": null,
+    "code": null,
+    "options": [
+      "BJT đang được phân cực ở chế độ khuếch đại",
+      "BJT đang được phân cực ở chế độ bão hòa",
+      "BJT đang được phân cực ở chế độ cắt dòng",
+      "BJT bị hỏng"
+    ],
+    "answer": 2,
+    "explanation": "$U_{BE} = 0\\text{ V}$ nghĩa là BJT không mở ($I_B = 0, I_C = 0$), dẫn đến không có sụt áp trên $R_C$ nên $U_{CE} = E_c$. BJT đang ở chế độ cắt dòng."
+  },
+  {
+    "id": "ckdt_c2_68",
+    "question": "Trong BJT loại PNP, hạt dẫn đa số cực base là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Cả điện tử tự do và lỗ trống",
+      "Các lỗ trống",
+      "Các điện tử tự do",
+      "Sai hết"
+    ],
+    "answer": 2,
+    "explanation": "Trong BJT PNP, miền Base là bán dẫn loại N nên hạt dẫn đa số là các điện tử tự do."
+  },
+  {
+    "id": "ckdt_c2_69",
+    "question": "Khi 1 BJT loại PNP làm việc ở chế độ khuếch đại, điện áp của các cực xếp theo thứ tự giảm dần từ trái qua phải là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$U_b, U_c, U_e$",
+      "$U_c, U_b, U_e$",
+      "$U_e, U_c, U_b$",
+      "$U_e, U_b, U_c$"
+    ],
+    "answer": 3,
+    "explanation": "Với PNP ở chế độ khuếch đại: $U_e > U_b > U_c$."
+  },
+  {
+    "id": "ckdt_c2_70",
+    "question": "Khi 1 BJT loại PNP làm việc ở chế độ khuếch đại, điện áp của các cực xếp theo thứ tự tăng dần từ trái qua phải là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$U_b, U_c, U_e$",
+      "$U_c, U_b, U_e$",
+      "$U_e, U_c, U_b$",
+      "$U_e, U_b, U_c$"
+    ],
+    "answer": 1,
+    "explanation": "Với PNP khuếch đại, thứ tự tăng dần là $U_c < U_b < U_e$."
+  },
+  {
+    "id": "ckdt_c2_71",
+    "question": "Khi 1 BJT loại NPN làm việc ở chế độ khuếch đại, điện áp của các cực xếp theo thứ tự tăng dần từ trái qua phải là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$U_b, U_c, U_e$",
+      "$U_c, U_b, U_e$",
+      "$U_e, U_c, U_b$",
+      "$U_e, U_b, U_c$"
+    ],
+    "answer": 3,
+    "explanation": "Với NPN khuếch đại, thứ tự tăng dần là $U_e < U_b < U_c$."
+  },
+  {
+    "id": "ckdt_c2_72",
+    "question": "Khi 1 BJT loại NPN làm việc ở chế độ khuếch đại, điện áp của các cực xếp theo thứ tự giảm dần từ trái qua phải là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$U_b, U_c, U_e$",
+      "$U_c, U_b, U_e$",
+      "$U_e, U_c, U_b$",
+      "$U_e, U_b, U_c$"
+    ],
+    "answer": 1,
+    "explanation": "Với NPN khuếch đại, thứ tự giảm dần là $U_c > U_b > U_e$."
+  },
+  {
+    "id": "ckdt_c2_73",
+    "question": "Khi một BJT loại PNP được chế tạo từ Ge làm việc trong vùng khuếch đại, điện áp của cực B so với cực E ($U_{BE}$) xấp xỉ:",
+    "image": null,
+    "code": null,
+    "options": ["$-0.3\\text{ V}$", "$0.3\\text{ V}$", "$0.7\\text{ V}$", "$-0.7\\text{ V}$"],
+    "answer": 0,
+    "explanation": "Với BJT PNP bằng Ge, $U_{EB} \\approx 0.3\\text{ V}$, do đó $U_{BE} = -U_{EB} \\approx -0.3\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c2_74",
+    "question": "BJT làm việc ở chế độ chuyển mạch khi hai tiếp giáp $J_e$ và $J_c$ ở trạng thái tương ứng là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Cùng thuận",
+      "Cùng ngược",
+      "Thuận - ngược",
+      "Ngược - thuận",
+      "Cùng thuận hoặc cùng ngược"
+    ],
+    "answer": 4,
+    "explanation": "Chế độ chuyển mạch (đóng/ngắt) gồm hai trạng thái: bão hòa (cùng thuận) và cắt dòng (cùng ngược)."
+  },
+  {
+    "id": "ckdt_c2_75",
+    "question": "Khi đang hoạt động, 1 BJT có $\\beta = 125, I_B = 30\\,\\mu\\text{A}$. Tính $I_C$:",
+    "image": null,
+    "code": null,
+    "options": ["$37.5\\text{ mA}$", "$3.75\\text{ A}$", "$375\\,\\mu\\text{A}$", "$3.75\\text{ mA}$"],
+    "answer": 3,
+    "explanation": "$I_C = \\beta \\cdot I_B = 125 \\times 30\\,\\mu\\text{A} = 3750\\,\\mu\\text{A} = 3.75\\text{ mA}$."
+  },
+  {
+    "id": "ckdt_c2_76",
+    "question": "Đặc tuyến ra của BJT mắc theo sơ đồ C chung (CC) là đồ thị của:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Dòng điện base theo điện áp collector-emitter",
+      "Dòng điện collector theo điện áp base-emitter",
+      "Dòng điện collector theo điện áp collector-emitter",
+      "Dòng điện emitter theo điện áp collector-emitter"
+    ],
+    "answer": 3,
+    "explanation": "Trong sơ đồ C chung, cực ra là cực E nên đặc tuyến ra biểu diễn dòng ra $I_E$ theo điện áp ra $U_{CE}$ (hay $U_{EC}$)."
+  },
+  {
+    "id": "ckdt_c2_77",
+    "question": "Khi đo điện áp chênh lệch giữa các chân của BJT trong một mạch phân cực, người ta thu được các giá trị là $U_{CB} = U_{CE} = U_{EB} = 0\\text{ V}$. Nếu cả $I_B$ và $I_C$ đều khác 0, kết luận nào có lý?",
+    "image": null,
+    "code": null,
+    "options": [
+      "BJT đang được phân cực ở chế độ khuếch đại",
+      "BJT đang được phân cực ở chế độ bão hòa",
+      "BJT đang được phân cực ở chế độ cắt dòng (ngưng dẫn)",
+      "BJT bị hỏng"
+    ],
+    "answer": 3,
+    "explanation": "Cả 3 điện áp giữa các chân đều bằng $0\\text{ V}$ trong khi vẫn có dòng $I_B, I_C$ chạy qua chứng tỏ các tiếp giáp bên trong đã bị chập (đánh thủng/hỏng)."
+  },
+  {
+    "id": "ckdt_c2_78",
+    "question": "Mối quan hệ giữa dòng $I_B, I_C, I_E$ trong BJT là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$I_E = I_B + I_C$",
+      "$I_C = I_B + I_E$",
+      "$I_B = I_C + I_E$",
+      "$I_B = I_C - I_E$"
+    ],
+    "answer": 0,
+    "explanation": "Theo định luật Kirchhoff về dòng điện cho BJT: $I_E = I_B + I_C$."
+  },
+  {
+    "id": "ckdt_c2_79",
+    "question": "Khi đang hoạt động, một BJT có $I_C = 5\\text{ mA}$ và $I_B = 20\\,\\mu\\text{A}$. Hệ số khuếch đại dòng 1 chiều $\\beta$ có giá trị bằng:",
+    "image": null,
+    "code": null,
+    "options": ["250", "100", "25", "4"],
+    "answer": 0,
+    "explanation": "$\\beta = \\frac{I_C}{I_B} = \\frac{5 \\times 10^{-3}}{20 \\times 10^{-6}} = 250$."
+  }
+] 

@@ -1,0 +1,841 @@
+[
+  {
+    "id": "ckdt_c5_01",
+    "question": "Mức logic của IC số là điện áp xoay chiều. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Mức logic 0 và 1 của IC số được biểu diễn bằng các mức điện áp một chiều (DC)."
+  },
+  {
+    "id": "ckdt_c5_02",
+    "question": "Có thể dùng nguồn xoay chiều $9\\text{ V}$ để cung cấp cho IC số làm việc. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "IC số chỉ sử dụng nguồn điện áp một chiều (DC), cấp nguồn xoay chiều sẽ làm hỏng IC."
+  },
+  {
+    "id": "ckdt_c5_03",
+    "question": "IC số họ TTL có thể dùng nguồn điện áp 1 chiều $9\\text{ V}$. Đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "IC số họ TTL tiêu chuẩn chỉ làm việc với nguồn một chiều $+5\\text{ V}$ (sai số $\\pm 5\\%$)."
+  },
+  {
+    "id": "ckdt_c5_04",
+    "question": "IC số họ CMOS có thể dùng nguồn điện áp 1 chiều $9\\text{ V}$. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "IC số họ CMOS (như dòng 4000) có dải điện áp nguồn rộng từ $3\\text{ V}$ đến $15\\text{ V}$ (hoặc $18\\text{ V}$), nên dùng được nguồn $9\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c5_05",
+    "question": "Cổng logic OR có thể thực hiện phép toán cộng phủ định logic. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Cổng OR chỉ thực hiện phép cộng logic; phép cộng phủ định logic là chức năng của cổng NOR."
+  },
+  {
+    "id": "ckdt_c5_06",
+    "question": "Cổng logic OR ghép nối tiếp với cổng NOT có thể thực hiện phép toán cộng phủ định logic. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Cổng OR nối tiếp với cổng NOT tạo thành cổng NOR (phép cộng phủ định logic)."
+  },
+  {
+    "id": "ckdt_c5_07",
+    "question": "Vi mạch 74S04 có số lượng cổng logic và sơ đồ chân giống như vi mạch 74LS04. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Cùng mã chức năng `74xx04` (6 cổng NOT) nên số lượng cổng và sơ đồ chân hoàn toàn giống nhau, chỉ khác công nghệ chế tạo (S và LS)."
+  },
+  {
+    "id": "ckdt_c5_08",
+    "question": "Vi mạch 74HC04 có số lượng cổng logic và sơ đồ chân giống như vi mạch 74AS04. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Cả hai đều có mã chức năng `74xx04` nên giống hệt nhau về số lượng cổng (6 cổng NOT) và sơ đồ chân."
+  },
+  {
+    "id": "ckdt_c5_09",
+    "question": "Lề nhiễu mức cao của IC số là sự chênh lệch giữa điện áp vào mức cao giá trị cực tiểu $U_{IH,\\min}$ với nguồn cấp. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Lề nhiễu mức cao được tính bằng hiệu giữa điện áp RA mức cao cực tiểu và điện áp VÀO mức cao cực tiểu: $NM_H = U_{OH,\\min} - U_{IH,\\min}$."
+  },
+  {
+    "id": "ckdt_c5_10",
+    "question": "IC số họ CMOS chỉ có thể dùng nguồn điện áp 1 chiều $5\\text{ V}$. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "IC họ CMOS có thể hoạt động trong dải điện áp nguồn rộng (ví dụ $3\\text{ V} - 15\\text{ V}$ hoặc $2\\text{ V} - 6\\text{ V}$ tùy dòng)."
+  },
+  {
+    "id": "ckdt_c5_11",
+    "question": "Vi mạch số là vi mạch chỉ thực hiện các phép toán số học. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Vi mạch số xử lý tín hiệu số nói chung (thực hiện các hàm logic, lưu trữ, đếm, giải mã, số học...)."
+  },
+  {
+    "id": "ckdt_c5_12",
+    "question": "Bộ nhớ bán dẫn là một loại vi mạch số. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Bộ nhớ bán dẫn (RAM, ROM, Flash...) lưu trữ dữ liệu dạng nhị phân 0/1 nên là vi mạch số."
+  },
+  {
+    "id": "ckdt_c5_13",
+    "question": "Vi mạch ổn định điện áp một chiều là một loại vi mạch số. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "IC ổn áp (như 7805, LM317) là vi mạch tương tự (Analog IC), không phải vi mạch số."
+  },
+  {
+    "id": "ckdt_c5_14",
+    "question": "Vi mạch số TTL là loại vi mạch số có cấu trúc bao gồm 1 nửa là các transistor trường, 1 nửa là các transistor tiếp xúc lưỡng cực. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Vi mạch số TTL (Transistor-Transistor Logic) có cấu trúc chủ yếu từ các transistor lưỡng cực BJT."
+  },
+  {
+    "id": "ckdt_c5_15",
+    "question": "Vi mạch số TTL là loại vi mạch số có cấu trúc bao gồm chủ yếu là các transistor tiếp xúc lưỡng cực. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Họ TTL được chế tạo dựa trên công nghệ transistor lưỡng cực (BJT)."
+  },
+  {
+    "id": "ckdt_c5_16",
+    "question": "Vi mạch số CMOS là loại vi mạch số có cấu trúc bao gồm chủ yếu là các transistor trường loại JFET. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Vi mạch số CMOS được cấu tạo từ cặp E-MOSFET kênh N và kênh P, không phải JFET."
+  },
+  {
+    "id": "ckdt_c5_17",
+    "question": "Vi mạch số CMOS là loại vi mạch số có cấu trúc bao gồm chủ yếu là các transistor trường loại E-MOSFET. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "CMOS kết hợp bổ sung giữa E-MOSFET kênh N (NMOS) và E-MOSFET kênh P (PMOS)."
+  },
+  {
+    "id": "ckdt_c5_18",
+    "question": "Khi nói đến vi mạch số logic cơ bản là nói đến cổng logic. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Các cổng logic (AND, OR, NOT, NAND, NOR, XOR...) là những phần tử cơ bản nhất của vi mạch số."
+  },
+  {
+    "id": "ckdt_c5_19",
+    "question": "Tín hiệu logic sử dụng dòng điện của vi mạch số logic cơ bản họ TTL giống với biểu đồ mức logic dòng điện của vi mạch số logic cơ bản họ CMOS. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Mức dòng điện vào/ra của TTL (mA, $\\mu$A) và CMOS (rất nhỏ ở đầu vào, cỡ nA–$\\mu$A) hoàn toàn khác nhau."
+  },
+  {
+    "id": "ckdt_c5_20",
+    "question": "Biểu đồ mức logic dòng điện của vi mạch số logic cơ bản họ TTL là biểu đồ mức logic dòng điện của vi mạch số logic cơ bản họ CMOS. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Hai họ TTL và CMOS có đặc tính dòng điện đầu vào và đầu ra khác nhau hoàn toàn."
+  },
+  {
+    "id": "ckdt_c5_21",
+    "question": "Lề nhiễu của một vi mạch số thể hiện tính chống nhiễu của vi mạch số đó. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Lề nhiễu càng lớn thì khả năng chịu đựng điện áp nhiễu mà không làm sai lệch mức logic của IC càng cao."
+  },
+  {
+    "id": "ckdt_c5_22",
+    "question": "Các vi mạch số họ CMOS đều tương thích với nhau cả về mức logic điện áp và mức logic dòng điện (khi cùng nguồn cấp). Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Các IC cùng họ CMOS hoạt động ở cùng mức nguồn sẽ tương thích hoàn toàn về cả áp và dòng."
+  },
+  {
+    "id": "ckdt_c5_23",
+    "question": "Nếu xét sự tương thích về mức logic điện áp thì hoàn toàn ghép nối được vi mạch số họ TTL với vi mạch số họ CMOS cùng nguồn cung $+5\\text{ V}$. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Ở mức cao, TTL có $U_{OH,\\min} = 2.4\\text{ V}$, nhỏ hơn mức nhận cao tối thiểu $U_{IH,\\min} = 3.5\\text{ V}$ của CMOS nên không tương thích trực tiếp (cần điện trở kéo lên)."
+  },
+  {
+    "id": "ckdt_c5_24",
+    "question": "Hoàn toàn ghép nối được vi mạch số họ TTL với vi mạch số họ CMOS cùng nguồn cung cấp $+5\\text{ V}$, khi mức logic điện áp đầu ra của vi mạch số họ TTL ở mức thấp. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Ở mức thấp, $U_{OL,\\max}(\\text{TTL}) = 0.4\\text{ V} < U_{IL,\\max}(\\text{CMOS}) = 1.5\\text{ V}$, hoàn toàn tương thích."
+  },
+  {
+    "id": "ckdt_c5_25",
+    "question": "Hoàn toàn ghép nối được vi mạch số họ TTL với vi mạch số họ CMOS cùng nguồn cung cấp $+5\\text{ V}$, khi mức logic điện áp đầu ra của vi mạch số họ TTL ở mức cao. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Ở mức cao, $U_{OH,\\min}(\\text{TTL}) = 2.4\\text{ V} < U_{IH,\\min}(\\text{CMOS}) = 3.5\\text{ V}$, nên không tương thích."
+  },
+  {
+    "id": "ckdt_c5_26",
+    "question": "Nếu xét sự tương thích về mức logic điện áp thì hoàn toàn ghép nối được vi mạch số họ CMOS với vi mạch số TTL cùng nguồn cung $+5\\text{ V}$. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "CMOS có $U_{OH,\\min} \\approx 4.9\\text{ V} > 2.0\\text{ V}$ và $U_{OL,\\max} \\approx 0.1\\text{ V} < 0.8\\text{ V}$, hoàn toàn tương thích về điện áp khi lái đầu vào TTL."
+  },
+  {
+    "id": "ckdt_c5_27",
+    "question": "Nếu xét sự tương thích về mức logic dòng điện thì hoàn toàn ghép nối được vi mạch số bất kỳ họ CMOS với vi mạch số họ TTL cùng nguồn cung cấp $+5\\text{ V}$. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Ở mức thấp, dòng thu $I_{OL}$ của nhiều IC CMOS nhỏ hơn dòng $I_{IL}$ ($1.6\\text{ mA}$) của Standard TTL nên không tương thích trực tiếp về dòng."
+  },
+  {
+    "id": "ckdt_c5_28",
+    "question": "Hoàn toàn ghép nối được vi mạch số họ CMOS với vi mạch số họ TTL cùng nguồn cung cấp $+5\\text{ V}$, khi mức logic điện áp đầu ra của vi mạch số họ CMOS ở mức cao. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Ở mức cao, CMOS thỏa mãn cả mức áp ($4.9\\text{ V} > 2\\text{ V}$) lẫn dòng ($I_{IH}$ của TTL chỉ $40\\,\\mu\\text{A}$)."
+  },
+  {
+    "id": "ckdt_c5_29",
+    "question": "Với cổng logic OR 2 đầu vào, đầu ra ở mức thấp khi:",
+    "image": null,
+    "code": null,
+    "options": [
+      "1 trong 2 đầu vào ở mức thấp",
+      "1 trong 2 đầu vào ở mức cao",
+      "Cả 2 đầu vào ở mức cao",
+      "Cả 2 đầu vào ở mức thấp"
+    ],
+    "answer": 3,
+    "explanation": "Cổng OR chỉ cho đầu ra bằng 0 khi TẤT CẢ các đầu vào đều bằng 0."
+  },
+  {
+    "id": "ckdt_c5_30",
+    "question": "Với cổng logic AND 2 đầu vào, đầu ra ở mức thấp khi:",
+    "image": null,
+    "code": null,
+    "options": [
+      "1 trong 2 đầu vào ở mức thấp",
+      "1 trong 2 đầu vào ở mức cao",
+      "Cả 2 đầu vào ở mức cao",
+      "Cả 2 đầu vào ở mức thấp",
+      "Các đáp án đưa ra đều sai"
+    ],
+    "answer": 0,
+    "explanation": "Với cổng AND, chỉ cần có ít nhất 1 đầu vào ở mức thấp (0) là đầu ra sẽ ở mức thấp (0)."
+  },
+  {
+    "id": "ckdt_c5_31",
+    "question": "Với cổng logic OR 2 đầu vào, đầu ra ở mức cao khi:",
+    "image": null,
+    "code": null,
+    "options": [
+      "1 trong 2 đầu vào ở mức thấp",
+      "1 trong 2 đầu vào ở mức cao",
+      "Cả 2 đầu vào ở mức cao",
+      "Cả 2 đầu vào ở mức thấp",
+      "Các đáp án đưa ra đều sai"
+    ],
+    "answer": 1,
+    "explanation": "Với cổng OR, chỉ cần có ít nhất 1 đầu vào ở mức cao (1) là đầu ra ở mức cao (1)."
+  },
+  {
+    "id": "ckdt_c5_32",
+    "question": "Với cổng logic NAND 2 đầu vào, đầu ra ở mức thấp khi:",
+    "image": null,
+    "code": null,
+    "options": [
+      "1 trong 2 đầu vào ở mức thấp",
+      "1 trong 2 đầu vào ở mức cao",
+      "Cả 2 đầu vào ở mức cao",
+      "Cả 2 đầu vào ở mức thấp",
+      "Các đáp án đưa ra đều sai"
+    ],
+    "answer": 2,
+    "explanation": "Cổng NAND là đảo của AND nên đầu ra chỉ bằng 0 khi cả 2 đầu vào đều bằng 1."
+  },
+  {
+    "id": "ckdt_c5_33",
+    "question": "Với cổng logic NAND 2 đầu vào, đầu ra ở mức cao khi:",
+    "image": null,
+    "code": null,
+    "options": [
+      "1 trong 2 đầu vào ở mức thấp",
+      "1 trong 2 đầu vào ở mức cao",
+      "Cả 2 đầu vào ở mức cao",
+      "Cả 2 đầu vào ở mức thấp",
+      "Các đáp án đưa ra đều sai"
+    ],
+    "answer": 0,
+    "explanation": "Với cổng NAND, chỉ cần có ít nhất 1 đầu vào bằng 0 là đầu ra sẽ bằng 1."
+  },
+  {
+    "id": "ckdt_c5_34",
+    "question": "Với cổng logic NOR 2 đầu vào, đầu ra ở mức thấp khi:",
+    "image": null,
+    "code": null,
+    "options": [
+      "1 trong 2 đầu vào ở mức thấp",
+      "1 trong 2 đầu vào ở mức cao",
+      "Cả 2 đầu vào ở mức cao",
+      "Cả 2 đầu vào ở mức thấp",
+      "Các đáp án đưa ra đều sai"
+    ],
+    "answer": 1,
+    "explanation": "Cổng NOR là đảo của OR nên chỉ cần 1 trong 2 đầu vào bằng 1 là đầu ra bằng 0."
+  },
+  {
+    "id": "ckdt_c5_35",
+    "question": "Với cổng logic NOR 2 đầu vào, đầu ra ở mức cao khi:",
+    "image": null,
+    "code": null,
+    "options": [
+      "1 trong 2 đầu vào ở mức thấp",
+      "1 trong 2 đầu vào ở mức cao",
+      "Cả 2 đầu vào ở mức cao",
+      "Cả 2 đầu vào ở mức thấp",
+      "Các đáp án đưa ra đều sai"
+    ],
+    "answer": 3,
+    "explanation": "Cổng NOR chỉ cho đầu ra ở mức cao (1) khi cả 2 đầu vào đều ở mức thấp (0)."
+  },
+  {
+    "id": "ckdt_c5_36",
+    "question": "IC số loại standard TTL 74 có mức logic điện áp thấp ở đầu vào là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Từ $0\\text{ V}$ đến $0.4\\text{ V}$",
+      "Từ $0\\text{ V}$ đến $0.5\\text{ V}$",
+      "Từ $0\\text{ V}$ đến $0.8\\text{ V}$",
+      "Từ $0\\text{ V}$ đến $2\\text{ V}$"
+    ],
+    "answer": 2,
+    "explanation": "Với Standard TTL: đầu vào mức thấp $U_{IL} \\in [0\\text{ V}, 0.8\\text{ V}]$."
+  },
+  {
+    "id": "ckdt_c5_37",
+    "question": "IC số loại standard TTL 74 có mức logic điện áp thấp ở đầu ra là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Từ $0\\text{ V}$ đến $0.4\\text{ V}$",
+      "Từ $0\\text{ V}$ đến $0.5\\text{ V}$",
+      "Từ $0\\text{ V}$ đến $0.8\\text{ V}$",
+      "Từ $0\\text{ V}$ đến $2\\text{ V}$"
+    ],
+    "answer": 0,
+    "explanation": "Với Standard TTL: đầu ra mức thấp $U_{OL} \\in [0\\text{ V}, 0.4\\text{ V}]$."
+  },
+  {
+    "id": "ckdt_c5_38",
+    "question": "IC số loại standard TTL 74 có mức logic điện áp cao ở đầu ra là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Từ $2\\text{ V}$ đến $5\\text{ V}$",
+      "Từ $2.4\\text{ V}$ đến $5\\text{ V}$",
+      "$5\\text{ V}$",
+      "Từ $2.4\\text{ V}$ đến $5\\text{ V}$ hoặc $5\\text{ V}$"
+    ],
+    "answer": 1,
+    "explanation": "Với Standard TTL: đầu ra mức cao $U_{OH} \\in [2.4\\text{ V}, 5\\text{ V}]$."
+  },
+  {
+    "id": "ckdt_c5_39",
+    "question": "IC số loại standard TTL 74 có mức logic điện áp cao ở đầu vào là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Từ $2\\text{ V}$ đến $5\\text{ V}$",
+      "Từ $2.4\\text{ V}$ đến $5\\text{ V}$",
+      "$5\\text{ V}$",
+      "Từ $2.4\\text{ V}$ đến $5\\text{ V}$ hoặc $5\\text{ V}$"
+    ],
+    "answer": 0,
+    "explanation": "Với Standard TTL: đầu vào mức cao $U_{IH} \\in [2\\text{ V}, 5\\text{ V}]$."
+  },
+  {
+    "id": "ckdt_c5_40",
+    "question": "IC số loại CMOS 74HC (nguồn $5\\text{ V}$) có mức logic điện áp thấp ở đầu vào là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$0\\text{ V} - 0.1\\text{ V}$",
+      "$0 - 0.5\\text{ V}$",
+      "$0 - 0.8\\text{ V}$",
+      "$0 - 1.5\\text{ V}$"
+    ],
+    "answer": 3,
+    "explanation": "Với CMOS 74HC nguồn $5\\text{ V}$, mức thấp đầu vào là từ $0\\text{ V}$ đến $1.5\\text{ V}$ (xấp xỉ $30\\% V_{DD}$)."
+  },
+  {
+    "id": "ckdt_c5_41",
+    "question": "IC số loại CMOS 74HCT có mức logic điện áp thấp ở đầu vào là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$0\\text{ V} - 0.1\\text{ V}$",
+      "$0 - 5\\text{ V}$",
+      "$0 - 0.8\\text{ V}$",
+      "$0 - 1\\text{ V}$"
+    ],
+    "answer": 2,
+    "explanation": "Chữ T trong 74HCT là TTL-compatible, nên mức áp đầu vào giống hệt TTL: mức thấp từ $0 - 0.8\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c5_42",
+    "question": "IC số loại CMOS 74HCT dùng nguồn điện áp $5\\text{ V}$ có mức logic điện áp cao ở đầu vào là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$2\\text{ V} - 5\\text{ V}$",
+      "$3.5 - 5\\text{ V}$",
+      "$3.8 - 5\\text{ V}$",
+      "$4.9 - 5\\text{ V}$"
+    ],
+    "answer": 0,
+    "explanation": "74HCT tương thích mức áp đầu vào của TTL nên mức cao đầu vào là $2\\text{ V} - 5\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c5_43",
+    "question": "IC số loại CMOS 74HC dùng nguồn điện áp $5\\text{ V}$ có mức logic điện áp cao ở đầu vào là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$2\\text{ V} - 5\\text{ V}$",
+      "$3.5 - 5\\text{ V}$",
+      "$3.8 - 5\\text{ V}$",
+      "$4.9 - 5\\text{ V}$"
+    ],
+    "answer": 1,
+    "explanation": "Với CMOS 74HC nguồn $5\\text{ V}$, mức cao đầu vào từ $3.5\\text{ V}$ đến $5\\text{ V}$ (xấp xỉ $70\\% V_{DD}$)."
+  },
+  {
+    "id": "ckdt_c5_44",
+    "question": "IC số loại CMOS 74HC dùng nguồn điện áp $5\\text{ V}$ có mức logic điện áp cao ở đầu ra là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$2\\text{ V} - 5\\text{ V}$",
+      "$3.5 - 5\\text{ V}$",
+      "$3.8 - 5\\text{ V}$",
+      "$4.9 - 5\\text{ V}$"
+    ],
+    "answer": 3,
+    "explanation": "Đầu ra mức cao của CMOS 74HC rất sát nguồn cung: từ $4.9\\text{ V}$ đến $5\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c5_45",
+    "question": "IC số loại CMOS 74HCT dùng nguồn điện áp $5\\text{ V}$ có mức logic điện áp cao ở đầu ra là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$2\\text{ V} - 5\\text{ V}$",
+      "$3.5 - 5\\text{ V}$",
+      "$3.8 - 5\\text{ V}$",
+      "$4.9 - 5\\text{ V}$"
+    ],
+    "answer": 3,
+    "explanation": "Đầu ra của 74HCT vẫn là tầng CMOS nên mức cao đầu ra đạt $4.9\\text{ V} - 5\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c5_46",
+    "question": "IC số loại standard TTL 74 có mức logic dòng điện đầu ra ở mức cao ($I_{OH}$) là:",
+    "image": null,
+    "code": null,
+    "options": ["$0.4\\text{ mA}$", "$40\\,\\mu\\text{A}$", "$20\\,\\mu\\text{A}$", "$1.6\\text{ mA}$"],
+    "answer": 0,
+    "explanation": "Standard TTL 74 có $I_{OH} = 0.4\\text{ mA}$ ($400\\,\\mu\\text{A}$)."
+  },
+  {
+    "id": "ckdt_c5_47",
+    "question": "IC số loại standard TTL 74 có mức logic dòng điện đầu vào ở mức cao ($I_{IH}$) là:",
+    "image": null,
+    "code": null,
+    "options": ["$0.4\\text{ mA}$", "$40\\,\\mu\\text{A}$", "$100\\,\\mu\\text{A}$", "$1.6\\text{ mA}$"],
+    "answer": 1,
+    "explanation": "Standard TTL 74 có $I_{IH} = 40\\,\\mu\\text{A}$."
+  },
+  {
+    "id": "ckdt_c5_48",
+    "question": "IC số loại standard TTL 74 có mức logic dòng điện đầu vào ở mức thấp ($I_{IL}$) là:",
+    "image": null,
+    "code": null,
+    "options": ["$0.4\\text{ mA}$", "$40\\,\\mu\\text{A}$", "$100\\,\\mu\\text{A}$", "$1.6\\text{ mA}$"],
+    "answer": 3,
+    "explanation": "Standard TTL 74 có $I_{IL} = 1.6\\text{ mA}$."
+  },
+  {
+    "id": "ckdt_c5_49",
+    "question": "IC số loại standard TTL 74 có mức logic dòng điện đầu ra ở mức thấp ($I_{OL}$) là:",
+    "image": null,
+    "code": null,
+    "options": ["$16\\text{ mA}$", "$40\\,\\mu\\text{A}$", "$100\\,\\mu\\text{A}$", "$1.6\\text{ mA}$"],
+    "answer": 0,
+    "explanation": "Standard TTL 74 có $I_{OL} = 16\\text{ mA}$ (nên Fan-out $= 16\\text{ mA} / 1.6\\text{ mA} = 10$)."
+  },
+  {
+    "id": "ckdt_c5_50",
+    "question": "Hệ số tải đầu ra Fan-out của IC họ TTL được định nghĩa là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Số đầu vào logic tối đa mà một đầu ra có thể điều khiển được",
+      "Số đầu vào logic tối thiểu mà một đầu ra có thể điều khiển được",
+      "Tổng số đầu vào/đầu ra logic mà một đầu ra có thể điều khiển được",
+      "Số đầu ra logic tối đa mà một đầu ra có thể điều khiển được"
+    ],
+    "answer": 0,
+    "explanation": "Fan-out là số lượng đầu vào cổng logic cùng họ tối đa mà một đầu ra có thể kéo tải mà vẫn giữ đúng mức logic chuẩn."
+  },
+  {
+    "id": "ckdt_c5_51",
+    "question": "Số lượng cổng logic bên trong một IC số logic cơ bản bất kỳ là bao nhiêu?",
+    "image": null,
+    "code": null,
+    "options": ["Luôn là 2", "Luôn là 4", "Tùy loại IC (có thể là 1, 2, 4 hoặc 6)", "Luôn là 6"],
+    "answer": 2,
+    "explanation": "Tùy loại IC mà số cổng bên trong khác nhau (ví dụ: 7404 có 6 cổng NOT, 7400 có 4 cổng NAND 2 đầu vào, 7420 có 2 cổng NAND 4 đầu vào)."
+  },
+  {
+    "id": "ckdt_c5_52",
+    "question": "Đầu vào hoặc đầu ra của 1 cổng logic bất kỳ:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Sẽ ở mức logic 0 hoặc mức logic 1",
+      "Sẽ ở mức logic 0 và mức logic 1",
+      "Luôn ở mức logic 0",
+      "Luôn ở mức logic 1"
+    ],
+    "answer": 0,
+    "explanation": "Tại một thời điểm, mỗi chân logic chỉ nhận một trong hai trạng thái: mức 0 (thấp) hoặc mức 1 (cao)."
+  },
+  {
+    "id": "ckdt_c5_53",
+    "question": "Theo tiêu chuẩn, giá trị điện áp cung cấp cho vi mạch số logic họ TTL:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Là điện áp 1 chiều có giá trị $0\\text{ V}$",
+      "Là điện áp 1 chiều có giá trị $5\\text{ V}$",
+      "Là điện áp xoay chiều có giá trị $5\\text{ V}$",
+      "Là điện áp 1 chiều có giá trị $3.3\\text{ V}$"
+    ],
+    "answer": 1,
+    "explanation": "Nguồn chuẩn cho họ TTL là điện áp một chiều $+5\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c5_54",
+    "question": "Mức logic có điện áp cao (mức logic 1) ở đầu vào hoặc đầu ra của một cổng logic bất kỳ họ TTL là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Là điện áp 1 chiều có giá trị $0\\text{ V}$",
+      "Là điện áp 1 chiều có giá trị $1\\text{ V}$",
+      "Là điện áp 1 chiều có giá trị $4\\text{ V} - 5\\text{ V}$",
+      "Là điện áp xoay chiều có biên độ từ $4\\text{ V} - 5\\text{ V}$"
+    ],
+    "answer": 2,
+    "explanation": "Mức logic 1 của họ TTL là điện áp một chiều nằm trong dải cao (vào $\\ge 2\\text{ V}$, ra $\\ge 2.4\\text{ V}$, thường xấp xỉ $4\\text{ V} - 5\\text{ V}$)."
+  },
+  {
+    "id": "ckdt_c5_55",
+    "question": "Mức logic có điện áp thấp (mức logic 0) ở đầu vào hoặc đầu ra của một cổng logic bất kỳ họ TTL là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Là điện áp 1 chiều có giá trị $0\\text{ V}$",
+      "Là điện áp 1 chiều có giá trị $1\\text{ V}$",
+      "Là điện áp 1 chiều có giá trị $2\\text{ V}$",
+      "Là điện áp 1 chiều có giá trị $3\\text{ V}$"
+    ],
+    "answer": 0,
+    "explanation": "Mức logic 0 của họ TTL là điện áp một chiều gần $0\\text{ V}$ (ra $\\le 0.4\\text{ V}$, vào $\\le 0.8\\text{ V}$)."
+  },
+  {
+    "id": "ckdt_c5_56",
+    "question": "Lề nhiễu của 1 vi mạch số logic cơ bản bất kỳ:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Là sự chênh lệch giữa các mức logic ở đầu vào",
+      "Là sự chênh lệch giữa các mức logic ở đầu ra",
+      "Là sự chênh lệch giữa các mức logic ở đầu vào và đầu ra",
+      "Là vùng bất định ở đầu vào hoặc đầu ra"
+    ],
+    "answer": 2,
+    "explanation": "Lề nhiễu gồm $NM_H = U_{OH,\\min} - U_{IH,\\min}$ và $NM_L = U_{IL,\\max} - U_{OL,\\max}$, thể hiện sự chênh lệch giữa mức logic đầu ra và đầu vào."
+  },
+  {
+    "id": "ckdt_c5_57",
+    "question": "Thuật ngữ Fan-out của vi mạch số được gọi là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hệ số mức logic điện áp",
+      "Hệ số mức logic dòng điện",
+      "Hệ số tải",
+      "Hệ số ghép nối"
+    ],
+    "answer": 2,
+    "explanation": "Fan-out tiếng Việt gọi là hệ số tải đầu ra (khả năng mang tải của cổng logic)."
+  },
+  {
+    "id": "ckdt_c5_58",
+    "question": "Fan-out được xác định bởi:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Mức logic dòng điện đầu ra chia cho mức logic dòng điện đầu vào",
+      "Mức logic điện áp đầu ra chia cho mức logic điện áp đầu vào",
+      "Số lượng tải đầu ra chia cho số lượng tải đầu vào",
+      "Điện áp đầu ra chia cho điện áp đầu vào"
+    ],
+    "answer": 0,
+    "explanation": "Công thức tính: $\\text{Fan-out} = \\min\\left(\\frac{I_{OH}}{I_{IH}}, \\frac{I_{OL}}{I_{IL}}\\right)$."
+  },
+  {
+    "id": "ckdt_c5_59",
+    "question": "[Cần chèn ảnh] Biểu đồ mức logic có các mốc $0\\text{ V} - 0.4\\text{ V} - 2.4\\text{ V} - 5\\text{ V}$ là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Biểu đồ mức logic điện áp đầu ra của vi mạch số họ CMOS",
+      "Biểu đồ mức logic điện áp đầu vào của vi mạch số họ CMOS",
+      "Biểu đồ mức logic điện áp đầu vào của vi mạch số loại standard TTL",
+      "Biểu đồ mức logic điện áp đầu ra của vi mạch số loại standard TTL"
+    ],
+    "answer": 3,
+    "explanation": "Mốc $0.4\\text{ V}$ ($U_{OL,\\max}$) và $2.4\\text{ V}$ ($U_{OH,\\min}$) là đặc trưng của đầu ra Standard TTL."
+  },
+  {
+    "id": "ckdt_c5_60",
+    "question": "[Cần chèn ảnh] Sơ đồ cấu trúc mạch gồm các transistor BJT $Q_1, Q_2, Q_3, Q_4, Q_5, Q_6$ và nguồn $+5\\text{ V}$ là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Sơ đồ mạch khuếch đại",
+      "Sơ đồ cấu trúc mạch của cổng logic họ TTL",
+      "Sơ đồ cấu trúc mạch của cổng logic họ CMOS",
+      "Sơ đồ mạch tạo dao động"
+    ],
+    "answer": 1,
+    "explanation": "Mạch dùng các transistor BJT và tầng ra đẩy kéo (totem-pole) với nguồn $+5\\text{ V}$ là cấu trúc điển hình của cổng logic họ TTL."
+  },
+  {
+    "id": "ckdt_c5_61",
+    "question": "[Cần chèn ảnh] Sơ đồ cấu trúc mạch gồm 2 PMOS mắc song song ở trên và 2 NMOS mắc nối tiếp ở dưới là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Sơ đồ cấu trúc mạch cổng logic loại NMOS",
+      "Sơ đồ cấu trúc mạch cổng logic loại PMOS",
+      "Sơ đồ cấu trúc mạch cổng logic loại CMOS",
+      "Sơ đồ cấu trúc mạch cổng logic loại JFET"
+    ],
+    "answer": 2,
+    "explanation": "Đây là cấu trúc cổng NAND 2 đầu vào thuộc họ CMOS (kết hợp cả PMOS và NMOS)."
+  },
+  {
+    "id": "ckdt_c5_62",
+    "question": "Khái niệm dòng thu (sink current) của vi mạch số là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Dòng điện đi ra của cổng logic tải (chảy vào đầu ra cổng điều khiển)",
+      "Dòng điện đi vào cổng logic tải",
+      "Dòng điện đi ra của cổng logic điều khiển",
+      "Dòng điện tổng của vi mạch số điều khiển"
+    ],
+    "answer": 0,
+    "explanation": "Khi cổng điều khiển ở mức thấp, dòng điện đi ra từ đầu vào cổng tải và chảy vào (thu vào) đầu ra của cổng điều khiển."
+  },
+  {
+    "id": "ckdt_c5_63",
+    "question": "Khái niệm dòng cấp (source current) của vi mạch số là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Dòng điện đi ra của cổng logic tải",
+      "Dòng điện đi ra của cổng logic điều khiển",
+      "Dòng điện đầu vào của vi mạch số điều khiển",
+      "Dòng điện trung bình vi mạch số tải"
+    ],
+    "answer": 1,
+    "explanation": "Khi cổng điều khiển ở mức cao, dòng điện đi ra (cấp ra) từ đầu ra cổng điều khiển để chảy vào đầu vào cổng tải."
+  },
+  {
+    "id": "ckdt_c5_64",
+    "question": "[Cần chèn ảnh] Biểu đồ mức logic có các mốc $0\\text{ V} - 1.5\\text{ V} - 3.5\\text{ V} - 5\\text{ V}$ là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Biểu đồ mức logic điện áp đầu ra của vi mạch số họ CMOS",
+      "Biểu đồ mức logic điện áp đầu vào của vi mạch số họ CMOS",
+      "Biểu đồ mức logic điện áp đầu vào của vi mạch số loại standard TTL",
+      "Biểu đồ mức logic điện áp đầu ra của vi mạch số loại standard TTL"
+    ],
+    "answer": 1,
+    "explanation": "Mốc $1.5\\text{ V}$ ($U_{IL,\\max}$) và $3.5\\text{ V}$ ($U_{IH,\\min}$) là biểu đồ mức logic điện áp đầu vào của họ CMOS nguồn $5\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c5_65",
+    "question": "[Cần chèn ảnh] Sơ đồ cấu trúc mạch kết hợp cả MOSFET kênh P và kênh N là sơ đồ nào?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Sơ đồ cấu trúc mạch của cổng logic loại NMOS",
+      "Sơ đồ cấu trúc mạch của cổng logic loại PMOS",
+      "Sơ đồ cấu trúc mạch của cổng logic loại CMOS",
+      "Sơ đồ cấu trúc mạch của cổng logic loại JFET"
+    ],
+    "answer": 2,
+    "explanation": "Sự kết hợp đồng thời PMOS và NMOS tạo nên cấu trúc cổng logic họ CMOS."
+  },
+  {
+    "id": "ckdt_c5_66",
+    "question": "[Cần chèn ảnh] Cần phải thay đổi gì để mạch trong hình vẽ (1 PMOS ở trên nối $V_{DD}$, 1 NMOS ở dưới nối $V_{SS}$, chung cực G) trở thành sơ đồ của 1 cổng NOT họ CMOS?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Không cần thay đổi gì",
+      "Cần thay thế $Q_1$ và $Q_2$ bằng 2 D-MOSFET có loại kênh dẫn tương ứng",
+      "Cần hoán đổi 2 cực D và S của $Q_1$ với nhau",
+      "Cần hoán đổi 2 cực D và S của $Q_2$ với nhau"
+    ],
+    "answer": 0,
+    "explanation": "Sơ đồ đã đúng chuẩn cấu trúc của một cổng NOT CMOS (PMOS kéo lên, NMOS kéo xuống)."
+  },
+  {
+    "id": "ckdt_c5_67",
+    "question": "[Cần chèn ảnh] Sơ đồ mạch điện gồm 1 PMOS ở trên nối $V_{DD}$ và 1 NMOS ở dưới nối $V_{SS}$, $V_{in}$ nối chung 2 cực G, $V_{out}$ lấy ở điểm giữa thuộc loại cổng logic nào?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Cổng NOT CMOS",
+      "Cổng NAND CMOS",
+      "Cổng NOR CMOS",
+      "Cổng AND CMOS"
+    ],
+    "answer": 0,
+    "explanation": "Khi $V_{in} = 1$ thì NMOS dẫn kéo $V_{out} = 0$; khi $V_{in} = 0$ thì PMOS dẫn kéo $V_{out} = 1$. Đây là cổng đảo (NOT CMOS)."
+  },
+  {
+    "id": "ckdt_c5_68",
+    "question": "Dải điện áp ứng với mức logic 0 tại đầu vào của IC số họ CMOS tiêu chuẩn khi hoạt động với điện áp nguồn $5\\text{ V}$ là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Từ $0\\text{ V}$ đến $0.5\\text{ V}$",
+      "Từ $0\\text{ V}$ đến $0.8\\text{ V}$",
+      "Từ $0\\text{ V}$ đến $1.5\\text{ V}$",
+      "Từ $0\\text{ V}$ đến $2\\text{ V}$"
+    ],
+    "answer": 2,
+    "explanation": "Với nguồn $5\\text{ V}$, mức logic 0 đầu vào của CMOS tiêu chuẩn là $0\\text{ V} - 1.5\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c5_69",
+    "question": "Phát biểu nào sau đây ĐÚNG khi ghép nối các cổng logic với nhau?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Đầu ra của 2 cổng logic bất kỳ có thể được ghép nối trực tiếp với nhau khi cần thực hiện các hàm logic phức tạp",
+      "Đầu vào của 2 cổng logic không được ghép nối trực tiếp với nhau vì mức logic có thể khác nhau",
+      "Đầu ra 1 cổng logic họ TTL có thể kết nối tới 1 số lượng tùy ý đầu vào của các cổng logic họ TTL vì mức logic là luôn tương thích",
+      "Một cổng logic họ TTL có thể không duy trì được mức logic danh định tại đầu ra nếu nó kết nối tới quá nhiều đầu vào của các cổng logic họ TTL"
+    ],
+    "answer": 3,
+    "explanation": "Nếu số đầu vào tải vượt quá hệ số tải Fan-out cho phép, dòng tải quá lớn sẽ làm sai lệch điện áp đầu ra khỏi vùng logic danh định."
+  },
+  {
+    "id": "ckdt_c5_70",
+    "question": "Vi mạch số họ CMOS là loại vi mạch số có cấu trúc bao gồm chủ yếu là các Transistor trường loại E-MOSFET. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Họ CMOS sử dụng cặp E-MOSFET kênh N và kênh P."
+  },
+  {
+    "id": "ckdt_c5_71",
+    "question": "Phát biểu nào sau đây SAI khi nói về việc ghép nối các IC số với nhau?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hai IC số cùng họ luôn tương thích với nhau khi hoạt động ở cùng 1 mức điện áp nguồn",
+      "Hai IC số cùng họ có thể không tương thích với nhau khi mỗi IC được cấp điện áp bởi mỗi nguồn điện khác nhau",
+      "Hai IC số khác họ có thể không tương thích với nhau",
+      "Hai IC số khác họ luôn không tương thích với nhau"
+    ],
+    "answer": 3,
+    "explanation": "Hai IC khác họ vẫn có thể tương thích với nhau (ví dụ dòng CMOS 74HCT được thiết kế tương thích trực tiếp với họ TTL ở nguồn $5\\text{ V}$)."
+  },
+  {
+    "id": "ckdt_c5_72",
+    "question": "Nếu điện áp vào của IC số nằm trong vùng bất định, IC này sẽ bị hỏng do phải hoạt động sai thiết kế. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Điện áp vào nằm trong vùng bất định chỉ làm đầu ra không xác định được mức logic 0 hay 1 (sai logic), chứ không gây cháy hỏng IC."
+  }
+]

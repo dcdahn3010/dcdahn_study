@@ -1,0 +1,720 @@
+[
+  {
+    "id": "ckdt_c3_01",
+    "question": "MOSFET là transistor trường có kênh dẫn được chế tạo sẵn. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "MOSFET gồm 2 loại: D-MOSFET có kênh dẫn chế tạo sẵn, còn E-MOSFET không có kênh dẫn sẵn (kênh cảm ứng)."
+  },
+  {
+    "id": "ckdt_c3_02",
+    "question": "MOSFET là transistor trường bán dẫn oxyde kim loại. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "MOSFET là viết tắt của Metal-Oxide-Semiconductor Field-Effect Transistor (Transistor trường bán dẫn oxit kim loại)."
+  },
+  {
+    "id": "ckdt_c3_03",
+    "question": "D-MOSFET là transistor trường có kênh dẫn được chế tạo sẵn. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "D-MOSFET (Depletion MOSFET) có kênh dẫn vật lý được chế tạo sẵn nối giữa cực D và cực S."
+  },
+  {
+    "id": "ckdt_c3_04",
+    "question": "E-MOSFET là transistor trường có kênh dẫn được chế tạo sẵn. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "E-MOSFET (Enhancement MOSFET) không có kênh dẫn sẵn; kênh dẫn chỉ được hình thành khi đặt điện áp $U_{GS}$ vượt qua ngưỡng $U_{th}$."
+  },
+  {
+    "id": "ckdt_c3_05",
+    "question": "D-MOSFET kênh dẫn loại n có thể dùng thay thế cho JFET kênh dẫn loại n. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Khi phân cực $U_{GS} \\le 0$, D-MOSFET kênh n làm việc ở chế độ làm nghèo với đặc tuyến tương tự như JFET kênh n."
+  },
+  {
+    "id": "ckdt_c3_06",
+    "question": "E-MOSFET kênh dẫn loại n có thể dùng thay thế cho D-MOSFET kênh dẫn loại n. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "E-MOSFET kênh n chỉ làm việc với $U_{GS} > U_{th} > 0$, không thể hoạt động khi $U_{GS} \\le 0$ như D-MOSFET."
+  },
+  {
+    "id": "ckdt_c3_07",
+    "question": "Phương trình dòng điện cực máng của JFET, D-MOSFET và E-MOSFET là giống nhau. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "JFET và D-MOSFET dùng chung phương trình Shockley $I_D = I_{DSS}\\left(1 - \\frac{U_{GS}}{U_{GS(off)}}\\right)^2$, còn E-MOSFET dùng phương trình $I_D = K(U_{GS} - U_{th})^2$."
+  },
+  {
+    "id": "ckdt_c3_08",
+    "question": "Transistor trường JFET gồm mấy loại?",
+    "image": null,
+    "code": null,
+    "options": ["1", "2", "3", "4"],
+    "answer": 1,
+    "explanation": "JFET gồm 2 loại là JFET kênh n và JFET kênh p."
+  },
+  {
+    "id": "ckdt_c3_09",
+    "question": "Dòng điện cực máng trong JFET kênh n được tạo bởi các:",
+    "image": null,
+    "code": null,
+    "options": ["Lỗ trống", "Electron", "Cả 2", "Tất cả đều sai"],
+    "answer": 1,
+    "explanation": "FET là linh kiện đơn cực; trong JFET kênh n, dòng điện chỉ do hạt dẫn đa số là các electron tạo thành."
+  },
+  {
+    "id": "ckdt_c3_10",
+    "question": "Dòng điện cực máng bão hòa ($I_{DSS}$) trong JFET kênh N là dòng điện cực máng bão hòa ứng với điện áp giữa cực G và cực S bằng bao nhiêu?",
+    "image": null,
+    "code": null,
+    "options": ["$= 0\\text{ V}$", "$> 0\\text{ V}$", "$< 0\\text{ V}$", "$= U_p$ (Điện áp thắt kênh)"],
+    "answer": 0,
+    "explanation": "$I_{DSS}$ là dòng cực máng bão hòa cực đại đo được khi nối tắt cực G với cực S ($U_{GS} = 0\\text{ V}$)."
+  },
+  {
+    "id": "ckdt_c3_11",
+    "question": "Điện trở đầu vào ($r_v$) của transistor trường (FET) nói chung và JFET nói riêng có giá trị như thế nào?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Rất lớn",
+      "Rất bé (vài chục đến vài trăm $\\Omega$)",
+      "$= 0\\,\\Omega$",
+      "Không xác định"
+    ],
+    "answer": 0,
+    "explanation": "Do tiếp giáp GS phân cực ngược (ở JFET) hoặc có lớp cách điện $\\text{SiO}_2$ (ở MOSFET), điện trở đầu vào của FET rất lớn (từ vài $\\text{M}\\Omega$ đến hàng nghìn $\\text{M}\\Omega$)."
+  },
+  {
+    "id": "ckdt_c3_12",
+    "question": "Với một transistor trường JFET, khi điện áp giữa cực G và cực S bằng $(-U_p)$ (điện áp thắt kênh) thì dòng điện cực máng của nó có giá trị bằng:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Giá trị của dòng điện cực máng bão hòa / 2",
+      "Giá trị của dòng điện cực máng bão hòa / 4",
+      "$= 0\\text{ A}$",
+      "Giá trị của dòng điện cực máng bão hòa"
+    ],
+    "answer": 2,
+    "explanation": "Khi $U_{GS} = -U_p$ ($U_{GS(off)}$), kênh dẫn bị thắt hoàn toàn nên dòng điện cực máng $I_D = 0\\text{ A}$."
+  },
+  {
+    "id": "ckdt_c3_13",
+    "question": "Với một transistor trường JFET, khi điện áp giữa cực G và cực S bằng $0\\text{ V}$ thì dòng điện cực máng của nó (trong vùng bão hòa) có giá trị bằng:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Giá trị của dòng điện cực máng bão hòa",
+      "Giá trị của dòng điện cực máng bão hòa / 2",
+      "Giá trị của dòng điện cực máng bão hòa / 4",
+      "$= 0\\text{ A}$"
+    ],
+    "answer": 0,
+    "explanation": "Khi $U_{GS} = 0\\text{ V}$, thay vào phương trình Shockley ta được $I_D = I_{DSS}$ (dòng cực máng bão hòa)."
+  },
+  {
+    "id": "ckdt_c3_14",
+    "question": "Với JFET kênh n, khi điện áp giữa cực G và S càng âm thì:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Mức bão hòa của dòng điện cực máng càng lớn",
+      "Mức bão hòa của dòng điện cực máng càng nhỏ",
+      "Mức bão hòa của dòng điện cực máng không đổi",
+      "Tất cả các phương án trên đều sai"
+    ],
+    "answer": 1,
+    "explanation": "Khi $U_{GS}$ càng âm, vùng nghèo mở rộng làm hẹp kênh dẫn, khiến dòng $I_D$ bão hòa càng nhỏ."
+  },
+  {
+    "id": "ckdt_c3_15",
+    "question": "Với JFET kênh n, khi điện áp giữa cực G và S càng âm thì:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Điện áp thắt kênh càng lớn",
+      "Điện áp thắt kênh càng nhỏ",
+      "Điện áp thắt kênh không đổi",
+      "Tất cả phương án trên đều sai"
+    ],
+    "answer": 2,
+    "explanation": "Điện áp thắt kênh $U_p$ ($U_{GS(off)}$) là tham số vật lý cố định của từng con JFET, không thay đổi theo $U_{GS}$."
+  },
+  {
+    "id": "ckdt_c3_16",
+    "question": "Điện áp thắt kênh ($U_{GS(off)}$) của JFET kênh n có giá trị:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Âm ($< 0\\text{ V}$)",
+      "Dương ($> 0\\text{ V}$)",
+      "$= 0\\text{ V}$",
+      "$=$ giá trị nguồn điện áp cung cấp"
+    ],
+    "answer": 0,
+    "explanation": "Để phân cực ngược tiếp giáp P-N và khóa kênh dẫn loại n, cần đặt điện áp âm vào cực G so với cực S, nên $U_{GS(off)} < 0\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c3_17",
+    "question": "Vùng điện trở kênh dẫn của FET nói chung và của JFET nói riêng gọi là:",
+    "image": null,
+    "code": null,
+    "options": ["Vùng bão hòa", "Vùng tuyến tính", "Vùng cắt dòng", "Vùng đánh thủng"],
+    "answer": 1,
+    "explanation": "Vùng tuyến tính (hay vùng Ohmic) là vùng mà FET hoạt động như một điện trở có giá trị điều khiển bằng điện áp $U_{GS}$."
+  },
+  {
+    "id": "ckdt_c3_18",
+    "question": "JFET kênh dẫn loại n có thể làm việc được với trường hợp nào của điện áp giữa cực G-S và điện áp giữa cực D-S?",
+    "image": null,
+    "code": null,
+    "options": [
+      "$U_{GS} > 0; U_{DS} > 0$",
+      "$U_{GS} < 0; U_{DS} > 0$",
+      "$U_{GS} > 0; U_{DS} < 0$",
+      "$U_{GS} < 0; U_{DS} < 0$"
+    ],
+    "answer": 1,
+    "explanation": "JFET kênh n làm việc bình thường khi tiếp giáp GS phân cực ngược ($U_{GS} \\le 0$) và cực D dương hơn cực S ($U_{DS} > 0$)."
+  },
+  {
+    "id": "ckdt_c3_19",
+    "question": "JFET kênh dẫn loại n có thể làm việc được với trường hợp nào sau đây?",
+    "image": null,
+    "code": null,
+    "options": [
+      "$U_{GS} = 0\\text{ V}; U_{DS} = 0\\text{ V}$",
+      "$U_{GS} = 0\\text{ V}; U_{DS} < 0\\text{ V}$",
+      "$U_{GS} = 0\\text{ V}; U_{DS} > 0\\text{ V}$",
+      "Tất cả các phương án đều sai"
+    ],
+    "answer": 2,
+    "explanation": "Tại $U_{GS} = 0\\text{ V}$ và $U_{DS} > 0\\text{ V}$, JFET kênh n dẫn dòng cực đại ($I_{DSS}$)."
+  },
+  {
+    "id": "ckdt_c3_20",
+    "question": "Với JFET kênh n, khi điện áp giữa cực G và S càng âm thì:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Điện trở của kênh dẫn càng giảm",
+      "Điện trở của kênh dẫn càng tăng",
+      "Điện trở của kênh dẫn không đổi",
+      "Tất cả các phương án đều sai"
+    ],
+    "answer": 1,
+    "explanation": "Khi $U_{GS}$ càng âm, kênh dẫn càng bị thu hẹp lại nên điện trở của kênh dẫn càng tăng."
+  },
+  {
+    "id": "ckdt_c3_21",
+    "question": "Với JFET kênh n, khi điện áp giữa cực G và S ở trạng thái khóa thì:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Dòng điện cực máng rất lớn",
+      "Dòng điện cực máng không đổi",
+      "Dòng điện cực máng $= 0$",
+      "Tất cả các phương án đều sai"
+    ],
+    "answer": 2,
+    "explanation": "Ở trạng thái khóa ($U_{GS} \\le U_{GS(off)}$), kênh dẫn bị ngắt hoàn toàn nên $I_D = 0$."
+  },
+  {
+    "id": "ckdt_c3_22",
+    "question": "Vùng đầu tiên (gần gốc tọa độ của hệ đồ thị) trong đặc tuyến ra của JFET là:",
+    "image": null,
+    "code": null,
+    "options": ["Tuyến tính", "Bão hòa", "Đánh thủng", "Cắt dòng"],
+    "answer": 0,
+    "explanation": "Ngay sát gốc tọa độ (khi $U_{DS}$ còn nhỏ), dòng $I_D$ tăng gần như tuyến tính theo $U_{DS}$ — đây là vùng tuyến tính (Ohmic)."
+  },
+  {
+    "id": "ckdt_c3_23",
+    "question": "Một transistor trường nói chung và JFET nói riêng có thể được dùng như một điện trở được điều khiển bởi:",
+    "image": null,
+    "code": null,
+    "options": ["Dòng điện", "Điện áp", "Cả điện áp và dòng điện", "Tần số"],
+    "answer": 1,
+    "explanation": "FET là linh kiện điều khiển bằng điện áp ($U_{GS}$)."
+  },
+  {
+    "id": "ckdt_c3_24",
+    "question": "Trong một transistor trường nói chung và JFET nói riêng, dòng điện cực máng ($I_D$) và dòng điện cực nguồn ($I_S$) có mối quan hệ như thế nào?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Bằng nhau",
+      "Dòng điện cực máng $>$ dòng điện cực nguồn",
+      "Dòng điện cực máng $<$ dòng điện cực nguồn",
+      "Tất cả các phương án đều sai"
+    ],
+    "answer": 0,
+    "explanation": "Do dòng cực cửa $I_G \\approx 0$ nên dòng cực máng bằng dòng cực nguồn: $I_D = I_S$."
+  },
+  {
+    "id": "ckdt_c3_25",
+    "question": "Thứ tự các cực G, D, S của FET nói chung và của JFET nói riêng có thể coi tương đương với các cực ... của BJT:",
+    "image": null,
+    "code": null,
+    "options": ["C, B, E", "B, C, E", "E, C, B", "C, E, B"],
+    "answer": 1,
+    "explanation": "G (Gate - cực cửa) tương đương B (Base), D (Drain - cực máng) tương đương C (Collector), và S (Source - cực nguồn) tương đương E (Emitter)."
+  },
+  {
+    "id": "ckdt_c3_26",
+    "question": "Để JFET kênh N làm việc (ở chế độ khuếch đại), thì điều kiện đối với điện áp giữa cực G và cực S của nó là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$U_{GS} < -U_p$",
+      "$U_{GS} = -U_p$",
+      "$-U_p < U_{GS}$ và $U_{GS} \\le 0$",
+      "$-U_p \\le U_{GS}$ và $U_{GS} \\le 0$"
+    ],
+    "answer": 2,
+    "explanation": "JFET kênh N dẫn dòng và khuếch đại khi $-U_p < U_{GS} \\le 0$ (nếu $U_{GS} = -U_p$ thì đã bị khóa)."
+  },
+  {
+    "id": "ckdt_c3_27",
+    "question": "Điều kiện để transistor trường JFET kênh N làm việc ở chế độ khuếch đại là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$U_{GS} < 0$ và $U_{DS} < 0$",
+      "$U_{GS} < 0$ và $U_{DS} > 0$",
+      "$U_{GS} > 0$ và $U_{DS} < 0$",
+      "$U_{GS} = 0$ và $U_{DS} < 0$"
+    ],
+    "answer": 1,
+    "explanation": "Để JFET kênh N hoạt động khuếch đại cần $U_{GS} < 0$ (lớn hơn $-U_p$) và $U_{DS} > 0$ (đủ lớn để vào vùng bão hòa)."
+  },
+  {
+    "id": "ckdt_c3_28",
+    "question": "[Cần chèn ảnh] Ký hiệu nào trong hình vẽ là ký hiệu của D-MOSFET kênh n?",
+    "image": null,
+    "code": null,
+    "options": ["A", "B", "C", "D", "E"],
+    "answer": 1,
+    "explanation": "Hình B có cực G cách ly, đường kênh dẫn nét liền (D-MOSFET) và mũi tên hướng vào trong (kênh n)."
+  },
+  {
+    "id": "ckdt_c3_29",
+    "question": "Vùng điện trở kênh dẫn của FET nói chung và của D-MOSFET nói riêng gọi là:",
+    "image": null,
+    "code": null,
+    "options": ["Vùng bão hòa", "Vùng tuyến tính", "Vùng cắt dòng", "Vùng đánh thủng"],
+    "answer": 1,
+    "explanation": "Vùng điện trở kênh dẫn được gọi là vùng tuyến tính (hay vùng Ohmic)."
+  },
+  {
+    "id": "ckdt_c3_30",
+    "question": "Với D-MOSFET kênh n, khi điện áp giữa cực G và S ở trạng thái khóa thì:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Dòng điện cực máng rất lớn",
+      "Dòng điện cực máng không đổi",
+      "Dòng điện cực máng $= 0\\text{ mA}$",
+      "Tất cả các phương án đều sai"
+    ],
+    "answer": 2,
+    "explanation": "Khi $U_{GS} \\le U_{GS(off)}$, kênh dẫn bị khóa hoàn toàn nên $I_D = 0\\text{ mA}$."
+  },
+
+  {
+    "id": "ckdt_c3_31",
+    "question": "D-MOSFET kênh dẫn loại n có thể làm việc được với trường hợp nào của điện áp giữa cực G và cực S của nó?",
+    "image": null,
+    "code": null,
+    "options": [
+      "$U_{GS} < 0$",
+      "$U_{GS} > 0$",
+      "$U_{GS} = 0$",
+      "Cả 3 trường hợp của $U_{GS}$"
+    ],
+    "answer": 3,
+    "explanation": "D-MOSFET có thể hoạt động ở cả chế độ làm nghèo ($U_{GS} < 0$), chế độ $U_{GS} = 0$ và chế độ làm giàu ($U_{GS} > 0$)."
+  },
+  {
+    "id": "ckdt_c3_32",
+    "question": "Chế độ làm giàu hạt dẫn cho kênh dẫn của D-MOSFET kênh dẫn loại n xảy ra khi điện áp giữa cực G và cực S có giá trị:",
+    "image": null,
+    "code": null,
+    "options": ["$< 0\\text{ V}$", "$> 0\\text{ V}$", "$= 0\\text{ V}$", "$\\ge 0\\text{ V}$"],
+    "answer": 1,
+    "explanation": "Với D-MOSFET kênh n, khi $U_{GS} > 0\\text{ V}$, điện trường hút thêm electron vào kênh dẫn giúp làm giàu hạt dẫn (dòng $I_D > I_{DSS}$)."
+  },
+  {
+    "id": "ckdt_c3_33",
+    "question": "Chế độ làm nghèo hạt dẫn cho kênh dẫn của D-MOSFET kênh dẫn loại n xảy ra khi điện áp giữa cực G và cực S có giá trị:",
+    "image": null,
+    "code": null,
+    "options": ["$< 0\\text{ V}$", "$> 0\\text{ V}$", "$= 0\\text{ V}$", "$\\ge 0\\text{ V}$"],
+    "answer": 0,
+    "explanation": "Khi $U_{GS} < 0\\text{ V}$, điện trường đẩy bớt electron ra khỏi kênh dẫn loại n, làm nghèo hạt dẫn (dòng $I_D < I_{DSS}$)."
+  },
+  {
+    "id": "ckdt_c3_34",
+    "question": "Để tạo kênh dẫn cho E-MOSFET loại kênh n thì điện áp giữa cực G và cực S của nó phải như thế nào?",
+    "image": null,
+    "code": null,
+    "options": [
+      "$< 0\\text{ V}$ và đạt giá trị ngưỡng nào đó",
+      "$> 0\\text{ V}$ và đạt giá trị ngưỡng nào đó",
+      "$= 0\\text{ V}$",
+      "Tất cả các phương án trên đều sai"
+    ],
+    "answer": 1,
+    "explanation": "E-MOSFET kênh n cần điện áp dương $U_{GS} > U_{th} > 0$ để hút electron tạo ra kênh dẫn cảm ứng loại n."
+  },
+  {
+    "id": "ckdt_c3_35",
+    "question": "[Cần chèn ảnh] Ký hiệu nào trong hình vẽ là ký hiệu của E-MOSFET kênh dẫn loại n?",
+    "image": null,
+    "code": null,
+    "options": ["Hình A", "Hình B", "Hình C", "Hình D"],
+    "answer": 0,
+    "explanation": "Ký hiệu E-MOSFET kênh n có đường kênh dẫn nét đứt (3 đoạn rời nhau) và mũi tên hướng vào trong."
+  },
+  {
+    "id": "ckdt_c3_36",
+    "question": "Để E-MOSFET loại kênh dẫn n làm việc thì điện áp giữa các cực G-S, D-S của nó phải như thế nào?",
+    "image": null,
+    "code": null,
+    "options": [
+      "$U_{GS} > 0\\text{ V}; U_{DS} > 0\\text{ V}$",
+      "$U_{GS} > 0\\text{ V}; U_{DS} < 0\\text{ V}$",
+      "$U_{GS} = 0\\text{ V}; U_{DS} > 0\\text{ V}$",
+      "$U_{GS} < 0\\text{ V}; U_{DS} < 0\\text{ V}$"
+    ],
+    "answer": 0,
+    "explanation": "E-MOSFET kênh n hoạt động khi $U_{GS} > U_{th} > 0\\text{ V}$ và $U_{DS} > 0\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c3_37",
+    "question": "[Cần chèn ảnh] Trong các đặc tuyến truyền đạt trong hình bên thì phát biểu nào đúng?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hình a là của E-MOSFET",
+      "Hình b là của D-MOSFET",
+      "Hình c là của E-MOSFET",
+      "Hình a là của JFET"
+    ],
+    "answer": 2,
+    "explanation": "Hình c chỉ bắt đầu có dòng $I_D$ khi $V_{GS}$ vượt quá ngưỡng dương $V_{GS(th)}$, đây là đặc tuyến truyền đạt của E-MOSFET kênh n."
+  },
+  {
+    "id": "ckdt_c3_38",
+    "question": "[Cần chèn ảnh] Hình vẽ bên thể hiện mô hình cấu trúc của transistor trường loại nào?",
+    "image": null,
+    "code": null,
+    "options": [
+      "JFET kênh n",
+      "JFET kênh p",
+      "D-MOSFET kênh n",
+      "D-MOSFET kênh p",
+      "E-MOSFET kênh n",
+      "E-MOSFET kênh p"
+    ],
+    "answer": 2,
+    "explanation": "Cấu trúc có lớp cách điện $\\text{SiO}_2$, đế loại p và có sẵn kênh dẫn loại n nối giữa 2 miền n — đây là D-MOSFET kênh n."
+  },
+  {
+    "id": "ckdt_c3_39",
+    "question": "[Cần chèn ảnh] Hình vẽ bên nêu đặc tuyến ra của transistor trường loại nào?",
+    "image": null,
+    "code": null,
+    "options": [
+      "E-MOSFET kênh n",
+      "E-MOSFET kênh p",
+      "D-MOSFET kênh n",
+      "D-MOSFET kênh p"
+    ],
+    "answer": 0,
+    "explanation": "Đặc tuyến có các đường ứng với $V_{GS}$ dương ($+3\\text{ V}$ đến $+8\\text{ V}$) và điện áp ngưỡng $V_T = 2\\text{ V}$ — đây là E-MOSFET kênh n."
+  },
+  {
+    "id": "ckdt_c3_40",
+    "question": "Điện trở kênh dẫn của JFET luôn không đổi khi hoạt động. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Điện trở kênh dẫn của JFET thay đổi phụ thuộc vào điện áp điều khiển $U_{GS}$."
+  },
+  {
+    "id": "ckdt_c3_41",
+    "question": "Chế độ hoạt động của D-MOSFET là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Chỉ làm nghèo hạt dẫn",
+      "Chỉ làm giàu hạt dẫn",
+      "Làm nghèo hay làm giàu hạt dẫn tùy theo cách phân cực",
+      "Bão hòa"
+    ],
+    "answer": 2,
+    "explanation": "D-MOSFET có thể làm việc ở cả hai chế độ làm nghèo và làm giàu tùy thuộc vào dấu của điện áp $U_{GS}$."
+  },
+  {
+    "id": "ckdt_c3_42",
+    "question": "Có thể coi FET như một điện trở có giá trị được điều khiển bằng:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Điện áp",
+      "Dòng điện",
+      "Cả điện áp và dòng điện",
+      "Các đáp án đều sai"
+    ],
+    "answer": 0,
+    "explanation": "Trong vùng tuyến tính, FET hoạt động như một điện trở được điều khiển bằng điện áp $U_{GS}$."
+  },
+  {
+    "id": "ckdt_c3_43",
+    "question": "Về mặt cấu tạo, mỗi E-MOSFET kênh n có:",
+    "image": null,
+    "code": null,
+    "options": [
+      "2 vùng bán dẫn loại n trên một khối bán dẫn loại p, có sẵn kênh dẫn nối 2 vùng bán dẫn loại n",
+      "2 vùng bán dẫn loại n trên một khối bán dẫn loại p, không có sẵn kênh dẫn nối 2 vùng bán dẫn loại n",
+      "2 vùng bán dẫn loại p trên 1 khối bán dẫn loại n, có sẵn kênh dẫn nối 2 vùng bán dẫn loại p",
+      "2 vùng bán dẫn loại p trên 1 khối bán dẫn loại n, không có sẵn kênh dẫn nối 2 vùng bán dẫn loại p"
+    ],
+    "answer": 1,
+    "explanation": "E-MOSFET kênh n được tạo từ 2 vùng bán dẫn $n^+$ trên đế bán dẫn loại p và không có sẵn kênh dẫn nối giữa chúng."
+  },
+  {
+    "id": "ckdt_c3_44",
+    "question": "[Cần chèn ảnh] Cho mạch phân cực cố định JFET ($V_{DD} = 20\\text{ V}, R_D = 4\\text{ k}\\Omega, U_{GS} = -1\\text{ V}$). Biết $I_{DSS} = 6\\text{ mA}, U_{GS(off)} = -2\\text{ V}$, giá trị của $U_{DS}$ là:",
+    "image": null,
+    "code": null,
+    "options": ["$14\\text{ V}$", "$16\\text{ V}$", "$18\\text{ V}$", "$20\\text{ V}$"],
+    "answer": 0,
+    "explanation": "Theo Shockley: $I_D = 6 \\left(1 - \\frac{-1}{-2}\\right)^2 = 1.5\\text{ mA}$. Suy ra $U_{DS} = V_{DD} - I_D R_D = 20 - 1.5 \\times 4 = 14\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c3_45",
+    "question": "[Cần chèn ảnh] Một transistor trường được phân cực theo kiểu tự phân cực (cực G nối đất qua $R_G$, cực S nối đất qua $R_S$). Điện áp giữa cực G và S được xác định bởi:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$U_{GS} = -I_D \\cdot R_S$",
+      "$U_{GS} = I_D \\cdot R_S$",
+      "$U_{GS} = 12 - I_D \\cdot R_S$",
+      "$U_{GS} = 12 - I_D (R_S + R_D)$"
+    ],
+    "answer": 0,
+    "explanation": "Vì $I_G = 0 \\Rightarrow U_G = 0\\text{ V}$ và $U_S = I_D R_S$, nên $U_{GS} = U_G - U_S = -I_D \\cdot R_S$."
+  },
+  {
+    "id": "ckdt_c3_46",
+    "question": "[Cần chèn ảnh] Cho mạch D-MOSFET có cực G nối đất qua $R_G = 10\\text{ M}\\Omega$. Nếu $R_G$ tăng thì điện áp tại cực G sẽ:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Tăng lên",
+      "Giảm đi",
+      "Không đổi",
+      "Không kết luận được tăng hay giảm"
+    ],
+    "answer": 2,
+    "explanation": "Do dòng cực cửa $I_G = 0$ nên không có sụt áp trên $R_G$, điện áp tại cực G luôn bằng $0\\text{ V}$ (không đổi)."
+  },
+  {
+    "id": "ckdt_c3_47",
+    "question": "D-MOSFET có thể hoạt động với $U_{GS}$ có giá trị:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Chỉ âm",
+      "Chỉ dương",
+      "Chỉ bằng $0\\text{ V}$",
+      "Âm hoặc bằng $0\\text{ V}$ hoặc dương đều được"
+    ],
+    "answer": 3,
+    "explanation": "D-MOSFET hoạt động linh hoạt với cả $U_{GS} < 0$, $U_{GS} = 0$ và $U_{GS} > 0$."
+  },
+  {
+    "id": "ckdt_c3_48",
+    "question": "Căn cứ vào tiêu chí kênh dẫn, JFET được chia thành bao nhiêu loại?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Một loại: Kênh I",
+      "Hai loại: Kênh P và kênh N",
+      "Ba loại: Kênh P, kênh N và kênh I",
+      "Các phương án đưa ra đều sai"
+    ],
+    "answer": 1,
+    "explanation": "Dựa vào loại bán dẫn của kênh dẫn, JFET có 2 loại là kênh N và kênh P."
+  },
+  {
+    "id": "ckdt_c3_49",
+    "question": "Trong các kiểu phân cực sau, kiểu phân cực nào KHÔNG thích hợp với E-MOSFET?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Điện áp cố định",
+      "Tự phân cực",
+      "Phân áp",
+      "Các phương án đưa ra đều đúng"
+    ],
+    "answer": 1,
+    "explanation": "Mạch tự phân cực tạo ra $U_{GS} = -I_D R_S$ (âm với kênh n), trong khi E-MOSFET kênh n cần $U_{GS} > 0$ để mở kênh, nên không dùng được kiểu tự phân cực."
+  },
+  {
+    "id": "ckdt_c3_50",
+    "question": "Mô tả nào sau đây là đúng nhất về một JFET kênh N?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Có một tiếp giáp PN, dòng điện cực máng chạy hoàn toàn trong vùng bán dẫn loại N",
+      "Có một tiếp giáp PN, dòng điện cực máng chạy hoàn toàn trong vùng bán dẫn loại P",
+      "Có một tiếp giáp PN, dòng điện cực nguồn chạy từ P sang N",
+      "Có một tiếp giáp PN, dòng điện cực nguồn chạy từ N sang P"
+    ],
+    "answer": 0,
+    "explanation": "Trong JFET kênh N, dòng điện cực máng chỉ chạy dọc theo thanh bán dẫn kênh N (không đi qua tiếp giáp PN)."
+  },
+  {
+    "id": "ckdt_c3_51",
+    "question": "E-MOSFET tạo kênh dẫn loại N có thể hoạt động với $U_{GS}$ như thế nào?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Âm",
+      "Dương",
+      "Bằng $0\\text{ V}$",
+      "Lớn hơn hoặc bằng giá trị ngưỡng ($U_{th}$) có giá trị dương"
+    ],
+    "answer": 3,
+    "explanation": "E-MOSFET kênh N chỉ dẫn dòng khi $U_{GS} \\ge U_{th}$ (với $U_{th} > 0$)."
+  },
+  {
+    "id": "ckdt_c3_52",
+    "question": "[Cần chèn ảnh] $U_{GS}$ của JFET trong mạch (nguồn $2\\text{ V}$ cực âm nối vào G qua $1\\text{ M}\\Omega$, cực dương nối đất và cực S nối đất) là:",
+    "image": null,
+    "code": null,
+    "options": ["$-2\\text{ V}$", "$2\\text{ V}$", "$-8\\text{ V}$", "$8\\text{ V}$"],
+    "answer": 0,
+    "explanation": "Vì $I_G = 0$ nên không có sụt áp trên điện trở $1\\text{ M}\\Omega$, do đó $U_{GS} = -2\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c3_53",
+    "question": "Khi $U_{GS} = 0\\text{ V}$, dòng điện cực máng chạy qua JFET (trong vùng bão hòa) bằng:",
+    "image": null,
+    "code": null,
+    "options": ["$0$", "$I_{DSS}$", "$I_{DSS}/2$", "$I_{DSS}/4$"],
+    "answer": 1,
+    "explanation": "Theo định nghĩa, tại $U_{GS} = 0\\text{ V}$, dòng cực máng bão hòa đạt giá trị cực đại là $I_{DSS}$."
+  },
+  {
+    "id": "ckdt_c3_54",
+    "question": "Kênh dẫn trong D-MOSFET là loại kênh nào?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Kênh N đặt sẵn",
+      "Kênh P đặt sẵn",
+      "Kênh N cảm ứng",
+      "Kênh P cảm ứng"
+    ],
+    "answer": 0,
+    "explanation": "D-MOSFET có kênh dẫn được chế tạo (đặt) sẵn (phổ biến nhất là kênh N đặt sẵn, ngoài ra còn có kênh P đặt sẵn; còn kênh cảm ứng là của E-MOSFET)."
+  },
+  {
+    "id": "ckdt_c3_55",
+    "question": "Một khác biệt cơ bản giữa JFET và BJT là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "JFET có trở kháng vào nhỏ hơn",
+      "JFET được điều khiển bằng dòng điện, còn BJT được điều khiển bằng điện áp",
+      "JFET được điều khiển bằng điện áp, còn BJT được điều khiển bằng dòng điện",
+      "JFET có kích thước lớn hơn rất nhiều so với BJT"
+    ],
+    "answer": 2,
+    "explanation": "BJT là linh kiện điều khiển bằng dòng điện ($I_B$), còn FET/JFET là linh kiện điều khiển bằng điện áp ($U_{GS}$)."
+  },
+  {
+    "id": "ckdt_c3_56",
+    "question": "Khi JFET hoạt động trong vùng bão hòa, dòng điện $I_D$:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Giảm đáng kể khi $U_{DS}$ tăng",
+      "Tăng đáng kể khi $U_{DS}$ tăng",
+      "Gần như không đổi khi $U_{DS}$ tăng",
+      "Tăng đáng kể khi $U_{DS}$ giảm"
+    ],
+    "answer": 2,
+    "explanation": "Trong vùng bão hòa (vùng thắt kênh), dòng $I_D$ gần như giữ nguyên không đổi dù $U_{DS}$ tiếp tục tăng."
+  },
+  {
+    "id": "ckdt_c3_57",
+    "question": "Cho một D-MOSFET có $I_{DSS} = 10\\text{ mA}$ và $U_{GS(off)} = -8\\text{ V}$. Tại $U_{GS} = +4\\text{ V}$, giá trị của $I_D$ là xấp xỉ:",
+    "image": null,
+    "code": null,
+    "options": ["$22.5\\text{ mA}$", "$20\\text{ mA}$", "$10\\text{ mA}$", "$5\\text{ mA}$"],
+    "answer": 0,
+    "explanation": "Áp dụng công thức Shockley: $I_D = I_{DSS}\\left(1 - \\frac{U_{GS}}{U_{GS(off)}}\\right)^2 = 10 \\left(1 - \\frac{4}{-8}\\right)^2 = 10 \\times 1.5^2 = 22.5\\text{ mA}$."
+  },
+  {
+    "id": "ckdt_c3_58",
+    "question": "Xét về chức năng và cách kết nối trong mạch điện, ba cực G, D và S của FET có nhiều điểm tương đồng với ba cực của BJT xếp theo thứ tự tương ứng là:",
+    "image": null,
+    "code": null,
+    "options": ["C, B, và E", "B, C, và E", "E, C, và B", "C, E, và B"],
+    "answer": 1,
+    "explanation": "G tương ứng với B, D tương ứng với C, và S tương ứng với E."
+  },
+  {
+    "id": "ckdt_c3_59",
+    "question": "Mạch điện CMOS có sự kết hợp giữa hai loại FET nào trong số sau đây?",
+    "image": null,
+    "code": null,
+    "options": [
+      "MOSFET kênh N và MOSFET kênh P",
+      "JFET kênh N và MOSFET kênh P",
+      "MOSFET kênh N và JFET kênh P",
+      "JFET kênh N và JFET kênh P"
+    ],
+    "answer": 0,
+    "explanation": "CMOS (Complementary MOS) là sự kết hợp bổ sung giữa hai loại E-MOSFET kênh N (NMOS) và E-MOSFET kênh P (PMOS)."
+  },
+  {
+    "id": "ckdt_c3_60",
+    "question": "Ở đặc tuyến ra của JFET kênh N, dòng $I_D$ tăng khi:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$U_{GS}$ giảm nhưng vẫn đảm bảo lớn hơn $U_{GS(off)} = -U_p$",
+      "$U_{GS}$ giảm nhưng vẫn đảm bảo lớn hơn $0\\text{ V}$",
+      "$U_{GS}$ tăng nhưng vẫn đảm bảo nhỏ hơn $0\\text{ V}$",
+      "Các phương án đưa ra đều sai"
+    ],
+    "answer": 2,
+    "explanation": "Với JFET kênh N ($-U_p < U_{GS} \\le 0$), khi $U_{GS}$ tăng dần về phía $0\\text{ V}$ (bớt âm hơn) thì kênh dẫn mở rộng hơn và dòng $I_D$ tăng lên."
+  }
+]

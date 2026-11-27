@@ -1,0 +1,670 @@
+[
+  {
+    "id": "ckdt_c4_01",
+    "question": "Hầu hết các vi mạch khuếch đại thuật toán làm việc với 2 nguồn điện áp được cung cấp (1 là nguồn dương, còn lại là nguồn âm). Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Op-Amp thường dùng nguồn đối xứng ($+V_{CC}$ và $-V_{EE}$) để tín hiệu ra có thể dao động cả chiều dương và chiều âm quanh mức $0\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c4_02",
+    "question": "Một vi mạch (bộ) KĐTT lý tưởng có băng thông vô hạn. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Op-Amp lý tưởng có hệ số khuếch đại vô cùng, trở kháng vào vô cùng, trở kháng ra bằng 0 và băng thông vô hạn."
+  },
+  {
+    "id": "ckdt_c4_03",
+    "question": "Một vi mạch (bộ) KĐTT thông thường được tạo ra từ 1 mạch KĐ vi sai, 1 mạch KĐ điện áp và 1 mạch KĐ đẩy kéo. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Cấu trúc khối bên trong Op-Amp gồm 3 tầng chính: tầng vào (KĐ vi sai), tầng trung gian (KĐ điện áp) và tầng ra (KĐ công suất đẩy kéo)."
+  },
+  {
+    "id": "ckdt_c4_04",
+    "question": "Chế độ nén mode chung (Common-mode rejection) của vi mạch KĐTT có nghĩa là 1 tín hiệu xuất hiện ở cả hai đầu vào của nó và bị loại bỏ 1 cách hiệu quả. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Op-Amp chỉ khuếch đại hiệu điện áp giữa 2 đầu vào và triệt tiêu (nén) các tín hiệu nhiễu giống hệt nhau xuất hiện đồng thời ở cả 2 đầu vào."
+  },
+  {
+    "id": "ckdt_c4_05",
+    "question": "Hệ số khuếch đại điện áp vòng hở của vi mạch KĐTT có thể có giá trị lên tới 1.000.000 hoặc lớn hơn. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Hệ số khuếch đại vòng hở ($A_{OL}$) của Op-Amp thực tế rất lớn, thường từ $10^5$ đến hơn $10^6$."
+  },
+  {
+    "id": "ckdt_c4_06",
+    "question": "Hồi tiếp âm làm giảm băng thông (băng tần) của 1 vi mạch KĐTT từ giá trị hệ số KĐ vòng hở của nó. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Hồi tiếp âm làm giảm hệ số khuếch đại nhưng làm TĂNG băng thông của mạch KĐTT (vì tích Hệ số KĐ $\\times$ Băng thông là hằng số)."
+  },
+  {
+    "id": "ckdt_c4_07",
+    "question": "Hồi tiếp âm làm giảm băng thông (băng tần) của 1 vi mạch KĐTT từ giá trị hệ số KĐ vòng kín của nó. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Hồi tiếp âm luôn giúp mở rộng (tăng) băng thông hoạt động của Op-Amp."
+  },
+  {
+    "id": "ckdt_c4_08",
+    "question": "Hồi tiếp âm làm tăng băng thông (băng tần) của 1 vi mạch KĐTT. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Nhờ hồi tiếp âm, hệ số khuếch đại giảm xuống và băng thông của mạch được mở rộng lên tương ứng."
+  },
+  {
+    "id": "ckdt_c4_09",
+    "question": "Khi không có tín hiệu đầu vào, đầu ra của vi mạch KĐTT lý tưởng bằng $0\\text{ V}$ và được gọi là điện áp đầu ra tĩnh. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Với Op-Amp lý tưởng, khi $U_{vào} = 0\\text{ V}$ thì $U_{ra} = 0\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c4_10",
+    "question": "Hệ số KĐ điện áp vòng kín là hệ số KĐ điện áp của vi mạch KĐTT khi có hồi tiếp bên ngoài. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Hệ số khuếch đại vòng kín ($A_{CL}$) là hệ số khuếch đại khi có mắc mạch hồi tiếp âm từ đầu ra về đầu vào."
+  },
+  {
+    "id": "ckdt_c4_11",
+    "question": "Mạch KĐ đảo là trường hợp đặc biệt của mạch KĐ cộng đảo. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Mạch KĐ đảo chính là mạch KĐ cộng đảo chỉ có 1 đầu vào duy nhất."
+  },
+  {
+    "id": "ckdt_c4_12",
+    "question": "Vi mạch KĐTT thực tế có trở kháng vào rất cao, trở kháng ra khá thấp, và hệ số KĐ vòng hở rất cao. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Đây là 3 đặc trưng quan trọng nhất của Op-Amp thực tế (gần tiệm cận với mô hình lý tưởng)."
+  },
+  {
+    "id": "ckdt_c4_13",
+    "question": "Chế độ chung (common mode) của vi mạch KĐTT xảy ra khi các điện áp cùng pha, bằng nhau được đặt vào cả 2 đầu vào của nó. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Tín hiệu mode chung là tín hiệu có cùng biên độ và cùng pha xuất hiện đồng thời trên cả đầu vào đảo và không đảo."
+  },
+  {
+    "id": "ckdt_c4_14",
+    "question": "Chế độ chung (common mode) của vi mạch KĐTT xảy ra khi các điện áp cùng pha, bằng nhau được đặt vào 1 trong 2 đầu vào của nó. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Chế độ chung yêu cầu tín hiệu giống nhau được đặt vào CẢ 2 đầu vào, không phải chỉ 1 đầu vào."
+  },
+  {
+    "id": "ckdt_c4_15",
+    "question": "Tỉ số nén mode chung CMRR là phép đo khả năng nén các đầu vào mode chung của vi mạch KĐTT. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "$\\text{CMRR} = \\frac{A_{vs}}{A_{cm}}$ càng lớn thì khả năng loại bỏ tín hiệu đồng pha (nhiễu mode chung) càng tốt."
+  },
+  {
+    "id": "ckdt_c4_16",
+    "question": "Hệ số khuếch đại điện áp vòng hở là hệ số KĐ của vi mạch KĐTT khi có nhiều vòng hồi tiếp. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Hệ số khuếch đại vòng hở là hệ số khuếch đại khi KHÔNG có bất kỳ mạch hồi tiếp ngoài nào."
+  },
+  {
+    "id": "ckdt_c4_17",
+    "question": "Điện áp lệch không ở đầu vào tạo ra 1 sai số điện áp ở đầu ra. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Điện áp lệch không đầu vào ($V_{OS}$) sẽ được khuếch đại lên và gây ra điện áp sai số (lệch không) ở đầu ra."
+  },
+  {
+    "id": "ckdt_c4_18",
+    "question": "Dòng điện lệch không đầu vào là sự sai lệch của 2 dòng điện định thiên đầu vào. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Dòng lệch không đầu vào được định nghĩa là $I_{OS} = |I_{B1} - I_{B2}|$."
+  },
+  {
+    "id": "ckdt_c4_19",
+    "question": "Slew rate là tỉ lệ theo Volts trên micro giây ($\\text{V}/\\mu\\text{s}$) mà tại đó điện áp đầu ra của vi mạch KĐTT có thể thay đổi đáp ứng với mỗi bước thay đổi đầu vào. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Slew rate (tốc độ biến thiên điện áp ra cực đại) có đơn vị là $\\text{V}/\\mu\\text{s}$."
+  },
+  {
+    "id": "ckdt_c4_20",
+    "question": "Hồi tiếp âm làm tăng hệ số khuếch đại điện áp nhưng làm tăng tính ổn định và băng thông của vi mạch KĐTT. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Hồi tiếp âm làm GIẢM hệ số khuếch đại điện áp (đổi lại giúp tăng tính ổn định và mở rộng băng thông)."
+  },
+  {
+    "id": "ckdt_c4_21",
+    "question": "Hệ số KĐ điện áp vòng kín là hệ số KĐ của vi mạch KĐTT khi không có hồi tiếp ngoài. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Khi không có hồi tiếp ngoài thì gọi là hệ số khuếch đại vòng HỞ."
+  },
+  {
+    "id": "ckdt_c4_22",
+    "question": "Tất cả các vi mạch KĐTT thực tế đều có dòng điện định thiên đầu vào và điện áp lệch không đầu vào nhỏ mà tạo ra điện áp lệch không đầu ra nhỏ. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Do sai số chế tạo các transistor ở tầng vi sai đầu vào không thể giống hệt nhau 100%, mọi Op-Amp thực tế đều có dòng định thiên và điện áp lệch không nhỏ."
+  },
+  {
+    "id": "ckdt_c4_23",
+    "question": "Sự ảnh hưởng của dòng điện định thiên đầu vào có thể được bù đắp bởi các điện trở mạch ngoài. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Người ta thường mắc thêm một điện trở bù ở đầu vào không đảo có giá trị bằng $R_i \\parallel R_f$ để triệt tiêu ảnh hưởng của dòng định thiên."
+  },
+  {
+    "id": "ckdt_c4_24",
+    "question": "Hệ số khuếch đại điện áp vòng kín luôn lớn hơn hệ số khuếch đại điện áp vòng hở. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 1,
+    "explanation": "Hệ số khuếch đại vòng kín (có hồi tiếp âm) luôn NHỎ hơn rất nhiều so với hệ số khuếch đại vòng hở."
+  },
+  {
+    "id": "ckdt_c4_25",
+    "question": "Hệ số KĐ điện áp của 1 vi mạch KĐTT giảm dần khi tần số của tín hiệu vào tăng quá giá trị tần số giới hạn. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Khi vượt quá tần số cắt (tần số giới hạn), hệ số khuếch đại của Op-Amp giảm dần với độ dốc $-20\\text{ dB/decade}$."
+  },
+  {
+    "id": "ckdt_c4_26",
+    "question": "Vi mạch khuếch đại thuật toán có thể được dùng để làm mạch khuếch đại so sánh. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Khi không dùng hồi tiếp âm (vòng hở), Op-Amp hoạt động như một mạch so sánh điện áp giữa 2 đầu vào."
+  },
+  {
+    "id": "ckdt_c4_27",
+    "question": "Vi mạch khuếch đại thuật toán có thể được dùng để làm mạch khuếch đại vi sai. Phát biểu này đúng hay sai?",
+    "image": null,
+    "code": null,
+    "options": ["Đúng", "Sai"],
+    "answer": 0,
+    "explanation": "Op-Amp kết hợp với mạng điện trở ngoài có thể khuếch đại hiệu điện áp của hai tín hiệu đầu vào (mạch khuếch đại vi sai / trừ)."
+  },
+  {
+    "id": "ckdt_c4_28",
+    "question": "Mạch KĐ lặp (Voltage follower) có hệ số khuếch đại bằng bao nhiêu?",
+    "image": null,
+    "code": null,
+    "options": ["1", "0", "Vô cùng lớn", "100"],
+    "answer": 0,
+    "explanation": "Mạch KĐ lặp điện áp nối trực tiếp đầu ra về đầu vào đảo nên có $U_{ra} = U_{vào}$, tức hệ số khuếch đại bằng 1."
+  },
+  {
+    "id": "ckdt_c4_29",
+    "question": "[Cần chèn ảnh] Cho vi mạch KĐTT mắc theo sơ đồ khuếch đại không đảo. Nếu giảm giá trị của điện trở hồi tiếp $R_f$, thì hệ số KĐ điện áp sẽ:",
+    "image": null,
+    "code": null,
+    "options": ["Tăng", "Giảm", "Không đổi", "Không có phương án đúng"],
+    "answer": 1,
+    "explanation": "Hệ số khuếch đại của mạch không đảo là $A_v = 1 + \\frac{R_f}{R_i}$, nên khi giảm $R_f$ thì $A_v$ giảm."
+  },
+  {
+    "id": "ckdt_c4_30",
+    "question": "[Cần chèn ảnh] Cho vi mạch KĐTT mắc theo sơ đồ khuếch đại không đảo. Nếu $V_{in} = 1\\text{ mV}$, $R_f$ hở mạch, điện áp ra $V_{out}$ sẽ:",
+    "image": null,
+    "code": null,
+    "options": ["Tăng", "Giảm", "Không đổi", "Không có phương án đúng"],
+    "answer": 0,
+    "explanation": "Khi $R_f$ hở mạch ($R_f \\to \\infty$), mạch mất hồi tiếp âm và chuyển sang vòng hở với hệ số khuếch đại cực lớn, làm $V_{out}$ tăng vọt lên mức bão hòa."
+  },
+  {
+    "id": "ckdt_c4_31",
+    "question": "[Cần chèn ảnh] Nếu giảm giá trị của $R_f$ trong mạch khuếch đại có hồi tiếp âm thì hệ số KĐ điện áp sẽ:",
+    "image": null,
+    "code": null,
+    "options": ["Tăng", "Giảm", "Không đổi", "Không có phương án đúng"],
+    "answer": 1,
+    "explanation": "Cả mạch đảo ($|A_v| = R_f/R_i$) và không đảo ($A_v = 1 + R_f/R_i$) đều có hệ số khuếch đại tỉ lệ thuận với $R_f$, nên giảm $R_f$ làm giảm hệ số KĐ."
+  },
+  {
+    "id": "ckdt_c4_32",
+    "question": "[Cần chèn ảnh] Cho mạch KĐ đảo có $R_i = 1.0\\text{ k}\\Omega$ và $R_f = 100\\text{ k}\\Omega$. Nếu giảm $R_f$ xuống $68\\text{ k}\\Omega$ thì hệ số hồi tiếp (sự suy hao hồi tiếp $B$) sẽ như thế nào?",
+    "image": null,
+    "code": null,
+    "options": ["Tăng", "Giảm", "Không đổi", "Không cái nào đúng"],
+    "answer": 0,
+    "explanation": "Hệ số suy hao hồi tiếp $B = \\frac{R_i}{R_i + R_f}$. Khi giảm $R_f$ từ $100\\text{ k}\\Omega$ xuống $68\\text{ k}\\Omega$, mẫu số giảm nên $B$ tăng lên."
+  },
+  {
+    "id": "ckdt_c4_33",
+    "question": "[Cần chèn ảnh] Cho vi mạch KĐTT như hình (mạch không đảo). Nếu tăng hệ số KĐ vòng kín bằng cách tăng giá trị của $R_f$ thì dải thông của mạch sẽ:",
+    "image": null,
+    "code": null,
+    "options": ["Tăng", "Giảm", "Không đổi", "Không có phương án đúng"],
+    "answer": 1,
+    "explanation": "Vì tích hệ số khuếch đại và dải thông ($A_{CL} \\times BW$) là hằng số, nên khi tăng hệ số KĐ vòng kín thì dải thông của mạch sẽ giảm."
+  },
+  {
+    "id": "ckdt_c4_34",
+    "question": "[Cần chèn ảnh] Cho vi mạch KĐTT mắc theo sơ đồ khuếch đại đảo ($R_i = 1.0\\text{ k}\\Omega, R_f = 47\\text{ k}\\Omega$). Nếu hở mạch điện trở $R_i$ tại điểm nối với $R_f$ thì điện áp ra sẽ:",
+    "image": null,
+    "code": null,
+    "options": ["Tăng", "Giảm", "Không đổi", "$= 0$"],
+    "answer": 3,
+    "explanation": "Khi $R_i$ bị hở mạch, tín hiệu vào $V_{in}$ bị ngắt hoàn toàn khỏi đầu vào đảo nên không có dòng qua $R_f$ và điện áp đầu ra $V_{out} = 0$."
+  },
+  {
+    "id": "ckdt_c4_35",
+    "question": "Đặc tính nào sau đây KHÔNG cần áp dụng cho 1 vi mạch KĐTT?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hệ số khuếch đại cao",
+      "Công suất thấp",
+      "Trở kháng vào lớn",
+      "Trở kháng ra bé"
+    ],
+    "answer": 1,
+    "explanation": "Ba đặc tính cốt lõi của vi mạch KĐTT là hệ số khuếch đại rất cao, trở kháng vào lớn và trở kháng ra bé; công suất thấp không phải tiêu chuẩn bắt buộc chung."
+  },
+  {
+    "id": "ckdt_c4_36",
+    "question": "Ở chế độ vi sai đầu vào thì:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Tín hiệu được đặt vào giữa 2 đầu vào",
+      "Hệ số KĐ $= 1$",
+      "Đầu ra có các biên độ khác nhau",
+      "Chỉ một nguồn điện áp cung cấp được sử dụng"
+    ],
+    "answer": 0,
+    "explanation": "Chế độ vi sai (differential mode) là chế độ mà tín hiệu đầu vào được đặt vào giữa hai cực đầu vào đảo và không đảo của Op-Amp."
+  },
+  {
+    "id": "ckdt_c4_37",
+    "question": "Ở chế độ mode chung thì:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Cả hai đầu vào được nối đất",
+      "1 tín hiệu đồng nhất xuất hiện ở cả hai đầu vào",
+      "Các đầu ra được nối với nhau",
+      "Các tín hiệu ra cùng pha"
+    ],
+    "answer": 1,
+    "explanation": "Mode chung xảy ra khi cùng một tín hiệu (cùng biên độ, cùng pha) được đặt đồng thời lên cả hai đầu vào."
+  },
+  {
+    "id": "ckdt_c4_38",
+    "question": "Hệ số khuếch đại mode chung có giá trị thế nào?",
+    "image": null,
+    "code": null,
+    "options": ["Rất lớn", "Rất bé", "Luôn bằng 1", "Không thể biết trước"],
+    "answer": 1,
+    "explanation": "Op-Amp được thiết kế để nén tín hiệu mode chung (nhiễu đồng pha), nên hệ số khuếch đại mode chung $K_{cm}$ có giá trị rất bé (lý tưởng bằng 0)."
+  },
+  {
+    "id": "ckdt_c4_39",
+    "question": "Nếu cho $K_{vs} = 3500$ và $K_{cm} = 0.35$ thì CMRR là:",
+    "image": null,
+    "code": null,
+    "options": ["$1225$", "$10000$", "$80\\text{ dB}$", "B hoặc C"],
+    "answer": 3,
+    "explanation": "$\\text{CMRR} = \\frac{K_{vs}}{K_{cm}} = \\frac{3500}{0.35} = 10000$. Đổi sang dB: $\\text{CMRR}_{\\text{dB}} = 20\\log_{10}(10000) = 80\\text{ dB}$."
+  },
+  {
+    "id": "ckdt_c4_40",
+    "question": "1 vi mạch KĐTT lý tưởng, khi cả hai đầu vào $= 0\\text{ V}$ thì đầu ra $=$",
+    "image": null,
+    "code": null,
+    "options": [
+      "Điện áp cung cấp ($+$)",
+      "$0\\text{ V}$",
+      "Điện áp cung cấp ($-$)",
+      "Vô cùng lớn"
+    ],
+    "answer": 1,
+    "explanation": "Vi mạch KĐTT lý tưởng không có sai số lệch không, nên khi cả hai đầu vào bằng $0\\text{ V}$ thì điện áp đầu ra bằng $0\\text{ V}$."
+  },
+  {
+    "id": "ckdt_c4_41",
+    "question": "Phương án nào sau đây là những tiêu chí của 1 vi mạch KĐTT lý tưởng?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Trở kháng vào $= \\infty$, hệ số KĐ vi sai $= \\infty$, trở kháng ra $= 0$",
+      "Trở kháng vào $= 0$, hệ số KĐ vi sai $= \\infty$, trở kháng ra $= 0$",
+      "Trở kháng vào $= \\infty$, hệ số KĐ vi sai $= \\infty$, trở kháng ra $= \\infty$",
+      "Trở kháng vào $= \\infty$, hệ số KĐ vi sai $= 0$, trở kháng ra $= 0$"
+    ],
+    "answer": 0,
+    "explanation": "Op-Amp lý tưởng có $R_{in} = \\infty$, $A_{OL} = \\infty$ và $R_{out} = 0$."
+  },
+  {
+    "id": "ckdt_c4_42",
+    "question": "Có bao nhiêu cấu hình KĐTT cơ bản?",
+    "image": null,
+    "code": null,
+    "options": ["2", "3", "4", "5"],
+    "answer": 1,
+    "explanation": "Có 3 cấu hình hồi tiếp âm cơ bản của Op-Amp: khuếch đại đảo, khuếch đại không đảo và khuếch đại lặp điện áp (voltage follower)."
+  },
+  {
+    "id": "ckdt_c4_43",
+    "question": "Mục đích của việc chỉnh lệch không (offset nulling) là để:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Giảm hệ số khuếch đại",
+      "Để điện áp lệch không đầu ra về 0",
+      "Cân bằng các tín hiệu đầu vào",
+      "Để điện áp lệch không đầu ra về 0 và cân bằng các tín hiệu đầu vào"
+    ],
+    "answer": 1,
+    "explanation": "Chỉnh lệch không giúp đưa điện áp sai số (lệch không) ở đầu ra về $0\\text{ V}$ khi chưa có tín hiệu đầu vào."
+  },
+  {
+    "id": "ckdt_c4_44",
+    "question": "Việc sử dụng hồi tiếp âm là để:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Giảm hệ số KĐ điện áp của vi mạch KĐTT",
+      "Có thể tạo ra vùng làm việc tuyến tính",
+      "Tạo dao động",
+      "Giảm hệ số KĐ điện áp của vi mạch KĐTT và có thể tạo ra vùng làm việc tuyến tính"
+    ],
+    "answer": 3,
+    "explanation": "Hồi tiếp âm giảm hệ số khuếch đại vòng hở quá lớn xuống mức kiểm soát được và giúp Op-Amp hoạt động ổn định trong vùng tuyến tính."
+  },
+  {
+    "id": "ckdt_c4_45",
+    "question": "Đối với 1 vi mạch KĐTT có hồi tiếp âm, thì đầu ra:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Bằng đầu vào",
+      "Tăng",
+      "Hồi tiếp về đầu vào đảo",
+      "Hồi tiếp về đầu vào không đảo"
+    ],
+    "answer": 2,
+    "explanation": "Hồi tiếp âm luôn đưa một phần tín hiệu từ đầu ra quay trở về đầu vào đảo ($-$)."
+  },
+  {
+    "id": "ckdt_c4_46",
+    "question": "1 vi mạch KĐTT không đảo có $R_{vào} = 1\\text{ k}\\Omega$ và $R_{hồi\\,tiếp} = 100\\text{ k}\\Omega$. Hệ số KĐ vòng kín là:",
+    "image": null,
+    "code": null,
+    "options": ["$100000$", "$1000$", "$101$", "$100$"],
+    "answer": 2,
+    "explanation": "Với mạch không đảo: $A_{CL} = 1 + \\frac{R_f}{R_i} = 1 + \\frac{100}{1} = 101$."
+  },
+  {
+    "id": "ckdt_c4_47",
+    "question": "Một vi mạch KĐTT không đảo có $R_{vào} = 1\\text{ k}\\Omega$ và $R_{hồi\\,tiếp}$ bị hở mạch. Hệ số KĐ điện áp:",
+    "image": null,
+    "code": null,
+    "options": ["Tăng", "Giảm", "Không bị ảnh hưởng", "Phụ thuộc vào $R_{vào}$"],
+    "answer": 0,
+    "explanation": "Khi $R_f$ hở mạch ($R_f \\to \\infty$), mạch mất hồi tiếp âm và trở thành vòng hở nên hệ số khuếch đại tăng vọt lên rất lớn."
+  },
+  {
+    "id": "ckdt_c4_48",
+    "question": "1 mạch KĐ lặp điện áp:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Có hệ số KĐ $= 1$",
+      "Không có điện trở hồi tiếp",
+      "Là mạch không đảo",
+      "Không có điện trở hồi tiếp và là mạch không đảo"
+    ],
+    "answer": 3,
+    "explanation": "Mạch lặp điện áp có đủ cả 3 đặc điểm: là mạch không đảo, nối thẳng đầu ra về đầu vào đảo (không có điện trở hồi tiếp $R_f$) và có hệ số khuếch đại bằng 1."
+  },
+  {
+    "id": "ckdt_c4_49",
+    "question": "Hồi tiếp âm:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Làm tăng trở kháng đầu vào và đầu ra",
+      "Làm tăng trở kháng đầu vào và dải thông",
+      "Giảm trở kháng đầu ra và dải thông",
+      "Tất cả đều sai"
+    ],
+    "answer": 1,
+    "explanation": "Hồi tiếp âm giúp mở rộng dải thông, tăng trở kháng đầu vào (ở cấu hình không đảo) và giảm trở kháng đầu ra."
+  },
+  {
+    "id": "ckdt_c4_50",
+    "question": "Việc bù dòng điện phân cực ở đầu vào của vi mạch KĐTT:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Làm giảm hệ số khuếch đại",
+      "Làm giảm điện áp lệch không đầu ra",
+      "Tăng dải thông",
+      "Không ảnh hưởng"
+    ],
+    "answer": 1,
+    "explanation": "Bù dòng điện định thiên (phân cực) đầu vào giúp cân bằng sụt áp ở hai đầu vào, từ đó làm giảm điện áp lệch không ở đầu ra."
+  },
+  {
+    "id": "ckdt_c4_51",
+    "question": "Tần số mà tại đó hệ số KĐ vòng hở $= 1$ được gọi là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Tần số tới hạn trên",
+      "Tần số chắn",
+      "Tần số cắt",
+      "Tần số hệ số KĐ đơn vị"
+    ],
+    "answer": 3,
+    "explanation": "Tần số tại đó $|A_{OL}| = 1$ ($0\\text{ dB}$) được gọi là tần số hệ số khuếch đại đơn vị (unity-gain frequency, $f_T$)."
+  },
+  {
+    "id": "ckdt_c4_52",
+    "question": "Khi hồi tiếp âm được sử dụng, tích dải thông – hệ số KĐ của vi mạch KĐTT:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Tăng",
+      "Giảm",
+      "Thay đổi bất thường",
+      "Như ban đầu chưa có hồi tiếp âm"
+    ],
+    "answer": 3,
+    "explanation": "Tích dải thông – hệ số khuếch đại (GBW) là hằng số đặc trưng của Op-Amp, không thay đổi khi có hồi tiếp âm."
+  },
+  {
+    "id": "ckdt_c4_53",
+    "question": "Mạch khuếch đại không đảo có:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hệ số KĐ điện áp vòng đóng lớn",
+      "Hệ số KĐ điện áp vòng hở nhỏ",
+      "Trở kháng vào của mạch lớn",
+      "Trở kháng ra của mạch lớn"
+    ],
+    "answer": 2,
+    "explanation": "Nhờ tín hiệu vào đưa trực tiếp vào cực không đảo ($+$) kết hợp hồi tiếp âm, mạch khuếch đại không đảo có trở kháng vào rất lớn."
+  },
+  {
+    "id": "ckdt_c4_54",
+    "question": "Mạch khuếch đại lặp điện áp có:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hệ số khuếch đại điện áp vòng hở nhỏ",
+      "Dải thông của mạch $= 0$",
+      "Trở kháng ra của mạch lớn",
+      "Hệ số KĐ điện áp $= 1$"
+    ],
+    "answer": 3,
+    "explanation": "Mạch lặp điện áp có $U_{ra} = U_{vào}$ nên hệ số khuếch đại điện áp bằng 1, thường dùng làm tầng đệm phối hợp trở kháng."
+  },
+  {
+    "id": "ckdt_c4_55",
+    "question": "Một mạch KĐ thuật toán có hệ số KĐ điện áp là $200.000$. Nếu điện áp ra là $1\\text{ V}$, thì điện áp vào là:",
+    "image": null,
+    "code": null,
+    "options": ["$2\\,\\mu\\text{V}$", "$10\\text{ mV}$", "$5\\,\\mu\\text{V}$", "$1\\text{ V}$"],
+    "answer": 2,
+    "explanation": "$U_{vào} = \\frac{U_{ra}}{A_v} = \\frac{1}{200.000} = 5 \\times 10^{-6}\\text{ V} = 5\\,\\mu\\text{V}$."
+  },
+  {
+    "id": "ckdt_c4_56",
+    "question": "Tín hiệu vào và ra của IC tương tự thường có đặc điểm:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Chỉ tín hiệu vào là tương tự",
+      "Chỉ tín hiệu ra là tương tự",
+      "Cả vào và ra đều tương tự",
+      "Cả vào và ra đều là tín hiệu số"
+    ],
+    "answer": 2,
+    "explanation": "IC tương tự (như Op-Amp) xử lý tín hiệu liên tục theo thời gian nên cả đầu vào và đầu ra đều là tín hiệu tương tự."
+  },
+  {
+    "id": "ckdt_c4_57",
+    "question": "Trên đặc tuyến biên độ của bộ khuếch đại thuật toán lý tưởng, vùng tuyến tính có độ rộng là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Toàn bộ trục hoành",
+      "Từ $-1$ đến $+1\\text{ V}$",
+      "$0$",
+      "Các phương án đưa ra đều sai"
+    ],
+    "answer": 2,
+    "explanation": "Do hệ số khuếch đại vòng hở của Op-Amp lý tưởng bằng $\\infty$, đoạn đặc tuyến tuyến tính thẳng đứng tại $U_{vào} = 0$ nên độ rộng trên trục hoành bằng $0$."
+  },
+  {
+    "id": "ckdt_c4_58",
+    "question": "[Cần chèn ảnh] Phát biểu nào sau đây đúng về mạch trong hình ($U_{vào}$ nối cực $-$, $R_2 = 3.3\\text{ k}\\Omega$ hồi tiếp từ $U_{ra}$ về cực $+$, $R_1 = 2.2\\text{ k}\\Omega$ nối cực $+$ xuống đất)?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Hệ số khuếch đại $1.5$",
+      "Hệ số khuếch đại $2.5$",
+      "Hệ số khuếch đại $-2.5$",
+      "Mạch này không khuếch đại tín hiệu"
+    ],
+    "answer": 3,
+    "explanation": "Điện trở $R_2$ hồi tiếp về cực không đảo ($+$) tạo ra hồi tiếp DƯƠNG (mạch so sánh có trễ / Schmitt trigger), nên mạch không hoạt động ở chế độ khuếch đại tuyến tính."
+  },
+  {
+    "id": "ckdt_c4_59",
+    "question": "Phát biểu nào sau đây là SAI về bộ khuếch đại thuật toán?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Điện áp ra phụ thuộc điện áp vào",
+      "Tần số của tín hiệu ra bằng tần số của tín hiệu vào",
+      "Dòng điện đầu ra không phụ thuộc vào dòng điện đầu vào",
+      "Không khuếch đại được tín hiệu 1 chiều"
+    ],
+    "answer": 3,
+    "explanation": "Các tầng bên trong Op-Amp được ghép trực tiếp (không qua tụ nối tầng), nên Op-Amp khuếch đại tốt cả tín hiệu một chiều (DC) lẫn xoay chiều (AC)."
+  },
+  {
+    "id": "ckdt_c4_60",
+    "question": "Tính chất nào của bộ khuếch đại thuật toán quyết định việc nó có thể hoạt động như 1 bộ so sánh tương tự?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Trở kháng vào lớn",
+      "Trở kháng ra nhỏ",
+      "Hệ số khuếch đại vòng hở lớn",
+      "Độ tuyến tính lớn"
+    ],
+    "answer": 2,
+    "explanation": "Vì hệ số khuếch đại vòng hở rất lớn nên chỉ cần một chênh lệch rất nhỏ giữa 2 đầu vào cũng làm đầu ra lập tức nhảy lên bão hòa $+V_{sat}$ hoặc $-V_{sat}$."
+  },
+  {
+    "id": "ckdt_c4_61",
+    "question": "1 mạch khuếch đại đảo được lắp ráp từ 1 bộ khuếch đại thuật toán và 3 điện trở có giá trị $330\\,\\Omega$. Độ lớn của hệ số khuếch đại của mạch này có thể là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$0.5$ hoặc $1$ hoặc $2$",
+      "$0.5$ hoặc $1$ hoặc $3$",
+      "$1$ hoặc $2$ hoặc $3$",
+      "$1$ hoặc $2$ hoặc $4$"
+    ],
+    "answer": 0,
+    "explanation": "Với 3 điện trở bằng nhau $R$: dùng 2 điện trở cho $R_f, R_i$ được $|A_v| = R/R = 1$; mắc 2 cái nối tiếp ($2R$) hoặc song song ($R/2$) với cái còn lại được $|A_v| = 2$ hoặc $0.5$."
+  },
+  {
+    "id": "ckdt_c4_62",
+    "question": "Hệ số khuếch đại vòng hở của 1 bộ khuếch đại thuật toán thường có đặc điểm là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Rất lớn",
+      "Rất nhỏ",
+      "Biến thiên rất nhanh",
+      "Thay đổi mạnh theo tín hiệu vào"
+    ],
+    "answer": 0,
+    "explanation": "Hệ số khuếch đại vòng hở của Op-Amp rất lớn (thường từ $10^5$ đến $10^6$)."
+  }
+]
