@@ -18,7 +18,7 @@
 <body>
   <!-- Thanh điều hướng trên cùng -->
   <header class="navbar">
-    <div class="nav-brand" id="btn-home">📚 StudyQuiz</div>
+    <div class="nav-brand" id="btn-home">🏛️</div>
     <div class="nav-actions">
       <input type="text" id="search-input" placeholder="Tìm kiếm môn học..." autocomplete="off">
       <button id="btn-theme" title="Đổi giao diện Sáng/Tối">🌙</button>
@@ -42,8 +42,8 @@
         <div class="setting-group">
           <label><strong>Chế độ làm bài:</strong></label>
           <div class="radio-group">
-            <label><input type="radio" name="quiz-mode" value="chill" checked> Ôn luyện chill (vừa làm vừa sửa)</label>
-            <label><input type="radio" name="quiz-mode" value="exam"> Thi thử (làm xong mới chấm)</label>
+            <label><input type="radio" name="quiz-mode" value="chill" checked> Ôn luyện</label>
+            <label><input type="radio" name="quiz-mode" value="exam"> Thi thử</label>
           </div>
         </div>
         <div class="setting-group checkboxes">
@@ -52,7 +52,7 @@
         </div>
       </div>
 
-      <h3>Chọn chương để bắt đầu</h3>
+      <h3></h3>
       <div id="chapter-list" class="chapter-list"></div>
     </section>
 
@@ -73,11 +73,11 @@
         <div class="quiz-main">
           <div class="question-meta">
             <span id="question-counter">Câu 1 / 10</span>
-            <button id="btn-flag" class="btn-small">🚩 Đánh dấu</button>
+            <button id="btn-flag" class="btn-small">🚩</button>
           </div>
 
           <div id="question-text" class="question-text"></div>
-          <img id="question-image" class="question-image hidden" alt="Hình minh họa">
+          <div id="question-image" class="question-image" style="display: none; text-align: center; margin: 12px 0;"></div>
           <pre id="question-code-wrap" class="hidden"><code id="question-code" class="language-cpp"></code></pre>
 
           <div id="options-list" class="options-list"></div>
@@ -88,8 +88,8 @@
           </div>
 
           <div class="quiz-nav">
-            <button id="btn-prev" class="btn-secondary">← Câu trước</button>
-            <button id="btn-next" class="btn-primary">Câu tiếp →</button>
+            <button id="btn-prev" class="btn-secondary">← </button>
+            <button id="btn-next" class="btn-primary"> →</button>
             <button id="btn-submit" class="btn-success hidden">Nộp bài</button>
           </div>
         </div>

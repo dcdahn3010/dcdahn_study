@@ -654,8 +654,8 @@
   },
   {
     "id": "ckdt_c5_59",
-    "question": "[Cần chèn ảnh] Biểu đồ mức logic có các mốc $0\\text{ V} - 0.4\\text{ V} - 2.4\\text{ V} - 5\\text{ V}$ là:",
-    "image": null,
+    "question": "Biểu đồ mức logic trong hình bên là:",
+    "image": "<svg viewBox='0 0 220 175' width='210' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><rect x='65' y='20' width='90' height='68' fill='#bbf7d0' stroke='#0f172a' stroke-width='1.5'/><rect x='65' y='88' width='90' height='52' fill='#e2e8f0' stroke='#0f172a' stroke-width='1.5'/><rect x='65' y='140' width='90' height='20' fill='#bfdbfe' stroke='#0f172a' stroke-width='1.5'/><text x='110' y='58' text-anchor='middle' font-size='12' font-weight='bold' fill='#166534'>HIGH (1)</text><text x='110' y='118' text-anchor='middle' font-size='11' fill='#475569'>Vùng bất định</text><text x='110' y='154' text-anchor='middle' font-size='11' font-weight='bold' fill='#1e40af'>LOW (0)</text><text x='58' y='24' text-anchor='end' font-size='11' font-weight='bold'>5.0 V</text><text x='58' y='92' text-anchor='end' font-size='11' font-weight='bold' fill='#dc2626'>2.4 V</text><text x='58' y='144' text-anchor='end' font-size='11' font-weight='bold' fill='#dc2626'>0.4 V</text><text x='58' y='164' text-anchor='end' font-size='11' font-weight='bold'>0 V</text></svg>",
     "code": null,
     "options": [
       "Biểu đồ mức logic điện áp đầu ra của vi mạch số họ CMOS",
@@ -668,8 +668,8 @@
   },
   {
     "id": "ckdt_c5_60",
-    "question": "[Cần chèn ảnh] Sơ đồ cấu trúc mạch gồm các transistor BJT $Q_1, Q_2, Q_3, Q_4, Q_5, Q_6$ và nguồn $+5\\text{ V}$ là:",
-    "image": null,
+    "question": "Sơ đồ cấu trúc mạch trong hình bên là:",
+    "image": "<svg viewBox='0 0 280 185' width='270' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='140' y='16' text-anchor='middle' fill='#dc2626' font-size='12' font-weight='bold'>+5V (VCC)</text><path d='M55 24 H215 M55 24 V42 M140 24 V42 M215 24 V42' stroke='#0f172a' stroke-width='2' fill='none'/><rect x='49' y='42' width='12' height='22' fill='#fff' stroke='#0f172a' stroke-width='1.5'/><rect x='134' y='42' width='12' height='22' fill='#fff' stroke='#0f172a' stroke-width='1.5'/><rect x='209' y='42' width='12' height='22' fill='#fff' stroke='#0f172a' stroke-width='1.5'/><path d='M55 64 V95 M140 64 V75 M140 105 V130 M140 155 V168 M215 64 V75 M215 105 V118 M215 148 V168 M125 168 H230' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='55' cy='95' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.5'/><text x='55' y='99' text-anchor='middle' font-size='10' font-weight='bold'>Q1</text><path d='M20 88 H42 M20 102 H42 M68 95 H127' stroke='#0f172a' stroke-width='2'/><text x='8' y='92' font-size='11' font-weight='bold' fill='#2563eb'>A</text><text x='8' y='106' font-size='11' font-weight='bold' fill='#2563eb'>B</text><circle cx='140' cy='90' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.5'/><text x='140' y='94' text-anchor='middle' font-size='10' font-weight='bold'>Q2</text><path d='M153 82 H202 M153 125 H202' stroke='#0f172a' stroke-width='2'/><circle cx='215' cy='90' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.5'/><text x='215' y='94' text-anchor='middle' font-size='10' font-weight='bold'>Q3</text><circle cx='215' cy='135' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.5'/><text x='215' y='139' text-anchor='middle' font-size='10' font-weight='bold'>Q4</text><path d='M215 112 H250' stroke='#0f172a' stroke-width='2'/><circle cx='253' cy='112' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='260' y='116' font-size='12' font-weight='bold' fill='#2563eb'>Y</text><text x='178' y='180' text-anchor='middle' font-size='10' font-weight='bold'>GND (BJT Totem-Pole)</text></svg>",
     "code": null,
     "options": [
       "Sơ đồ mạch khuếch đại",
@@ -682,8 +682,8 @@
   },
   {
     "id": "ckdt_c5_61",
-    "question": "[Cần chèn ảnh] Sơ đồ cấu trúc mạch gồm 2 PMOS mắc song song ở trên và 2 NMOS mắc nối tiếp ở dưới là:",
-    "image": null,
+    "question": "Sơ đồ cấu trúc mạch trong hình bên (2 PMOS song song ở trên, 2 NMOS nối tiếp ở dưới) là:",
+    "image": "<svg viewBox='0 0 260 195' width='250' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='130' y='16' text-anchor='middle' fill='#dc2626' font-size='12' font-weight='bold'>+VDD</text><path d='M90 24 H170 M90 24 V42 M170 24 V42 M90 72 V88 H170 V72 M130 88 V105 M130 135 V145 M130 175 V184 M118 184 H142 M130 96 H205' stroke='#0f172a' stroke-width='2' fill='none'/><rect x='74' y='42' width='32' height='30' rx='4' fill='#dbeafe' stroke='#0f172a' stroke-width='1.5'/><text x='90' y='61' text-anchor='middle' font-size='10' font-weight='bold'>PMOS</text><rect x='154' y='42' width='32' height='30' rx='4' fill='#dbeafe' stroke='#0f172a' stroke-width='1.5'/><text x='170' y='61' text-anchor='middle' font-size='10' font-weight='bold'>PMOS</text><rect x='114' y='105' width='32' height='30' rx='4' fill='#dcfce7' stroke='#0f172a' stroke-width='1.5'/><text x='130' y='124' text-anchor='middle' font-size='10' font-weight='bold'>NMOS</text><rect x='114' y='145' width='32' height='30' rx='4' fill='#dcfce7' stroke='#0f172a' stroke-width='1.5'/><text x='130' y='164' text-anchor='middle' font-size='10' font-weight='bold'>NMOS</text><path d='M45 57 H74 M140 57 H154 M90 120 H114 M90 160 H114' stroke='#2563eb' stroke-width='1.5'/><text x='28' y='61' font-size='11' font-weight='bold' fill='#2563eb'>A</text><text x='128' y='61' font-size='11' font-weight='bold' fill='#2563eb'>B</text><text x='75' y='124' font-size='11' font-weight='bold' fill='#2563eb'>A</text><text x='75' y='164' font-size='11' font-weight='bold' fill='#2563eb'>B</text><circle cx='208' cy='96' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='216' y='100' font-size='12' font-weight='bold' fill='#2563eb'>Y</text></svg>",
     "code": null,
     "options": [
       "Sơ đồ cấu trúc mạch cổng logic loại NMOS",
@@ -724,8 +724,8 @@
   },
   {
     "id": "ckdt_c5_64",
-    "question": "[Cần chèn ảnh] Biểu đồ mức logic có các mốc $0\\text{ V} - 1.5\\text{ V} - 3.5\\text{ V} - 5\\text{ V}$ là:",
-    "image": null,
+    "question": "Biểu đồ mức logic trong hình bên là:",
+    "image": "<svg viewBox='0 0 220 175' width='210' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><rect x='65' y='20' width='90' height='42' fill='#bbf7d0' stroke='#0f172a' stroke-width='1.5'/><rect x='65' y='62' width='90' height='56' fill='#e2e8f0' stroke='#0f172a' stroke-width='1.5'/><rect x='65' y='118' width='90' height='42' fill='#bfdbfe' stroke='#0f172a' stroke-width='1.5'/><text x='110' y='45' text-anchor='middle' font-size='12' font-weight='bold' fill='#166534'>HIGH (1)</text><text x='110' y='94' text-anchor='middle' font-size='11' fill='#475569'>Vùng bất định</text><text x='110' y='143' text-anchor='middle' font-size='12' font-weight='bold' fill='#1e40af'>LOW (0)</text><text x='58' y='24' text-anchor='end' font-size='11' font-weight='bold'>5.0 V</text><text x='58' y='66' text-anchor='end' font-size='11' font-weight='bold' fill='#dc2626'>3.5 V</text><text x='58' y='122' text-anchor='end' font-size='11' font-weight='bold' fill='#dc2626'>1.5 V</text><text x='58' y='164' text-anchor='end' font-size='11' font-weight='bold'>0 V</text></svg>",
     "code": null,
     "options": [
       "Biểu đồ mức logic điện áp đầu ra của vi mạch số họ CMOS",
@@ -738,8 +738,8 @@
   },
   {
     "id": "ckdt_c5_65",
-    "question": "[Cần chèn ảnh] Sơ đồ cấu trúc mạch kết hợp cả MOSFET kênh P và kênh N là sơ đồ nào?",
-    "image": null,
+    "question": "Sơ đồ cấu trúc mạch trong hình bên là sơ đồ nào?",
+    "image": "<svg viewBox='0 0 260 195' width='250' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='130' y='16' text-anchor='middle' fill='#dc2626' font-size='12' font-weight='bold'>+VDD</text><path d='M90 24 H170 M90 24 V42 M170 24 V42 M90 72 V88 H170 V72 M130 88 V105 M130 135 V145 M130 175 V184 M118 184 H142 M130 96 H205' stroke='#0f172a' stroke-width='2' fill='none'/><rect x='74' y='42' width='32' height='30' rx='4' fill='#dbeafe' stroke='#0f172a' stroke-width='1.5'/><text x='90' y='61' text-anchor='middle' font-size='10' font-weight='bold'>PMOS</text><rect x='154' y='42' width='32' height='30' rx='4' fill='#dbeafe' stroke='#0f172a' stroke-width='1.5'/><text x='170' y='61' text-anchor='middle' font-size='10' font-weight='bold'>PMOS</text><rect x='114' y='105' width='32' height='30' rx='4' fill='#dcfce7' stroke='#0f172a' stroke-width='1.5'/><text x='130' y='124' text-anchor='middle' font-size='10' font-weight='bold'>NMOS</text><rect x='114' y='145' width='32' height='30' rx='4' fill='#dcfce7' stroke='#0f172a' stroke-width='1.5'/><text x='130' y='164' text-anchor='middle' font-size='10' font-weight='bold'>NMOS</text><path d='M45 57 H74 M140 57 H154 M90 120 H114 M90 160 H114' stroke='#2563eb' stroke-width='1.5'/><text x='28' y='61' font-size='11' font-weight='bold' fill='#2563eb'>A</text><text x='128' y='61' font-size='11' font-weight='bold' fill='#2563eb'>B</text><text x='75' y='124' font-size='11' font-weight='bold' fill='#2563eb'>A</text><text x='75' y='164' font-size='11' font-weight='bold' fill='#2563eb'>B</text><circle cx='208' cy='96' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='216' y='100' font-size='12' font-weight='bold' fill='#2563eb'>Y</text></svg>",
     "code": null,
     "options": [
       "Sơ đồ cấu trúc mạch của cổng logic loại NMOS",
@@ -752,8 +752,8 @@
   },
   {
     "id": "ckdt_c5_66",
-    "question": "[Cần chèn ảnh] Cần phải thay đổi gì để mạch trong hình vẽ (1 PMOS ở trên nối $V_{DD}$, 1 NMOS ở dưới nối $V_{SS}$, chung cực G) trở thành sơ đồ của 1 cổng NOT họ CMOS?",
-    "image": null,
+    "question": "Cần phải thay đổi gì để mạch trong hình vẽ trở thành sơ đồ của 1 cổng NOT họ CMOS?",
+    "image": "<svg viewBox='0 0 240 185' width='230' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='135' y='18' text-anchor='middle' fill='#dc2626' font-size='12' font-weight='bold'>+VDD</text><path d='M135 24 V42 M135 80 V106 M135 144 V166 M123 166 H147 M128 171 H142 M132 176 H138 M135 93 H190 M48 93 H78 M78 61 V125 M78 61 H108 M78 125 H114' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='111' cy='61' r='3' fill='#fff' stroke='#0f172a' stroke-width='1.5'/><path d='M114 48 V74 M120 44 V53 M120 57 V65 M120 69 V78 M120 49 H135 M120 73 H135' stroke='#0f172a' stroke-width='2'/><path d='M114 112 V138 M120 108 V117 M120 121 V129 M120 133 V142 M120 113 H135 M120 137 H135' stroke='#0f172a' stroke-width='2'/><circle cx='45' cy='93' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='193' cy='93' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='14' y='97' fill='#2563eb' font-size='12' font-weight='bold'>Vin</text><text x='200' y='97' fill='#2563eb' font-size='12' font-weight='bold'>Vout</text><text x='148' y='64' font-size='11' font-weight='bold'>Q1 (PMOS)</text><text x='148' y='128' font-size='11' font-weight='bold'>Q2 (NMOS)</text></svg>",
     "code": null,
     "options": [
       "Không cần thay đổi gì",
@@ -766,8 +766,8 @@
   },
   {
     "id": "ckdt_c5_67",
-    "question": "[Cần chèn ảnh] Sơ đồ mạch điện gồm 1 PMOS ở trên nối $V_{DD}$ và 1 NMOS ở dưới nối $V_{SS}$, $V_{in}$ nối chung 2 cực G, $V_{out}$ lấy ở điểm giữa thuộc loại cổng logic nào?",
-    "image": null,
+    "question": "Sơ đồ mạch điện trong hình vẽ bên thuộc loại cổng logic nào?",
+    "image": "<svg viewBox='0 0 240 185' width='230' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='135' y='18' text-anchor='middle' fill='#dc2626' font-size='12' font-weight='bold'>+VDD</text><path d='M135 24 V42 M135 80 V106 M135 144 V166 M123 166 H147 M128 171 H142 M132 176 H138 M135 93 H190 M48 93 H78 M78 61 V125 M78 61 H108 M78 125 H114' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='111' cy='61' r='3' fill='#fff' stroke='#0f172a' stroke-width='1.5'/><path d='M114 48 V74 M120 44 V53 M120 57 V65 M120 69 V78 M120 49 H135 M120 73 H135' stroke='#0f172a' stroke-width='2'/><path d='M114 112 V138 M120 108 V117 M120 121 V129 M120 133 V142 M120 113 H135 M120 137 H135' stroke='#0f172a' stroke-width='2'/><circle cx='45' cy='93' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='193' cy='93' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='14' y='97' fill='#2563eb' font-size='12' font-weight='bold'>Vin</text><text x='200' y='97' fill='#2563eb' font-size='12' font-weight='bold'>Vout</text><text x='148' y='64' font-size='11' font-weight='bold'>Q1 (PMOS)</text><text x='148' y='128' font-size='11' font-weight='bold'>Q2 (NMOS)</text></svg>",
     "code": null,
     "options": [
       "Cổng NOT CMOS",

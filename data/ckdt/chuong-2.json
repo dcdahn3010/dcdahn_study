@@ -430,8 +430,8 @@
   },
   {
     "id": "ckdt_c2_37",
-    "question": "[Cần chèn ảnh] 1 BJT được làm từ silic, có $\\beta = 150$, đang ở trong mạch phân cực base ($V_{BB} = 5\\text{ V}, R_B = 10\\text{ k}\\Omega, R_C = 100\\,\\Omega, V_{CC} = 10\\text{ V}$). Nếu vì 1 lí do nào đó mà $\\beta$ tăng lên, dòng collector sẽ:",
-    "image": null,
+    "question": " 1 BJT được làm từ silic, có $\\beta = 150$, đang ở trong mạch phân cực base ($V_{BB} = 5\\text{ V}, R_B = 10\\text{ k}\\Omega, R_C = 100\\,\\Omega, V_{CC} = 10\\text{ V}$). Nếu vì 1 lí do nào đó mà $\\beta$ tăng lên, dòng collector sẽ:",
+    "image": "<svg viewBox='0 0 260 185' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='175' y='18' text-anchor='middle' fill='#dc2626' font-size='13' font-weight='bold'>+VCC</text><path d='M175 25 V40 M175 80 V90 M175 130 V160 M163 160 H187 M168 165 H182 M172 170 H178' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M175 40 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='170' cy='110' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M162 99 V121 M162 105 L175 90 M162 115 L175 130' stroke='#0f172a' stroke-width='2'/><polygon points='175,130 167,127 172,121' fill='#0f172a'/><path d='M45 110 H70 M110 110 H162 M45 110 V128 M45 144 V160 M33 160 H57 M38 165 H52 M42 170 H48' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 110 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M35 128 H55 M40 134 H50 M35 139 H55 M40 144 H50' stroke='#dc2626' stroke-width='2'/><text x='18' y='140' fill='#dc2626' font-size='12' font-weight='bold'>VBB</text><text x='90' y='96' text-anchor='middle' font-size='12' font-weight='bold'>RB</text><text x='190' y='64' font-size='12' font-weight='bold'>RC</text></svg>",
     "code": null,
     "options": ["Tăng lên", "Giảm đi", "Không đổi", "Không kết luận được"],
     "answer": 0,
@@ -439,8 +439,8 @@
   },
   {
     "id": "ckdt_c2_38",
-    "question": "[Cần chèn ảnh] Phương pháp phân cực cho BJT trong hình (nguồn $V_{BB}$ nối qua $R_B = 10\\text{ k}\\Omega$ vào cực B, cực E nối đất) là:",
-    "image": null,
+    "question": " Phương pháp phân cực cho BJT trong hình (nguồn $V_{BB}$ nối qua $R_B = 10\\text{ k}\\Omega$ vào cực B, cực E nối đất) là:",
+    "image": "<svg viewBox='0 0 260 185' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='175' y='18' text-anchor='middle' fill='#dc2626' font-size='13' font-weight='bold'>+VCC</text><path d='M175 25 V40 M175 80 V90 M175 130 V160 M163 160 H187 M168 165 H182 M172 170 H178' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M175 40 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='170' cy='110' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M162 99 V121 M162 105 L175 90 M162 115 L175 130' stroke='#0f172a' stroke-width='2'/><polygon points='175,130 167,127 172,121' fill='#0f172a'/><path d='M45 110 H70 M110 110 H162 M45 110 V128 M45 144 V160 M33 160 H57 M38 165 H52 M42 170 H48' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 110 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M35 128 H55 M40 134 H50 M35 139 H55 M40 144 H50' stroke='#dc2626' stroke-width='2'/><text x='18' y='140' fill='#dc2626' font-size='12' font-weight='bold'>VBB</text><text x='90' y='96' text-anchor='middle' font-size='12' font-weight='bold'>RB</text><text x='190' y='64' font-size='12' font-weight='bold'>RC</text></svg>",
     "code": null,
     "options": [
       "Phân áp",
@@ -453,8 +453,8 @@
   },
   {
     "id": "ckdt_c2_39",
-    "question": "[Cần chèn ảnh] Một BJT được làm từ silic đang ở trong mạch phân cực base ($V_{BB} = 3\\text{ V}, R_B = 10\\text{ k}\\Omega, R_C = 1\\text{ k}\\Omega, \\beta = 50$). Nếu vì 1 lí do nào đó mà $\\beta$ tăng lên, dòng base sẽ:",
-    "image": null,
+    "question": " Một BJT được làm từ silic đang ở trong mạch phân cực base ($V_{BB} = 3\\text{ V}, R_B = 10\\text{ k}\\Omega, R_C = 1\\text{ k}\\Omega, \\beta = 50$). Nếu vì 1 lí do nào đó mà $\\beta$ tăng lên, dòng base sẽ:",
+    "image": "<svg viewBox='0 0 260 185' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='175' y='18' text-anchor='middle' fill='#dc2626' font-size='13' font-weight='bold'>+VCC</text><path d='M175 25 V40 M175 80 V90 M175 130 V160 M163 160 H187 M168 165 H182 M172 170 H178' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M175 40 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='170' cy='110' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M162 99 V121 M162 105 L175 90 M162 115 L175 130' stroke='#0f172a' stroke-width='2'/><polygon points='175,130 167,127 172,121' fill='#0f172a'/><path d='M45 110 H70 M110 110 H162 M45 110 V128 M45 144 V160 M33 160 H57 M38 165 H52 M42 170 H48' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 110 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M35 128 H55 M40 134 H50 M35 139 H55 M40 144 H50' stroke='#dc2626' stroke-width='2'/><text x='18' y='140' fill='#dc2626' font-size='12' font-weight='bold'>VBB</text><text x='90' y='96' text-anchor='middle' font-size='12' font-weight='bold'>RB</text><text x='190' y='64' font-size='12' font-weight='bold'>RC</text></svg>",
     "code": null,
     "options": [
       "Giảm đi",
@@ -467,8 +467,8 @@
   },
   {
     "id": "ckdt_c2_40",
-    "question": "[Cần chèn ảnh] BJT trong hình vẽ được làm từ silic ($V_{BB} = 3\\text{ V}, R_B = 10\\text{ k}\\Omega, R_C = 1\\text{ k}\\Omega, \\beta = 50$). Nếu $V_{CC}$ tăng lên gấp đôi, dòng điện base sẽ:",
-    "image": null,
+    "question": " BJT trong hình vẽ được làm từ silic ($V_{BB} = 3\\text{ V}, R_B = 10\\text{ k}\\Omega, R_C = 1\\text{ k}\\Omega, \\beta = 50$). Nếu $V_{CC}$ tăng lên gấp đôi, dòng điện base sẽ:",
+    "image": "<svg viewBox='0 0 260 185' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='175' y='18' text-anchor='middle' fill='#dc2626' font-size='13' font-weight='bold'>+VCC</text><path d='M175 25 V40 M175 80 V90 M175 130 V160 M163 160 H187 M168 165 H182 M172 170 H178' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M175 40 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='170' cy='110' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M162 99 V121 M162 105 L175 90 M162 115 L175 130' stroke='#0f172a' stroke-width='2'/><polygon points='175,130 167,127 172,121' fill='#0f172a'/><path d='M45 110 H70 M110 110 H162 M45 110 V128 M45 144 V160 M33 160 H57 M38 165 H52 M42 170 H48' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 110 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M35 128 H55 M40 134 H50 M35 139 H55 M40 144 H50' stroke='#dc2626' stroke-width='2'/><text x='18' y='140' fill='#dc2626' font-size='12' font-weight='bold'>VBB</text><text x='90' y='96' text-anchor='middle' font-size='12' font-weight='bold'>RB</text><text x='190' y='64' font-size='12' font-weight='bold'>RC</text></svg>",
     "code": null,
     "options": [
       "Giảm đi một nửa",
@@ -482,8 +482,8 @@
 
  {
     "id": "ckdt_c2_41",
-    "question": "[Cần chèn ảnh] BJT trong hình vẽ được chế tạo từ silic. Biết $V_{CC} = 10\\text{ V}$, $R_C = 1\\text{ k}\\Omega$, $U_{in} = 0\\text{ V}$. Tính $U_{out}$:",
-    "image": null,
+    "question": " BJT trong hình vẽ được chế tạo từ silic. Biết $V_{CC} = 10\\text{ V}$, $R_C = 1\\text{ k}\\Omega$, $U_{in} = 0\\text{ V}$. Tính $U_{out}$:",
+    "image": "<svg viewBox='0 0 260 185' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='165' y='18' text-anchor='middle' fill='#dc2626' font-size='12' font-weight='bold'>+VCC (10V)</text><path d='M165 25 V40 M165 80 V90 M165 130 V160 M153 160 H177 M158 165 H172 M162 170 H168' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M165 40 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='160' cy='110' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M152 99 V121 M152 105 L165 90 M152 115 L165 130' stroke='#0f172a' stroke-width='2'/><polygon points='165,130 157,127 162,121' fill='#0f172a'/><path d='M45 110 H70 M110 110 H152 M165 84 H210' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 110 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='42' cy='110' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='213' cy='84' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='12' y='114' fill='#2563eb' font-size='12' font-weight='bold'>Uin</text><text x='220' y='88' fill='#2563eb' font-size='12' font-weight='bold'>Uout</text><text x='90' y='96' text-anchor='middle' font-size='12' font-weight='bold'>RB</text><text x='178' y='62' font-size='11' font-weight='bold'>RC (1kΩ)</text></svg>",
     "code": null,
     "options": ["$0\\text{ V}$", "$10\\text{ V}$", "$0.3\\text{ V}$", "$9\\text{ V}$"],
     "answer": 1,
@@ -491,8 +491,8 @@
   },
   {
     "id": "ckdt_c2_42",
-    "question": "[Cần chèn ảnh] BJT trong hình vẽ đang làm việc ở chế độ khuếch đại. Biết $r'_e = 50\\,\\Omega$, $R_C = 1\\text{ k}\\Omega$, và biên độ thành phần tín hiệu xoay chiều tại cực B là $V_b = 100\\text{ mV}$. Tính biên độ điện áp xoay chiều tại cực C ($U_{out}$):",
-    "image": null,
+    "question": " BJT trong hình vẽ đang làm việc ở chế độ khuếch đại. Biết $r'_e = 50\\,\\Omega$, $R_C = 1\\text{ k}\\Omega$, và biên độ thành phần tín hiệu xoay chiều tại cực B là $V_b = 100\\text{ mV}$. Tính biên độ điện áp xoay chiều tại cực C ($U_{out}$):",
+    "image": "<svg viewBox='0 0 260 185' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='160' y='18' text-anchor='middle' fill='#dc2626' font-size='12' font-weight='bold'>+VCC</text><path d='M160 25 V40 M160 80 V90 M160 130 V160 M148 160 H172 M153 165 H167 M157 170 H163' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M160 40 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='155' cy='110' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M147 99 V121 M147 105 L160 90 M147 115 L160 130' stroke='#0f172a' stroke-width='2'/><polygon points='160,130 152,127 157,121' fill='#0f172a'/><path d='M65 110 H147 M160 84 H205' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='62' cy='110' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='208' cy='84' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='10' y='114' fill='#2563eb' font-size='11' font-weight='bold'>Vb=100mV</text><text x='215' y='88' fill='#2563eb' font-size='12' font-weight='bold'>Uout</text><text x='174' y='62' font-size='11' font-weight='bold'>RC (1kΩ)</text><text x='178' y='114' font-size='11' font-weight='bold'>r'e=50Ω</text></svg>",
     "code": null,
     "options": ["$0\\text{ V}$", "$2\\text{ V}$", "$4.76\\text{ V}$", "$6.71\\text{ V}$"],
     "answer": 1,
@@ -550,8 +550,8 @@
   },
   {
     "id": "ckdt_c2_48",
-    "question": "[Cần chèn ảnh] 1 BJT chế tạo từ silic được phân cực bằng mạch phân áp ($V_{CC} = 15\\text{ V}, R_1 = 22\\text{ k}\\Omega, R_2 = 4.7\\text{ k}\\Omega, R_C = 1.5\\text{ k}\\Omega, R_E = 680\\,\\Omega$). Nếu điều chỉnh $R_1$ để dòng điện collector tăng lên thì điện áp chênh lệch giữa hai cực C và E sẽ:",
-    "image": null,
+    "question": " 1 BJT chế tạo từ silic được phân cực bằng mạch phân áp ($V_{CC} = 15\\text{ V}, R_1 = 22\\text{ k}\\Omega, R_2 = 4.7\\text{ k}\\Omega, R_C = 1.5\\text{ k}\\Omega, R_E = 680\\,\\Omega$). Nếu điều chỉnh $R_1$ để dòng điện collector tăng lên thì điện áp chênh lệch giữa hai cực C và E sẽ:",
+    "image": "<svg viewBox='0 0 260 200' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='130' y='18' text-anchor='middle' fill='#dc2626' font-size='13' font-weight='bold'>+15V (VCC)</text><path d='M70 28 H170 M70 28 V45 M70 85 V115 M70 155 V180 H170 M170 28 V45 M170 85 V95 M170 135 V145 M170 175 V180 M70 105 H155' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 45 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 115 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M170 45 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M170 145 l-6 4 l12 5 l-12 5 l12 5 l-12 5 l6 6' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='165' cy='115' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M157 104 V126 M157 110 L170 95 M157 120 L170 135' stroke='#0f172a' stroke-width='2'/><polygon points='170,135 162,132 167,126' fill='#0f172a'/><text x='12' y='70' font-size='11' font-weight='bold'>R1 (22kΩ)</text><text x='8' y='140' font-size='11' font-weight='bold'>R2 (4.7kΩ)</text><text x='182' y='70' font-size='11' font-weight='bold'>RC (1.5kΩ)</text><text x='186' y='120' font-size='11' font-weight='bold'>β=150</text><text x='182' y='165' font-size='11' font-weight='bold'>RE (680Ω)</text></svg>",
     "code": null,
     "options": ["Không đổi", "Tăng lên", "Giảm đi", "Không kết luận được"],
     "answer": 2,
@@ -559,8 +559,8 @@
   },
   {
     "id": "ckdt_c2_49",
-    "question": "[Cần chèn ảnh] BJT trong hình vẽ (mạch phân cực base) được chế tạo từ silic. Biết $V_{CC} = 9\\text{ V}, V_{BB} = 3.5\\text{ V}, R_C = 1\\text{ k}\\Omega, R_B = 200\\text{ k}\\Omega$ và $\\beta = 100$. Điện áp giữa cực C và cực E của BJT là xấp xỉ:",
-    "image": null,
+    "question": " BJT trong hình vẽ (mạch phân cực base) được chế tạo từ silic. Biết $V_{CC} = 9\\text{ V}, V_{BB} = 3.5\\text{ V}, R_C = 1\\text{ k}\\Omega, R_B = 200\\text{ k}\\Omega$ và $\\beta = 100$. Điện áp giữa cực C và cực E của BJT là xấp xỉ:",
+    "image": "<svg viewBox='0 0 260 185' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='175' y='18' text-anchor='middle' fill='#dc2626' font-size='13' font-weight='bold'>+VCC</text><path d='M175 25 V40 M175 80 V90 M175 130 V160 M163 160 H187 M168 165 H182 M172 170 H178' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M175 40 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='170' cy='110' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M162 99 V121 M162 105 L175 90 M162 115 L175 130' stroke='#0f172a' stroke-width='2'/><polygon points='175,130 167,127 172,121' fill='#0f172a'/><path d='M45 110 H70 M110 110 H162 M45 110 V128 M45 144 V160 M33 160 H57 M38 165 H52 M42 170 H48' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 110 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M35 128 H55 M40 134 H50 M35 139 H55 M40 144 H50' stroke='#dc2626' stroke-width='2'/><text x='18' y='140' fill='#dc2626' font-size='12' font-weight='bold'>VBB</text><text x='90' y='96' text-anchor='middle' font-size='12' font-weight='bold'>RB</text><text x='190' y='64' font-size='12' font-weight='bold'>RC</text></svg>",
     "code": null,
     "options": ["$0\\text{ V}$", "$9\\text{ V}$", "$7.6\\text{ V}$", "$4.85\\text{ V}$"],
     "answer": 2,
@@ -568,8 +568,8 @@
   },
   {
     "id": "ckdt_c2_50",
-    "question": "[Cần chèn ảnh] BJT trong hình vẽ (mạch phân cực base) được chế tạo từ silic. Biết $V_{CC} = V_{BB} = 10\\text{ V}, R_C = 1.5\\text{ k}\\Omega, R_B = 470\\text{ k}\\Omega$ và $\\beta = 180$. Điện áp 2 đầu điện trở $R_C$ là xấp xỉ:",
-    "image": null,
+    "question": " BJT trong hình vẽ (mạch phân cực base) được chế tạo từ silic. Biết $V_{CC} = V_{BB} = 10\\text{ V}, R_C = 1.5\\text{ k}\\Omega, R_B = 470\\text{ k}\\Omega$ và $\\beta = 180$. Điện áp 2 đầu điện trở $R_C$ là xấp xỉ:",
+    "image": "<svg viewBox='0 0 260 185' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='175' y='18' text-anchor='middle' fill='#dc2626' font-size='13' font-weight='bold'>+VCC</text><path d='M175 25 V40 M175 80 V90 M175 130 V160 M163 160 H187 M168 165 H182 M172 170 H178' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M175 40 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='170' cy='110' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M162 99 V121 M162 105 L175 90 M162 115 L175 130' stroke='#0f172a' stroke-width='2'/><polygon points='175,130 167,127 172,121' fill='#0f172a'/><path d='M45 110 H70 M110 110 H162 M45 110 V128 M45 144 V160 M33 160 H57 M38 165 H52 M42 170 H48' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 110 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M35 128 H55 M40 134 H50 M35 139 H55 M40 144 H50' stroke='#dc2626' stroke-width='2'/><text x='18' y='140' fill='#dc2626' font-size='12' font-weight='bold'>VBB</text><text x='90' y='96' text-anchor='middle' font-size='12' font-weight='bold'>RB</text><text x='190' y='64' font-size='12' font-weight='bold'>RC</text></svg>",
     "code": null,
     "options": ["$0\\text{ V}$", "$10\\text{ V}$", "$5.3\\text{ V}$", "$4.7\\text{ V}$"],
     "answer": 2,
@@ -577,8 +577,8 @@
   },
   {
     "id": "ckdt_c2_51",
-    "question": "[Cần chèn ảnh] BJT trong hình vẽ được chế tạo từ silic. Biết $V_{CC} = 10\\text{ V}, R_C = 1\\text{ k}\\Omega$ và $U_{in} = 5\\text{ V}$. Để tạo ra dòng $I_B$ không nhỏ hơn $50\\,\\mu\\text{A}$, điện trở $R_B$ không được lớn hơn:",
-    "image": null,
+    "question": " BJT trong hình vẽ được chế tạo từ silic. Biết $V_{CC} = 10\\text{ V}, R_C = 1\\text{ k}\\Omega$ và $U_{in} = 5\\text{ V}$. Để tạo ra dòng $I_B$ không nhỏ hơn $50\\,\\mu\\text{A}$, điện trở $R_B$ không được lớn hơn:",
+    "image": "<svg viewBox='0 0 260 185' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='165' y='18' text-anchor='middle' fill='#dc2626' font-size='12' font-weight='bold'>+VCC (10V)</text><path d='M165 25 V40 M165 80 V90 M165 130 V160 M153 160 H177 M158 165 H172 M162 170 H168' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M165 40 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='160' cy='110' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M152 99 V121 M152 105 L165 90 M152 115 L165 130' stroke='#0f172a' stroke-width='2'/><polygon points='165,130 157,127 162,121' fill='#0f172a'/><path d='M45 110 H70 M110 110 H152 M165 84 H210' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 110 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='42' cy='110' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='213' cy='84' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='12' y='114' fill='#2563eb' font-size='12' font-weight='bold'>Uin</text><text x='220' y='88' fill='#2563eb' font-size='12' font-weight='bold'>Uout</text><text x='90' y='96' text-anchor='middle' font-size='12' font-weight='bold'>RB</text><text x='178' y='62' font-size='11' font-weight='bold'>RC (1kΩ)</text></svg>",
     "code": null,
     "options": ["$100\\text{ k}\\Omega$", "$88\\text{ k}\\Omega$", "$50\\text{ k}\\Omega$", "$94\\text{ k}\\Omega$"],
     "answer": 1,
@@ -586,8 +586,8 @@
   },
   {
     "id": "ckdt_c2_52",
-    "question": "[Cần chèn ảnh] BJT trong hình vẽ được cấu tạo từ silic. Biết $V_{CC} = 10\\text{ V}, R_C = 1\\text{ k}\\Omega$ và $U_{in} = 5\\text{ V}$. Trong thực tế, dòng điện collector bão hòa của BJT là:",
-    "image": null,
+    "question": " BJT trong hình vẽ được cấu tạo từ silic. Biết $V_{CC} = 10\\text{ V}, R_C = 1\\text{ k}\\Omega$ và $U_{in} = 5\\text{ V}$. Trong thực tế, dòng điện collector bão hòa của BJT là:",
+    "image": "<svg viewBox='0 0 260 185' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='165' y='18' text-anchor='middle' fill='#dc2626' font-size='12' font-weight='bold'>+VCC (10V)</text><path d='M165 25 V40 M165 80 V90 M165 130 V160 M153 160 H177 M158 165 H172 M162 170 H168' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M165 40 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='160' cy='110' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M152 99 V121 M152 105 L165 90 M152 115 L165 130' stroke='#0f172a' stroke-width='2'/><polygon points='165,130 157,127 162,121' fill='#0f172a'/><path d='M45 110 H70 M110 110 H152 M165 84 H210' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 110 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='42' cy='110' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='213' cy='84' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='12' y='114' fill='#2563eb' font-size='12' font-weight='bold'>Uin</text><text x='220' y='88' fill='#2563eb' font-size='12' font-weight='bold'>Uout</text><text x='90' y='96' text-anchor='middle' font-size='12' font-weight='bold'>RB</text><text x='178' y='62' font-size='11' font-weight='bold'>RC (1kΩ)</text></svg>",
     "code": null,
     "options": ["Khoảng $9.7\\text{ mA}$", "Xấp xỉ $0\\text{ mA}$", "Đúng bằng $10\\text{ mA}$", "Khoảng $100\\text{ mA}$"],
     "answer": 0,
@@ -595,8 +595,8 @@
   },
   {
     "id": "ckdt_c2_53",
-    "question": "[Cần chèn ảnh] BJT trong hình vẽ đang làm việc ở chế độ bão hòa. Nếu dòng điện base tăng lên, dòng collector sẽ:",
-    "image": null,
+    "question": " BJT trong hình vẽ đang làm việc ở chế độ bão hòa. Nếu dòng điện base tăng lên, dòng collector sẽ:",
+    "image": "<svg viewBox='0 0 260 185' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='165' y='18' text-anchor='middle' fill='#dc2626' font-size='12' font-weight='bold'>+VCC (10V)</text><path d='M165 25 V40 M165 80 V90 M165 130 V160 M153 160 H177 M158 165 H172 M162 170 H168' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M165 40 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='160' cy='110' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M152 99 V121 M152 105 L165 90 M152 115 L165 130' stroke='#0f172a' stroke-width='2'/><polygon points='165,130 157,127 162,121' fill='#0f172a'/><path d='M45 110 H70 M110 110 H152 M165 84 H210' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 110 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='42' cy='110' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='213' cy='84' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='12' y='114' fill='#2563eb' font-size='12' font-weight='bold'>Uin</text><text x='220' y='88' fill='#2563eb' font-size='12' font-weight='bold'>Uout</text><text x='90' y='96' text-anchor='middle' font-size='12' font-weight='bold'>RB</text><text x='178' y='62' font-size='11' font-weight='bold'>RC (1kΩ)</text></svg>",
     "code": null,
     "options": ["Giảm đi", "Tăng lên", "Gần như không đổi", "Ban đầu tăng lên, sau đó giảm đi"],
     "answer": 2,
@@ -604,8 +604,8 @@
   },
   {
     "id": "ckdt_c2_54",
-    "question": "[Cần chèn ảnh] BJT trong hình vẽ được cấu tạo từ silic. Biết $V_{CC} = 10\\text{ V}, R_C = 1\\text{ k}\\Omega$ và $U_{in} = 5\\text{ V}$. Nếu giảm giá trị của điện trở $R_C$ thì giá trị của dòng collector cực đại sẽ:",
-    "image": null,
+    "question": " BJT trong hình vẽ được cấu tạo từ silic. Biết $V_{CC} = 10\\text{ V}, R_C = 1\\text{ k}\\Omega$ và $U_{in} = 5\\text{ V}$. Nếu giảm giá trị của điện trở $R_C$ thì giá trị của dòng collector cực đại sẽ:",
+    "image": "<svg viewBox='0 0 260 185' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='165' y='18' text-anchor='middle' fill='#dc2626' font-size='12' font-weight='bold'>+VCC (10V)</text><path d='M165 25 V40 M165 80 V90 M165 130 V160 M153 160 H177 M158 165 H172 M162 170 H168' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M165 40 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='160' cy='110' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M152 99 V121 M152 105 L165 90 M152 115 L165 130' stroke='#0f172a' stroke-width='2'/><polygon points='165,130 157,127 162,121' fill='#0f172a'/><path d='M45 110 H70 M110 110 H152 M165 84 H210' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 110 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='42' cy='110' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='213' cy='84' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='12' y='114' fill='#2563eb' font-size='12' font-weight='bold'>Uin</text><text x='220' y='88' fill='#2563eb' font-size='12' font-weight='bold'>Uout</text><text x='90' y='96' text-anchor='middle' font-size='12' font-weight='bold'>RB</text><text x='178' y='62' font-size='11' font-weight='bold'>RC (1kΩ)</text></svg>",
     "code": null,
     "options": ["Không đổi", "Giảm đi", "Tăng lên", "Không kết luận được"],
     "answer": 2,
@@ -655,8 +655,8 @@
   },
   {
     "id": "ckdt_c2_58",
-    "question": "[Cần chèn ảnh] BJT trong hình vẽ được làm từ silic ($V_{BB} = 3\\text{ V}, R_B = 10\\text{ k}\\Omega, R_C = 1\\text{ k}\\Omega, \\beta = 50, V_{CC} = 10\\text{ V}$). Nếu $V_{BB}$ tăng lên, dòng điện collector sẽ:",
-    "image": null,
+    "question": " BJT trong hình vẽ được làm từ silic ($V_{BB} = 3\\text{ V}, R_B = 10\\text{ k}\\Omega, R_C = 1\\text{ k}\\Omega, \\beta = 50, V_{CC} = 10\\text{ V}$). Nếu $V_{BB}$ tăng lên, dòng điện collector sẽ:",
+    "image": "<svg viewBox='0 0 260 185' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='175' y='18' text-anchor='middle' fill='#dc2626' font-size='13' font-weight='bold'>+VCC</text><path d='M175 25 V40 M175 80 V90 M175 130 V160 M163 160 H187 M168 165 H182 M172 170 H178' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M175 40 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='170' cy='110' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M162 99 V121 M162 105 L175 90 M162 115 L175 130' stroke='#0f172a' stroke-width='2'/><polygon points='175,130 167,127 172,121' fill='#0f172a'/><path d='M45 110 H70 M110 110 H162 M45 110 V128 M45 144 V160 M33 160 H57 M38 165 H52 M42 170 H48' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 110 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M35 128 H55 M40 134 H50 M35 139 H55 M40 144 H50' stroke='#dc2626' stroke-width='2'/><text x='18' y='140' fill='#dc2626' font-size='12' font-weight='bold'>VBB</text><text x='90' y='96' text-anchor='middle' font-size='12' font-weight='bold'>RB</text><text x='190' y='64' font-size='12' font-weight='bold'>RC</text></svg>",
     "code": null,
     "options": [
       "Giảm đi",
@@ -669,8 +669,8 @@
   },
   {
     "id": "ckdt_c2_59",
-    "question": "[Cần chèn ảnh] 1 BJT chế tạo từ silic được phân cực bằng mạch phân áp ($V_{CC} = 15\\text{ V}, R_1 = 22\\text{ k}\\Omega, R_2 = 4.7\\text{ k}\\Omega, R_C = 1.5\\text{ k}\\Omega, R_E = 680\\,\\Omega, \\beta = 150$). Nếu giảm giá trị của $\\beta$ xuống còn 100, dòng collector sẽ:",
-    "image": null,
+    "question": " 1 BJT chế tạo từ silic được phân cực bằng mạch phân áp ($V_{CC} = 15\\text{ V}, R_1 = 22\\text{ k}\\Omega, R_2 = 4.7\\text{ k}\\Omega, R_C = 1.5\\text{ k}\\Omega, R_E = 680\\,\\Omega, \\beta = 150$). Nếu giảm giá trị của $\\beta$ xuống còn 100, dòng collector sẽ:",
+    "image": "<svg viewBox='0 0 260 200' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='130' y='18' text-anchor='middle' fill='#dc2626' font-size='13' font-weight='bold'>+15V (VCC)</text><path d='M70 28 H170 M70 28 V45 M70 85 V115 M70 155 V180 H170 M170 28 V45 M170 85 V95 M170 135 V145 M170 175 V180 M70 105 H155' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 45 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 115 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M170 45 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M170 145 l-6 4 l12 5 l-12 5 l12 5 l-12 5 l6 6' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='165' cy='115' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M157 104 V126 M157 110 L170 95 M157 120 L170 135' stroke='#0f172a' stroke-width='2'/><polygon points='170,135 162,132 167,126' fill='#0f172a'/><text x='12' y='70' font-size='11' font-weight='bold'>R1 (22kΩ)</text><text x='8' y='140' font-size='11' font-weight='bold'>R2 (4.7kΩ)</text><text x='182' y='70' font-size='11' font-weight='bold'>RC (1.5kΩ)</text><text x='186' y='120' font-size='11' font-weight='bold'>β=150</text><text x='182' y='165' font-size='11' font-weight='bold'>RE (680Ω)</text></svg>",
     "code": null,
     "options": ["Gần như không đổi", "Tăng lên", "Giảm đi", "Không kết luận được"],
     "answer": 0,
@@ -678,8 +678,8 @@
   },
   {
     "id": "ckdt_c2_60",
-    "question": "[Cần chèn ảnh] 1 BJT chế tạo từ silic được phân cực bằng mạch phân áp như hình. Nếu tăng điện áp nguồn cung lên, điện áp tại cực E của BJT sẽ:",
-    "image": null,
+    "question": " 1 BJT chế tạo từ silic được phân cực bằng mạch phân áp như hình. Nếu tăng điện áp nguồn cung lên, điện áp tại cực E của BJT sẽ:",
+    "image": "<svg viewBox='0 0 260 200' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='130' y='18' text-anchor='middle' fill='#dc2626' font-size='13' font-weight='bold'>(VCC)</text><path d='M70 28 H170 M70 28 V45 M70 85 V115 M70 155 V180 H170 M170 28 V45 M170 85 V95 M170 135 V145 M170 175 V180 M70 105 H155' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 45 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 115 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M170 45 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M170 145 l-6 4 l12 5 l-12 5 l12 5 l-12 5 l6 6' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='165' cy='115' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M157 104 V126 M157 110 L170 95 M157 120 L170 135' stroke='#0f172a' stroke-width='2'/><polygon points='170,135 162,132 167,126' fill='#0f172a'/><text x='12' y='70' font-size='11' font-weight='bold'>R1</text><text x='8' y='140' font-size='11' font-weight='bold'>R2</text><text x='182' y='70' font-size='11' font-weight='bold'>RC </text><text x='186' y='120' font-size='11' font-weight='bold'>β</text><text x='182' y='165' font-size='11' font-weight='bold'>RE </text></svg>",
     "code": null,
     "options": [
       "Gần như không đổi",
@@ -692,8 +692,8 @@
   },
   {
     "id": "ckdt_c2_61",
-    "question": "[Cần chèn ảnh] Một BJT chế tạo từ silic được phân cực bằng mạch phân áp ($V_{CC} = 15\\text{ V}, R_1 = 22\\text{ k}\\Omega, R_2 = 4.7\\text{ k}\\Omega, R_C = 1.5\\text{ k}\\Omega, R_E = 680\\,\\Omega, \\beta = 150$). Giá trị dòng emitter xấp xỉ:",
-    "image": null,
+    "question": " Một BJT chế tạo từ silic được phân cực bằng mạch phân áp ($V_{CC} = 15\\text{ V}, R_1 = 22\\text{ k}\\Omega, R_2 = 4.7\\text{ k}\\Omega, R_C = 1.5\\text{ k}\\Omega, R_E = 680\\,\\Omega, \\beta = 150$). Giá trị dòng emitter xấp xỉ:",
+    "image": "<svg viewBox='0 0 260 200' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='130' y='18' text-anchor='middle' fill='#dc2626' font-size='13' font-weight='bold'>+15V (VCC)</text><path d='M70 28 H170 M70 28 V45 M70 85 V115 M70 155 V180 H170 M170 28 V45 M170 85 V95 M170 135 V145 M170 175 V180 M70 105 H155' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 45 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 115 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M170 45 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M170 145 l-6 4 l12 5 l-12 5 l12 5 l-12 5 l6 6' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='165' cy='115' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M157 104 V126 M157 110 L170 95 M157 120 L170 135' stroke='#0f172a' stroke-width='2'/><polygon points='170,135 162,132 167,126' fill='#0f172a'/><text x='12' y='70' font-size='11' font-weight='bold'>R1 (22kΩ)</text><text x='8' y='140' font-size='11' font-weight='bold'>R2 (4.7kΩ)</text><text x='182' y='70' font-size='11' font-weight='bold'>RC (1.5kΩ)</text><text x='186' y='120' font-size='11' font-weight='bold'>β=150</text><text x='182' y='165' font-size='11' font-weight='bold'>RE (680Ω)</text></svg>",
     "code": null,
     "options": ["$0.28\\text{ mA}$", "$2.8\\text{ mA}$", "$0.28\\text{ A}$", "$28\\text{ A}$"],
     "answer": 1,
@@ -701,8 +701,8 @@
   },
   {
     "id": "ckdt_c2_62",
-    "question": "[Cần chèn ảnh] Một BJT silic được phân cực bằng mạch phân áp như hình. Nếu tăng $R_2$ lên, điện áp trên cực B của BJT sẽ:",
-    "image": null,
+    "question": " Một BJT silic được phân cực bằng mạch phân áp như hình. Nếu tăng $R_2$ lên, điện áp trên cực B của BJT sẽ:",
+    "image": "<svg viewBox='0 0 260 200' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='130' y='18' text-anchor='middle' fill='#dc2626' font-size='13' font-weight='bold'>(VCC)</text><path d='M70 28 H170 M70 28 V45 M70 85 V115 M70 155 V180 H170 M170 28 V45 M170 85 V95 M170 135 V145 M170 175 V180 M70 105 H155' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 45 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M70 115 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M170 45 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M170 145 l-6 4 l12 5 l-12 5 l12 5 l-12 5 l6 6' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='165' cy='115' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M157 104 V126 M157 110 L170 95 M157 120 L170 135' stroke='#0f172a' stroke-width='2'/><polygon points='170,135 162,132 167,126' fill='#0f172a'/><text x='12' y='70' font-size='11' font-weight='bold'>R1</text><text x='8' y='140' font-size='11' font-weight='bold'>R2</text><text x='182' y='70' font-size='11' font-weight='bold'>RC </text><text x='186' y='120' font-size='11' font-weight='bold'>β</text><text x='182' y='165' font-size='11' font-weight='bold'>RE </text></svg>",
     "code": null,
     "options": ["Tăng lên", "Giảm đi", "Không đổi", "Không kết luận được"],
     "answer": 0,

@@ -309,8 +309,8 @@
   },
   {
     "id": "ckdt_c3_28",
-    "question": "[Cần chèn ảnh] Ký hiệu nào trong hình vẽ là ký hiệu của D-MOSFET kênh n?",
-    "image": null,
+    "question": "Ký hiệu nào trong hình vẽ là ký hiệu của D-MOSFET kênh n?",
+    "image": "<svg viewBox='0 0 380 95' width='360' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px' xmlns='http://www.w3.org/2000/svg'><g stroke='#0f172a' stroke-width='2' fill='none'><path d='M15 45 H35 M35 25 V65 M35 32 H50 V15 M35 58 H50 V75'/><polygon points='35,45 27,41 27,49' fill='#0f172a' stroke='none'/><text x='38' y='90' text-anchor='middle' font-size='12' font-weight='bold' fill='#0f172a' stroke='none'>A</text><path d='M85 45 H103 M103 28 V62 M109 24 V66 M109 32 H125 V15 M109 58 H125 V75 M109 45 H125 V58'/><polygon points='110,45 118,41 118,49' fill='#0f172a' stroke='none'/><text x='110' y='90' text-anchor='middle' font-size='12' font-weight='bold' fill='#0f172a' stroke='none'>B</text><path d='M160 45 H178 M178 28 V62 M184 24 V66 M184 32 H200 V15 M184 58 H200 V75 M184 45 H200 V58'/><polygon points='198,45 190,41 190,49' fill='#0f172a' stroke='none'/><text x='185' y='90' text-anchor='middle' font-size='12' font-weight='bold' fill='#0f172a' stroke='none'>C</text><path d='M235 45 H253 M253 28 V62 M259 24 V35 M259 40 V50 M259 55 V66 M259 30 H275 V15 M259 60 H275 V75 M259 45 H275 V60'/><polygon points='260,45 268,41 268,49' fill='#0f172a' stroke='none'/><text x='260' y='90' text-anchor='middle' font-size='12' font-weight='bold' fill='#0f172a' stroke='none'>D</text><path d='M310 45 H328 M328 28 V62 M334 24 V35 M334 40 V50 M334 55 V66 M334 30 H350 V15 M334 60 H350 V75 M334 45 H350 V60'/><polygon points='348,45 340,41 340,49' fill='#0f172a' stroke='none'/><text x='335' y='90' text-anchor='middle' font-size='12' font-weight='bold' fill='#0f172a' stroke='none'>E</text></g></svg>",
     "code": null,
     "options": ["A", "B", "C", "D", "E"],
     "answer": 1,
@@ -339,7 +339,6 @@
     "answer": 2,
     "explanation": "Khi $U_{GS} \\le U_{GS(off)}$, kênh dẫn bị khóa hoàn toàn nên $I_D = 0\\text{ mA}$."
   },
-
   {
     "id": "ckdt_c3_31",
     "question": "D-MOSFET kênh dẫn loại n có thể làm việc được với trường hợp nào của điện áp giữa cực G và cực S của nó?",
@@ -388,12 +387,12 @@
   },
   {
     "id": "ckdt_c3_35",
-    "question": "[Cần chèn ảnh] Ký hiệu nào trong hình vẽ là ký hiệu của E-MOSFET kênh dẫn loại n?",
-    "image": null,
+    "question": "Ký hiệu nào trong hình vẽ là ký hiệu của E-MOSFET kênh dẫn loại n?",
+    "image": "<svg viewBox='0 0 320 95' width='310' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px' xmlns='http://www.w3.org/2000/svg'><g stroke='#0f172a' stroke-width='2' fill='none'><path d='M18 45 H36 M36 28 V62 M42 24 V35 M42 40 V50 M42 55 V66 M42 30 H58 V15 M42 60 H58 V75 M42 45 H58 V60'/><polygon points='43,45 51,41 51,49' fill='#0f172a' stroke='none'/><text x='42' y='90' text-anchor='middle' font-size='12' font-weight='bold' fill='#0f172a' stroke='none'>Hình A</text><path d='M98 45 H116 M116 28 V62 M122 24 V35 M122 40 V50 M122 55 V66 M122 30 H138 V15 M122 60 H138 V75 M122 45 H138 V60'/><polygon points='136,45 128,41 128,49' fill='#0f172a' stroke='none'/><text x='122' y='90' text-anchor='middle' font-size='12' font-weight='bold' fill='#0f172a' stroke='none'>Hình B</text><path d='M178 45 H196 M196 28 V62 M202 24 V66 M202 32 H218 V15 M202 58 H218 V75 M202 45 H218 V58'/><polygon points='203,45 211,41 211,49' fill='#0f172a' stroke='none'/><text x='202' y='90' text-anchor='middle' font-size='12' font-weight='bold' fill='#0f172a' stroke='none'>Hình C</text><path d='M258 45 H278 M278 25 V65 M278 32 H293 V15 M278 58 H293 V75'/><polygon points='278,45 270,41 270,49' fill='#0f172a' stroke='none'/><text x='278' y='90' text-anchor='middle' font-size='12' font-weight='bold' fill='#0f172a' stroke='none'>Hình D</text></g></svg>",
     "code": null,
     "options": ["Hình A", "Hình B", "Hình C", "Hình D"],
     "answer": 0,
-    "explanation": "Ký hiệu E-MOSFET kênh n có đường kênh dẫn nét đứt (3 đoạn rời nhau) và mũi tên hướng vào trong."
+    "explanation": "Ký hiệu E-MOSFET kênh n (Hình A) có đường kênh dẫn nét đứt (3 đoạn rời nhau) và mũi tên hướng vào trong."
   },
   {
     "id": "ckdt_c3_36",
@@ -411,8 +410,8 @@
   },
   {
     "id": "ckdt_c3_37",
-    "question": "[Cần chèn ảnh] Trong các đặc tuyến truyền đạt trong hình bên thì phát biểu nào đúng?",
-    "image": null,
+    "question": "Trong các đặc tuyến truyền đạt trong hình bên thì phát biểu nào đúng?",
+    "image": "<svg viewBox='0 0 360 115' width='340' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px' xmlns='http://www.w3.org/2000/svg'><g stroke='#0f172a' stroke-width='1.5' fill='none'><path d='M15 80 H105 M85 88 V15'/><path d='M25 80 Q65 78 85 28' stroke='#2563eb' stroke-width='2.2'/><text x='60' y='105' text-anchor='middle' font-size='11' font-weight='bold' fill='#0f172a' stroke='none'>Hình a</text><text x='92' y='20' font-size='10' fill='#0f172a' stroke='none'>ID</text><text x='92' y='92' font-size='9' fill='#0f172a' stroke='none'>VGS</text><path d='M135 80 H225 M185 88 V15'/><path d='M145 80 Q175 76 185 52 T212 20' stroke='#2563eb' stroke-width='2.2'/><text x='180' y='105' text-anchor='middle' font-size='11' font-weight='bold' fill='#0f172a' stroke='none'>Hình b</text><text x='192' y='20' font-size='10' fill='#0f172a' stroke='none'>ID</text><text x='210' y='92' font-size='9' fill='#0f172a' stroke='none'>VGS</text><path d='M255 80 H345 M275 88 V15'/><path d='M295 80 Q320 75 335 22' stroke='#2563eb' stroke-width='2.2'/><text x='300' y='105' text-anchor='middle' font-size='11' font-weight='bold' fill='#0f172a' stroke='none'>Hình c</text><text x='282' y='20' font-size='10' fill='#0f172a' stroke='none'>ID</text><text x='328' y='92' font-size='9' fill='#0f172a' stroke='none'>VGS</text><text x='295' y='92' text-anchor='middle' font-size='8' fill='#dc2626' stroke='none'>Vth</text></g></svg>",
     "code": null,
     "options": [
       "Hình a là của E-MOSFET",
@@ -425,8 +424,8 @@
   },
   {
     "id": "ckdt_c3_38",
-    "question": "[Cần chèn ảnh] Hình vẽ bên thể hiện mô hình cấu trúc của transistor trường loại nào?",
-    "image": null,
+    "question": "Hình vẽ bên thể hiện mô hình cấu trúc của transistor trường loại nào?",
+    "image": "<svg viewBox='0 0 260 155' width='250' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><rect x='40' y='55' width='180' height='75' fill='#e2e8f0' stroke='#0f172a' stroke-width='2'/><rect x='55' y='55' width='40' height='30' fill='#93c5fd' stroke='#0f172a' stroke-width='1.5'/><rect x='165' y='55' width='40' height='30' fill='#93c5fd' stroke='#0f172a' stroke-width='1.5'/><rect x='95' y='55' width='70' height='16' fill='#bfdbfe' stroke='#0f172a' stroke-width='1.5'/><rect x='85' y='43' width='90' height='12' fill='#fef08a' stroke='#0f172a' stroke-width='1.5'/><rect x='100' y='35' width='60' height='8' fill='#64748b' stroke='#0f172a' stroke-width='1.5'/><path d='M75 55 V20 M130 35 V20 M185 55 V20' stroke='#0f172a' stroke-width='2'/><text x='75' y='15' text-anchor='middle' font-size='12' font-weight='bold'>S</text><text x='130' y='15' text-anchor='middle' font-size='12' font-weight='bold'>G</text><text x='185' y='15' text-anchor='middle' font-size='12' font-weight='bold'>D</text><text x='75' y='74' text-anchor='middle' font-size='11' font-weight='bold'>n+</text><text x='185' y='74' text-anchor='middle' font-size='11' font-weight='bold'>n+</text><text x='130' y='67' text-anchor='middle' font-size='10' font-weight='bold' fill='#1d4ed8'>kênh n</text><text x='130' y='52' text-anchor='middle' font-size='9'>SiO2</text><text x='130' y='110' text-anchor='middle' font-size='12' font-weight='bold'>Đế bán dẫn loại p</text></svg>",
     "code": null,
     "options": [
       "JFET kênh n",
@@ -437,12 +436,12 @@
       "E-MOSFET kênh p"
     ],
     "answer": 2,
-    "explanation": "Cấu trúc có lớp cách điện $\\text{SiO}_2$, đế loại p và có sẵn kênh dẫn loại n nối giữa 2 miền n — đây là D-MOSFET kênh n."
+    "explanation": "Cấu trúc có lớp cách điện $\\text{SiO}_2$, đế loại p và có sẵn kênh dẫn loại n nối giữa 2 miền $n^+$ — đây là D-MOSFET kênh n."
   },
   {
     "id": "ckdt_c3_39",
-    "question": "[Cần chèn ảnh] Hình vẽ bên nêu đặc tuyến ra của transistor trường loại nào?",
-    "image": null,
+    "question": "Hình vẽ bên nêu đặc tuyến ra của transistor trường loại nào?",
+    "image": "<svg viewBox='0 0 260 155' width='250' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><path d='M35 130 H235 M35 130 V15' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M35 130 Q55 110 75 110 H195' stroke='#2563eb' stroke-width='1.8' fill='none'/><path d='M35 130 Q60 88 85 88 H195' stroke='#2563eb' stroke-width='1.8' fill='none'/><path d='M35 130 Q65 62 95 62 H195' stroke='#2563eb' stroke-width='1.8' fill='none'/><path d='M35 130 Q70 35 105 35 H195' stroke='#2563eb' stroke-width='1.8' fill='none'/><text x='20' y='20' font-size='11' font-weight='bold'>ID</text><text x='215' y='146' font-size='11' font-weight='bold'>VDS</text><text x='200' y='113' font-size='10' fill='#0f172a'>VGS=+3V</text><text x='200' y='91' font-size='10' fill='#0f172a'>VGS=+4V</text><text x='200' y='65' font-size='10' fill='#0f172a'>VGS=+5V</text><text x='200' y='38' font-size='10' fill='#0f172a'>VGS=+6V</text><text x='115' y='146' font-size='10' fill='#dc2626' font-weight='bold'>(VT = +2V)</text></svg>",
     "code": null,
     "options": [
       "E-MOSFET kênh n",
@@ -451,7 +450,7 @@
       "D-MOSFET kênh p"
     ],
     "answer": 0,
-    "explanation": "Đặc tuyến có các đường ứng với $V_{GS}$ dương ($+3\\text{ V}$ đến $+8\\text{ V}$) và điện áp ngưỡng $V_T = 2\\text{ V}$ — đây là E-MOSFET kênh n."
+    "explanation": "Đặc tuyến có các đường ứng với $V_{GS}$ dương ($+3\\text{ V}$ đến $+6\\text{ V}$) và điện áp ngưỡng $V_T = +2\\text{ V}$ — đây là E-MOSFET kênh n."
   },
   {
     "id": "ckdt_c3_40",
@@ -506,8 +505,8 @@
   },
   {
     "id": "ckdt_c3_44",
-    "question": "[Cần chèn ảnh] Cho mạch phân cực cố định JFET ($V_{DD} = 20\\text{ V}, R_D = 4\\text{ k}\\Omega, U_{GS} = -1\\text{ V}$). Biết $I_{DSS} = 6\\text{ mA}, U_{GS(off)} = -2\\text{ V}$, giá trị của $U_{DS}$ là:",
-    "image": null,
+    "question": "Cho mạch phân cực cố định JFET ($V_{DD} = 20\\text{ V}, R_D = 4\\text{ k}\\Omega, U_{GS} = -1\\text{ V}$). Biết $I_{DSS} = 6\\text{ mA}, U_{GS(off)} = -2\\text{ V}$, giá trị của $U_{DS}$ là:",
+    "image": "<svg viewBox='0 0 250 180' width='240' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='155' y='18' text-anchor='middle' fill='#dc2626' font-size='12' font-weight='bold'>+VDD (20V)</text><path d='M155 24 V38 M155 78 V94 M155 126 V155 M143 155 H167 M148 160 H162 M152 165 H158' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M155 38 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='150' cy='110' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M143 96 V124 M143 102 H155 M143 118 H155 M75 110 H143' stroke='#0f172a' stroke-width='2' fill='none'/><polygon points='143,110 135,106 135,114' fill='#0f172a'/><text x='170' y='62' font-size='11' font-weight='bold'>RD (4kΩ)</text><text x='30' y='114' fill='#2563eb' font-size='11' font-weight='bold'>UGS=-1V</text></svg>",
     "code": null,
     "options": ["$14\\text{ V}$", "$16\\text{ V}$", "$18\\text{ V}$", "$20\\text{ V}$"],
     "answer": 0,
@@ -515,8 +514,8 @@
   },
   {
     "id": "ckdt_c3_45",
-    "question": "[Cần chèn ảnh] Một transistor trường được phân cực theo kiểu tự phân cực (cực G nối đất qua $R_G$, cực S nối đất qua $R_S$). Điện áp giữa cực G và S được xác định bởi:",
-    "image": null,
+    "question": "Một transistor trường được phân cực theo kiểu tự phân cực như hình. Điện áp giữa cực G và S được xác định bởi:",
+    "image": "<svg viewBox='0 0 250 190' width='240' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='155' y='18' text-anchor='middle' fill='#dc2626' font-size='12' font-weight='bold'>+VDD</text><path d='M155 24 V36 M155 72 V84 M155 116 V128 M155 164 V174 M143 174 H167 M148 179 H162 M152 184 H158' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M155 36 l-5 4 l10 6 l-10 6 l10 6 l-10 6 l5 8' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M155 128 l-5 4 l10 6 l-10 6 l10 6 l-10 6 l5 8' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='150' cy='100' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M143 86 V114 M143 92 H155 M143 108 H155 M80 100 H143 M80 100 V128 M80 164 V174 M68 174 H92 M73 179 H87 M77 184 H83' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M80 128 l-5 4 l10 6 l-10 6 l10 6 l-10 6 l5 8' stroke='#0f172a' stroke-width='2' fill='none'/><polygon points='143,100 135,96 135,104' fill='#0f172a'/><text x='170' y='58' font-size='11' font-weight='bold'>RD</text><text x='170' y='150' font-size='11' font-weight='bold'>RS</text><text x='52' y='150' font-size='11' font-weight='bold'>RG</text></svg>",
     "code": null,
     "options": [
       "$U_{GS} = -I_D \\cdot R_S$",
@@ -529,8 +528,8 @@
   },
   {
     "id": "ckdt_c3_46",
-    "question": "[Cần chèn ảnh] Cho mạch D-MOSFET có cực G nối đất qua $R_G = 10\\text{ M}\\Omega$. Nếu $R_G$ tăng thì điện áp tại cực G sẽ:",
-    "image": null,
+    "question": "Cho mạch D-MOSFET có cực G nối đất qua $R_G = 10\\text{ M}\\Omega$. Nếu $R_G$ tăng thì điện áp tại cực G sẽ:",
+    "image": "<svg viewBox='0 0 250 185' width='240' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='155' y='18' text-anchor='middle' fill='#dc2626' font-size='12' font-weight='bold'>+VDD</text><path d='M155 24 V38 M155 78 V88 M155 122 V165 M143 165 H167 M148 170 H162 M152 175 H158' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M155 38 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='150' cy='105' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M138 93 V117 M143 90 V120 M143 96 H155 M143 114 H155 M143 105 H155 M80 105 H138 M80 105 V125 M80 158 V165 M68 165 H92 M73 170 H87 M77 175 H83' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M80 125 l-5 4 l10 5 l-10 5 l10 5 l-10 5 l5 9' stroke='#0f172a' stroke-width='2' fill='none'/><polygon points='144,105 151,102 151,108' fill='#0f172a'/><text x='170' y='62' font-size='11' font-weight='bold'>RD</text><text x='16' y='145' font-size='11' font-weight='bold'>RG (10MΩ)</text></svg>",
     "code": null,
     "options": [
       "Tăng lên",
@@ -613,8 +612,8 @@
   },
   {
     "id": "ckdt_c3_52",
-    "question": "[Cần chèn ảnh] $U_{GS}$ của JFET trong mạch (nguồn $2\\text{ V}$ cực âm nối vào G qua $1\\text{ M}\\Omega$, cực dương nối đất và cực S nối đất) là:",
-    "image": null,
+    "question": "$U_{GS}$ của JFET trong mạch bên là:",
+    "image": "<svg viewBox='0 0 260 180' width='250' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><text x='175' y='18' text-anchor='middle' fill='#dc2626' font-size='12' font-weight='bold'>+VDD</text><path d='M175 24 V38 M175 78 V94 M175 126 V155 M163 155 H187 M168 160 H182 M172 165 H178' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M175 38 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='170' cy='110' r='16' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M163 96 V124 M163 102 H175 M163 118 H175 M55 110 H80 M120 110 H163 M55 110 V126 M55 142 V155 M43 155 H67 M48 160 H62 M52 165 H58' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M80 110 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M48 126 H62 M43 132 H67 M48 137 H62 M43 142 H67' stroke='#dc2626' stroke-width='2'/><polygon points='163,110 155,106 155,114' fill='#0f172a'/><text x='190' y='62' font-size='11' font-weight='bold'>RD</text><text x='100' y='96' text-anchor='middle' font-size='11' font-weight='bold'>1MΩ</text><text x='20' y='138' fill='#dc2626' font-size='12' font-weight='bold'>2V</text><text x='36' y='125' fill='#dc2626' font-size='12' font-weight='bold'>-</text><text x='35' y='148' fill='#dc2626' font-size='12' font-weight='bold'>+</text></svg>",
     "code": null,
     "options": ["$-2\\text{ V}$", "$2\\text{ V}$", "$-8\\text{ V}$", "$8\\text{ V}$"],
     "answer": 0,

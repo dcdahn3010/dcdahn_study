@@ -562,8 +562,8 @@
   },
   {
     "id": "ckdt_c1_47",
-    "question": "[Cần chèn ảnh] Các hình A, B và C lần lượt thể hiện giản đồ năng lượng của các chất:",
-    "image": null,
+    "question": " Các hình A, B và C lần lượt thể hiện giản đồ năng lượng của các chất:",
+    "image": "<svg viewBox='0 0 330 140' width='320' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><g font-family='sans-serif'><rect x='20' y='15' width='70' height='25' fill='#bfdbfe' stroke='#0f172a' stroke-width='1.5'/><rect x='20' y='85' width='70' height='25' fill='#cbd5e1' stroke='#0f172a' stroke-width='1.5'/><path d='M55 42 V83' stroke='#dc2626' stroke-width='1.5' stroke-dasharray='3,2'/><text x='55' y='66' text-anchor='middle' font-size='10' font-weight='bold' fill='#dc2626'>Eg lớn</text><text x='55' y='31' text-anchor='middle' font-size='9'>Vùng dẫn</text><text x='55' y='101' text-anchor='middle' font-size='9'>Vùng hóa trị</text><text x='55' y='128' text-anchor='middle' font-size='12' font-weight='bold'>Hình A</text><rect x='130' y='32' width='70' height='25' fill='#bfdbfe' stroke='#0f172a' stroke-width='1.5'/><rect x='130' y='75' width='70' height='25' fill='#cbd5e1' stroke='#0f172a' stroke-width='1.5'/><text x='165' y='69' text-anchor='middle' font-size='10' font-weight='bold' fill='#dc2626'>Eg nhỏ</text><text x='165' y='48' text-anchor='middle' font-size='9'>Vùng dẫn</text><text x='165' y='91' text-anchor='middle' font-size='9'>Vùng hóa trị</text><text x='165' y='128' text-anchor='middle' font-size='12' font-weight='bold'>Hình B</text><rect x='240' y='42' width='70' height='28' fill='#bfdbfe' stroke='#0f172a' stroke-width='1.5'/><rect x='240' y='62' width='70' height='28' fill='#cbd5e1' fill-opacity='0.8' stroke='#0f172a' stroke-width='1.5'/><text x='275' y='56' text-anchor='middle' font-size='9'>Vùng dẫn</text><text x='275' y='81' text-anchor='middle' font-size='9'>Vùng hóa trị</text><text x='275' y='128' text-anchor='middle' font-size='12' font-weight='bold'>Hình C</text></g></svg>",
     "code": null,
     "options": [
       "Dẫn điện, cách điện, bán dẫn",
@@ -604,8 +604,8 @@
   },
   {
     "id": "ckdt_c1_50",
-    "question": "[Cần chèn ảnh] Cho mạch điện gồm nguồn $E = 5\\text{ V}$ nối tiếp với diode Si ($r_d = 1\\,\\Omega$) và điện trở $R = 8\\,\\Omega$. Để tính toán các tham số của mạch với sai số không quá 10%, áp dụng sơ đồ tương đương nào của diode là hợp lý nhất?",
-    "image": null,
+    "question": " Cho mạch điện gồm nguồn $E = 5\\text{ V}$ nối tiếp với diode Si ($r_d = 1\\,\\Omega$) và điện trở $R = 8\\,\\Omega$. Để tính toán các tham số của mạch với sai số không quá 10%, áp dụng sơ đồ tương đương nào của diode là hợp lý nhất?",
+    "image": "<svg viewBox='0 0 270 155' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><rect x='145' y='20' width='95' height='115' rx='6' fill='#eff6ff' stroke='#2563eb' stroke-width='1.5' stroke-dasharray='4,3'/><path d='M45 35 H75 M115 35 H192 V42 M192 72 V82 M192 98 V105 M192 125 V132 H45 V88 M45 35 V68' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M75 35 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M33 68 H57 M39 75 H51 M33 81 H57 M39 88 H51' stroke='#dc2626' stroke-width='2'/><path d='M192 42 l-5 4 l10 5 l-10 5 l10 5 l-10 5 l5 6' stroke='#0f172a' stroke-width='1.8' fill='none'/><path d='M180 82 H204 M186 89 H198 M180 94 H204 M186 98 H198' stroke='#2563eb' stroke-width='1.8'/><polygon points='182,107 202,107 192,123' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><path d='M182 123 H202' stroke='#0f172a' stroke-width='2'/><text x='10' y='82' fill='#dc2626' font-size='11' font-weight='bold'>E=5V</text><text x='95' y='23' text-anchor='middle' font-size='11' font-weight='bold'>R</text><text x='212' y='60' font-size='11' font-weight='bold'>rd</text><text x='210' y='94' font-size='11' font-weight='bold' fill='#2563eb'>0.7V</text><text x='210' y='120' font-size='10' font-weight='bold'>D lý tưởng</text></svg>",
     "code": null,
     "options": [
       "Tuyến tính hóa từng đoạn đầy đủ",
@@ -790,8 +790,8 @@
   },
   {
     "id": "ckdt_c1_64",
-    "question": "[Cần chèn ảnh] Mạch điện trong hình vẽ (diode mắc song song với đầu ra, hướng lên trên) là mạch:",
-    "image": null,
+    "question": " Mạch điện trong hình vẽ (diode mắc song song với đầu ra, hướng lên trên) là mạch:",
+    "image": "<svg viewBox='0 0 260 150' width='250' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><path d='M42 40 H80 M120 40 H208 M42 120 H208 M160 40 V68 M160 92 V120' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M80 40 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><polygon points='148,92 172,92 160,68' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><path d='M148 68 H172' stroke='#0f172a' stroke-width='2.5'/><circle cx='160' cy='40' r='2.5' fill='#0f172a'/><circle cx='160' cy='120' r='2.5' fill='#0f172a'/><circle cx='39' cy='40' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='39' cy='120' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='211' cy='40' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='211' cy='120' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='100' y='26' text-anchor='middle' font-size='12' font-weight='bold'>R</text><text x='178' y='84' font-size='12' font-weight='bold'>D</text><text x='10' y='84' fill='#2563eb' font-size='12' font-weight='bold'>Vin</text><text x='220' y='84' fill='#2563eb' font-size='12' font-weight='bold'>Vout</text></svg>",
     "code": null,
     "options": [
       "Hạn chế mức dưới mắc song song",
@@ -804,8 +804,8 @@
   },
   {
     "id": "ckdt_c1_65",
-    "question": "[Cần chèn ảnh] Mạch trong hình vẽ (diode mắc nối tiếp ở nhánh trên, cathode hướng về đầu vào) là mạch:",
-    "image": null,
+    "question": " Mạch trong hình vẽ (diode mắc nối tiếp ở nhánh trên, cathode hướng về đầu vào) là mạch:",
+    "image": "<svg viewBox='0 0 260 145' width='250' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><path d='M42 40 H98 M128 40 H208 M42 115 H208 M165 40 V58 M165 98 V115' stroke='#0f172a' stroke-width='2' fill='none'/><polygon points='124,29 124,51 102,40' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><path d='M102 29 V51' stroke='#0f172a' stroke-width='2.5'/><path d='M165 58 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='165' cy='40' r='2.5' fill='#0f172a'/><circle cx='165' cy='115' r='2.5' fill='#0f172a'/><circle cx='39' cy='40' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='39' cy='115' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='211' cy='40' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='211' cy='115' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='113' y='22' text-anchor='middle' font-size='12' font-weight='bold'>D</text><text x='182' y='82' font-size='12' font-weight='bold'>R</text><text x='10' y='82' fill='#2563eb' font-size='12' font-weight='bold'>Vin</text><text x='220' y='82' fill='#2563eb' font-size='12' font-weight='bold'>Vout</text></svg>",
     "code": null,
     "options": [
       "Hạn chế mức dưới mắc song song",
@@ -818,8 +818,8 @@
   },
   {
     "id": "ckdt_c1_66",
-    "question": "[Cần chèn ảnh] Cho đặc tuyến thể hiện mối liên hệ giữa $U_{ra}$ và $U_{vào}$ như hình vẽ. Đây là đặc tuyến của mạch:",
-    "image": null,
+    "question": " Cho đặc tuyến thể hiện mối liên hệ giữa $U_{ra}$ và $U_{vào}$ như hình vẽ. Đây là đặc tuyến của mạch:",
+    "image": "<svg viewBox='0 0 260 145' width='250' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><path d='M42 40 H98 M128 40 H208 M42 115 H208 M165 40 V58 M165 98 V115' stroke='#0f172a' stroke-width='2' fill='none'/><polygon points='124,29 124,51 102,40' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><path d='M102 29 V51' stroke='#0f172a' stroke-width='2.5'/><path d='M165 58 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='165' cy='40' r='2.5' fill='#0f172a'/><circle cx='165' cy='115' r='2.5' fill='#0f172a'/><circle cx='39' cy='40' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='39' cy='115' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='211' cy='40' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='211' cy='115' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='113' y='22' text-anchor='middle' font-size='12' font-weight='bold'>D</text><text x='182' y='82' font-size='12' font-weight='bold'>R</text><text x='10' y='82' fill='#2563eb' font-size='12' font-weight='bold'>Vin</text><text x='220' y='82' fill='#2563eb' font-size='12' font-weight='bold'>Vout</text></svg>",
     "code": null,
     "options": [
       "Hạn chế mức trên",
@@ -846,8 +846,8 @@
   },
   {
     "id": "ckdt_c1_68",
-    "question": "[Cần chèn ảnh] Tên sơ đồ tương đương của diode có đặc tuyến thẳng đứng tại $V_E = 0.7\\text{ V}$ là:",
-    "image": null,
+    "question": " Tên sơ đồ tương đương của diode có đặc tuyến thẳng đứng tại $V_E = 0.7\\text{ V}$ là:",
+    "image": "<svg viewBox='0 0 240 150' width='230' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><path d='M25 110 H215 M95 135 V15' stroke='#0f172a' stroke-width='1.8' fill='none'/><path d='M35 110 H145 V25' stroke='#2563eb' stroke-width='2.8' fill='none'/><text x='104' y='22' font-size='11' font-weight='bold'>Id</text><text x='202' y='126' font-size='11' font-weight='bold'>Ud</text><text x='145' y='128' text-anchor='middle' font-size='11' font-weight='bold' fill='#dc2626'>0.7V (Vγ)</text></svg>",
     "code": null,
     "options": [
       "Tuyến tính hóa từng đoạn đơn giản",
@@ -878,8 +878,8 @@
   },
   {
     "id": "ckdt_c1_71",
-    "question": "[Cần chèn ảnh] Diode Zener trong mạch ổn áp đang hoạt động trong vùng đánh thủng do điện (vùng zener). Khi điện áp vào tăng trong một phạm vi cho phép để không làm hỏng diode thì:",
-    "image": null,
+    "question": " Diode Zener trong mạch ổn áp đang hoạt động trong vùng đánh thủng do điện (vùng zener). Khi điện áp vào tăng trong một phạm vi cho phép để không làm hỏng diode thì:",
+    "image": "<svg viewBox='0 0 270 155' width='260' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><path d='M45 35 H75 M115 35 H220 V55 M220 95 V125 H45 V88 M45 35 V68 M155 35 V60 M155 90 V125' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M75 35 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M220 55 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 7' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M31 68 H59 M38 76 H52 M31 82 H59 M38 88 H52' stroke='#dc2626' stroke-width='2'/><polygon points='143,86 167,86 155,64' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><path d='M140 60 L145 64 H165 L170 68' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='155' cy='35' r='2.5' fill='#0f172a'/><circle cx='155' cy='125' r='2.5' fill='#0f172a'/><text x='10' y='82' fill='#dc2626' font-size='12' font-weight='bold'>Vin</text><text x='95' y='22' text-anchor='middle' font-size='12' font-weight='bold'>R</text><text x='174' y='80' font-size='12' font-weight='bold'>DZ</text><text x='234' y='80' font-size='12' font-weight='bold'>RL</text></svg>",
     "code": null,
     "options": [
       "Điện áp trên $R_t$ tăng theo",
@@ -902,8 +902,8 @@
   },
   {
     "id": "ckdt_c1_73",
-    "question": "[Cần chèn ảnh] Hình nào thể hiện đặc tuyến của mạch hạn chế mức dưới âm?",
-    "image": null,
+    "question": " Hình nào thể hiện đặc tuyến của mạch hạn chế mức dưới âm?",
+    "image": "<svg viewBox='0 0 360 120' width='350' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px' xmlns='http://www.w3.org/2000/svg'><g stroke='#0f172a' stroke-width='1.4' fill='none'><path d='M12 55 H82 M47 92 V12'/><path d='M18 75 H32 L76 20' stroke='#2563eb' stroke-width='2.2'/><text x='47' y='108' text-anchor='middle' font-size='11' font-weight='bold' fill='#0f172a' stroke='none'>Hình A</text><path d='M102 55 H172 M137 92 V12'/><path d='M108 88 L152 35 H168' stroke='#2563eb' stroke-width='2.2'/><text x='137' y='108' text-anchor='middle' font-size='11' font-weight='bold' fill='#0f172a' stroke='none'>Hình B</text><path d='M192 55 H262 M227 92 V12'/><path d='M198 35 H242 L258 18' stroke='#2563eb' stroke-width='2.2'/><text x='227' y='108' text-anchor='middle' font-size='11' font-weight='bold' fill='#0f172a' stroke='none'>Hình C</text><path d='M282 55 H352 M317 92 V12'/><path d='M288 88 L302 72 H346' stroke='#2563eb' stroke-width='2.2'/><text x='317' y='108' text-anchor='middle' font-size='11' font-weight='bold' fill='#0f172a' stroke='none'>Hình D</text></g></svg>",
     "code": null,
     "options": ["Hình A", "Hình B", "Hình C", "Hình D"],
     "answer": 0,
@@ -943,8 +943,8 @@
   },
   {
     "id": "ckdt_c1_77",
-    "question": "[Cần chèn ảnh] Mạch trong hình vẽ (gồm 2 diode $D_1, D_2$ mắc ngược chiều nhau song song với đầu ra cùng 2 nguồn $E_1, E_2$) là:",
-    "image": null,
+    "question": " Mạch trong hình vẽ (gồm 2 diode $D_1, D_2$ mắc ngược chiều nhau song song với đầu ra cùng 2 nguồn $E_1, E_2$) là:",
+    "image": "<svg viewBox='0 0 280 150' width='270' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><path d='M38 38 H72 M112 38 H228 M38 118 H228 M145 38 V66 M145 90 V118 M192 38 V66 M192 90 V118' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M72 38 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><polygon points='134,66 156,66 145,88' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><path d='M134 88 H156' stroke='#0f172a' stroke-width='2.5'/><polygon points='181,88 203,88 192,66' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><path d='M181 66 H203' stroke='#0f172a' stroke-width='2.5'/><circle cx='145' cy='38' r='2.5' fill='#0f172a'/><circle cx='145' cy='118' r='2.5' fill='#0f172a'/><circle cx='192' cy='38' r='2.5' fill='#0f172a'/><circle cx='192' cy='118' r='2.5' fill='#0f172a'/><circle cx='35' cy='38' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='35' cy='118' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='231' cy='38' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='231' cy='118' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='92' y='24' text-anchor='middle' font-size='12' font-weight='bold'>R</text><text x='122' y='82' font-size='11' font-weight='bold'>D1</text><text x='206' y='82' font-size='11' font-weight='bold'>D2</text><text x='6' y='82' fill='#2563eb' font-size='12' font-weight='bold'>Vin</text><text x='240' y='82' fill='#2563eb' font-size='12' font-weight='bold'>Vout</text></svg>",
     "code": null,
     "options": [
       "Hạn chế trái phải",
@@ -1017,8 +1017,8 @@
   },
   {
     "id": "ckdt_c1_83",
-    "question": "[Cần chèn ảnh] Mạch điện trong hình vẽ (diode mắc song song với đầu ra) là mạch:",
-    "image": null,
+    "question": " Mạch điện trong hình vẽ (diode mắc song song với đầu ra) là mạch:",
+    "image": "<svg viewBox='0 0 260 150' width='250' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><path d='M42 40 H80 M120 40 H208 M42 120 H208 M160 40 V68 M160 92 V120' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M80 40 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><polygon points='148,92 172,92 160,68' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><path d='M148 68 H172' stroke='#0f172a' stroke-width='2.5'/><circle cx='160' cy='40' r='2.5' fill='#0f172a'/><circle cx='160' cy='120' r='2.5' fill='#0f172a'/><circle cx='39' cy='40' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='39' cy='120' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='211' cy='40' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='211' cy='120' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='100' y='26' text-anchor='middle' font-size='12' font-weight='bold'>R</text><text x='178' y='84' font-size='12' font-weight='bold'>D</text><text x='10' y='84' fill='#2563eb' font-size='12' font-weight='bold'>Vin</text><text x='220' y='84' fill='#2563eb' font-size='12' font-weight='bold'>Vout</text></svg>",
     "code": null,
     "options": [
       "Hạn chế mức dưới mắc song song",

@@ -88,7 +88,7 @@ function openSubject(sub) {
   // Mục làm tất cả các chương
   const allItem = document.createElement('div');
   allItem.className = 'chapter-item chapter-all';
-  allItem.innerHTML = `<span>🔥 Tổng hợp tất cả các chương</span><span>→</span>`;
+  allItem.innerHTML = `<span> Tổng hợp </span><span>→</span>`;
   allItem.addEventListener('click', () => startQuizAll(sub));
   chapterList.appendChild(allItem);
 
@@ -97,7 +97,7 @@ function openSubject(sub) {
   if (wrongIds.length > 0) {
     const wrongItem = document.createElement('div');
     wrongItem.className = 'chapter-item';
-    wrongItem.innerHTML = `<span>⚠️ Ôn lại các câu hay sai (${wrongIds.length} câu)</span><span>→</span>`;
+    wrongItem.innerHTML = `<span> câu sai (${wrongIds.length} câu)</span><span>→</span>`;
     wrongItem.addEventListener('click', () => startQuizWrongSaved(sub, wrongIds));
     chapterList.appendChild(wrongItem);
   }
@@ -208,13 +208,17 @@ function renderQuestion() {
   qTextEl.innerHTML = q.question;
 
   // Hình ảnh (nếu có)
-  const imgEl = document.getElementById('question-image');
-  if (q.image) {
-    imgEl.src = q.image;
-    imgEl.classList.remove('hidden');
+const imgEl = document.getElementById('question-image');
+if (q.image) {
+  if (q.image.trim().startsWith('<svg')) {
+    imgEl.innerHTML = q.image;
   } else {
-    imgEl.classList.add('hidden');
+    imgEl.innerHTML = `<img src="${q.image}" alt="Hình minh họa" style="max-width:100%; border-radius:8px;">`;
   }
+  imgEl.style.display = 'block';
+} else {
+  imgEl.style.display = 'none';
+}
 
   // Đoạn code (nếu có)
   const codeWrap = document.getElementById('question-code-wrap');

@@ -2,21 +2,21 @@
   {
     "id": "ckdt",
     "name": "Cấu kiện điện tử",
-    "description": "Diode, BJT, FET, Khuếch đại thuật toán và Vi mạch số",
+    "description": "Diode, BJT, FET, Op-Amp, IC",
     "chapters": [
-      { "id": "c1", "title": "Chương 1: Diode", "file": "data/ckdt/chuong-1.json" },
-      { "id": "c2", "title": "Chương 2: BJT", "file": "data/ckdt/chuong-2.json" },
-      { "id": "c3", "title": "Chương 3: FET", "file": "data/ckdt/chuong-3.json" },
-      { "id": "c4", "title": "Chương 4: Op-Amp", "file": "data/ckdt/chuong-4.json" },
-      { "id": "c5", "title": "Chương 5: IC", "file": "data/ckdt/chuong-5.json" }
+      { "id": "c1", "title": "Diode", "file": "data/ckdt/chuong-1.json" },
+      { "id": "c2", "title": "BJT", "file": "data/ckdt/chuong-2.json" },
+      { "id": "c3", "title": "FET", "file": "data/ckdt/chuong-3.json" },
+      { "id": "c4", "title": "Op-Amp", "file": "data/ckdt/chuong-4.json" },
+      { "id": "c5", "title": "IC", "file": "data/ckdt/chuong-5.json" }
     ]
   },
   {
     "id": "dsa",
     "name": "Cấu trúc dữ liệu & Giải thuật",
-    "description": "Độ phức tạp, Danh sách liên kết, Stack, Queue, Tree, Graph",
+    "description": "O(n), Stack, Queue, Linked List, Recursion, Sort, Searching, Tree, Graph",
     "chapters": [
-      { "id": "c1", "title": "Chương 1: Phân tích thuật toán", "file": "data/dsa/chuong-1.json" }
+      { "id": "c1", "title": "O(n)", "file": "data/dsa/chuong-1.json" }
     ]
   }
 ]
