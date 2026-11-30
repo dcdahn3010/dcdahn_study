@@ -498,8 +498,8 @@ function bindEvents() {
     const wrongOnly = questions.filter((q, idx) => userAnswers[idx] !== q.answer);
     initQuiz(wrongOnly, 'Làm lại các câu sai');
   });
+ }
   function formatText(str) {
   if (!str) return '';
   return str.replace(/`([^`]+)`/g, '<code style="background:#1e293b;padding:2px 6px;border-radius:4px;color:#38bdf8;font-family:monospace">$1</code>');
-}
 }
