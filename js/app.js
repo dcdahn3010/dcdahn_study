@@ -205,7 +205,7 @@ function renderQuestion() {
 
   // Nội dung câu hỏi
   const qTextEl = document.getElementById('question-text');
-  qTextEl.innerHTML = q.question;
+  qTextEl.innerHTML = formatText(q.question);
 
   // Hình ảnh (nếu có)
 const imgEl = document.getElementById('question-image');
@@ -242,7 +242,7 @@ if (q.image) {
   q.options.forEach((optText, idx) => {
     const btn = document.createElement('button');
     btn.className = 'option-btn';
-    btn.innerHTML = `<strong>${letters[idx]}.</strong> ${optText}`;
+    btn.innerHTML = `<strong>${letters[idx]}.</strong> ${formatText(optText)}`;
 
     if (showResultNow) {
       btn.disabled = true;
@@ -260,7 +260,7 @@ if (q.image) {
   const expBox = document.getElementById('explanation-box');
   const expText = document.getElementById('explanation-text');
   if (showResultNow && q.explanation) {
-    expText.innerHTML = q.explanation;
+    expText.innerHTML = formatText(q.explanation);
     expBox.classList.remove('hidden');
   } else {
     expBox.classList.add('hidden');
@@ -498,4 +498,8 @@ function bindEvents() {
     const wrongOnly = questions.filter((q, idx) => userAnswers[idx] !== q.answer);
     initQuiz(wrongOnly, 'Làm lại các câu sai');
   });
+  function formatText(str) {
+  if (!str) return '';
+  return str.replace(/`([^`]+)`/g, '<code style="background:#1e293b;padding:2px 6px;border-radius:4px;color:#38bdf8;font-family:monospace">$1</code>');
+}
 }
