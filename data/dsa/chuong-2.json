@@ -1,0 +1,237 @@
+[
+  {
+    "id": "dsa_c2_01",
+    "question": "Dùng cấu trúc dữ liệu nào là tối ưu để kiểm tra các cặp đóng mở ngoặc trong biểu thức?",
+    "image": null,
+    "code": null,
+    "options": ["Ngăn xếp (Stack)", "Hàng đợi (Queue)", "Cây (Tree)", "Đồ thị (Graph)"],
+    "answer": 0,
+    "explanation": "Ngăn xếp (LIFO) cho phép lưu các dấu ngoặc mở và đối chiếu ngay với dấu ngoặc đóng gặp phải gần nhất."
+  },
+  {
+    "id": "dsa_c2_02",
+    "question": "Dùng cấu trúc dữ liệu nào là tối ưu để thực hiện cơ chế gọi hàm (Call Stack) trong chương trình?",
+    "image": null,
+    "code": null,
+    "options": ["Hàng đợi (Queue)", "Ngăn xếp (Stack)", "Cây (Tree)", "Đồ thị (Graph)"],
+    "answer": 1,
+    "explanation": "Hàm được gọi sau cùng sẽ kết thúc và trả về trước tiên (nguyên lý LIFO), nên hệ thống sử dụng Ngăn xếp (Stack)."
+  },
+  {
+    "id": "dsa_c2_03",
+    "question": "Để thực hiện cơ chế Back–Forward trong trình duyệt Web thì cấu trúc dữ liệu nào là tốt nhất?",
+    "image": null,
+    "code": null,
+    "options": ["Đồ thị", "Stack", "Cây", "Queue"],
+    "answer": 1,
+    "explanation": "Trình duyệt thường dùng 2 ngăn xếp (Back Stack và Forward Stack) để lưu lịch sử trang vừa truy cập."
+  },
+  {
+    "id": "dsa_c2_04",
+    "question": "Danh sách liên kết (Linked List) thuộc loại cấu trúc dữ liệu nào?",
+    "image": null,
+    "code": null,
+    "options": ["Có quan hệ kế thừa", "Phi tuyến", "Phân cấp", "Tuyến tính"],
+    "answer": 3,
+    "explanation": "Các phần tử trong danh sách liên kết được sắp xếp tuần tự nối tiếp nhau (mỗi nút có tối đa 1 nút liền trước và 1 nút liền sau), nên là cấu trúc tuyến tính."
+  },
+  {
+    "id": "dsa_c2_05",
+    "question": "Các phần tử (Node) của danh sách liên kết được lưu trữ như thế nào trong bộ nhớ?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Ở các địa chỉ bất kỳ trong bộ nhớ, liên kết với nhau bằng con trỏ",
+      "Lưu trữ trong một vùng nhớ cố định theo kích thước lớn nhất",
+      "Bắt buộc nằm kế tiếp nhau trong bộ nhớ",
+      "Lưu trữ ở thiết bị lưu trữ ngoài"
+    ],
+    "answer": 0,
+    "explanation": "Mỗi nút của danh sách liên kết được cấp phát động ở các vị trí rời rạc trong bộ nhớ Heap và nối với nhau thông qua con trỏ `next`."
+  },
+  {
+    "id": "dsa_c2_06",
+    "question": "Cho một danh sách liên kết đơn có hai con trỏ `Head` (đầu) và `Tail` (cuối). Thao tác nào sau đây có độ phức tạp phụ thuộc vào kích thước $N$ của danh sách ($O(N)$)?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Xóa phần tử cuối danh sách",
+      "Chèn node mới vào đầu danh sách",
+      "Chèn node mới vào cuối danh sách",
+      "Xóa phần tử đầu danh sách"
+    ],
+    "answer": 0,
+    "explanation": "Để xóa `Tail` trong danh sách liên kết đơn, ta phải duyệt từ `Head` đến nút đứng ngay trước `Tail` để cập nhật `next = NULL`, tốn $O(N)$. Ba thao tác còn lại đều là $O(1)$."
+  },
+  {
+    "id": "dsa_c2_07",
+    "question": "Cho một danh sách liên kết đơn biểu diễn một đa thức bậc $N$. Số nút (node) TỐI ĐA của danh sách là bao nhiêu?",
+    "image": null,
+    "code": null,
+    "options": ["$N$", "$N - 1$", "$N + 1$", "$2N$"],
+    "answer": 2,
+    "explanation": "Đa thức bậc $N$ đầy đủ có các số hạng từ $x^N, x^{N-1}, \\dots, x^1$ đến hằng số $x^0$, tổng cộng tối đa $N + 1$ nút."
+  },
+  {
+    "id": "dsa_c2_08",
+    "question": "Danh sách liên kết đơn có trạng thái $1 \\to 2 \\to 3 \\to 4 \\to 5$ (`Head` trỏ vào 1, `Tail` trỏ vào 5). Cho biết kết quả in ra màn hình khi thực hiện đoạn mã giả sau:",
+    "image": null,
+    "code": "Tail.Next = Head.Next.Next;\nfor (int i = 1; i <= 10; i++) {\n    cout << Head.Value;\n    Head = Head.Next;\n}",
+    "options": ["`1234534534`", "`12345`", "Lỗi NULL", "`1234512345`"],
+    "answer": 0,
+    "explanation": "`Head.Next.Next` là nút `3`. Gán `Tail.Next = 3` tạo thành vòng lặp $3 \\to 4 \\to 5 \\to 3$. In 10 lần từ `1` ta được `1234534534`."
+  },
+  {
+    "id": "dsa_c2_09",
+    "question": "Cho biết giá trị nhỏ nhất của `n` (kích thước tối đa của queue vòng) để màn hình in ra `12345` khi gọi hàm `Test()`:",
+    "image": null,
+    "code": "void Test() {\n    Queue<n> q;\n    int a[] = {1, 2, 3, 0, 4, 5, 0, 0, 0, 0};\n    for (int i = 0; i < 10; i++) {\n        if (a[i] > 0) {\n            if (!q.IsFull()) q.Enqueue(a[i]);\n        } else cout << q.Dequeue();\n    }\n}",
+    "options": ["3", "5", "4", "6"],
+    "answer": 2,
+    "explanation": "Lần lượt: Enqueue `1, 2, 3` (có 3 phần tử) $\\to$ gặp `0` nên Dequeue `1` (còn 2 phần tử: `2, 3`) $\\to$ Enqueue `4, 5` (lúc này queue chứa tối đa 4 phần tử: `2, 3, 4, 5`). Vậy cần tối thiểu $n = 4$."
+  },
+  {
+    "id": "dsa_c2_10",
+    "question": "Hàm `Print(20260128)` sẽ in ra kết quả nào sau đây?",
+    "image": null,
+    "code": "void Print(int x) {\n    Stack<int> s;\n    do {\n        s.Push(x % 100);\n        x /= 100;\n    } while (x > 9999);\n    while (!s.isEmpty()) {\n        cout << s.Pop() << \"/\";\n    }\n    cout << x;\n}",
+    "options": ["`28/1/2026`", "`1/28/2026`", "Lỗi tràn stack", "`2026/1/28`"],
+    "answer": 1,
+    "explanation": "Lần 1: Push `28`, `x = 202601`. Lần 2: Push `1`, `x = 2026` (dừng vòng `do-while`). Khi Pop ra theo LIFO: in `1/`, rồi `28/`, cuối cùng in `2026` $\\Rightarrow$ `1/28/2026`."
+  },
+  {
+    "id": "dsa_c2_11",
+    "question": "Cho đoạn code dùng Stack để chuyển số nguyên `x = 133` sang chuỗi nhị phân 8 bit (`N = 8`). Giá trị của mảng `output` là:",
+    "image": null,
+    "code": "for (int i = 0; i < 8; i++) {\n    push(x % 2);\n    x /= 2;\n}\nwhile (top >= 0) {\n    output[len++] = pop() + '0';\n}",
+    "options": [
+      "`1,0,0,0,0,1,0,1`",
+      "`1,0,1,0,0,0,0,1`",
+      "`1,0,0,0,1,1,0,0`",
+      "`0,1,1,1,1,0,1,0`"
+    ],
+    "answer": 0,
+    "explanation": "Chia liên tiếp 133 cho 2 lấy dư rồi đảo ngược qua Stack chính là biểu diễn nhị phân 8 bit: $133 = 128 + 4 + 1 = (10000101)_2$."
+  },
+  {
+    "id": "dsa_c2_12",
+    "question": "Với thuật toán đổi nhị phân 8 bit bằng Stack ở trên, nếu đầu vào là `x = 140` thì `output` là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`1,0,0,0,1,1,0,0`",
+      "`1,0,0,1,0,1,1,0`",
+      "`0,1,1,1,0,0,0,0`",
+      "`1,1,0,1,1,1,1,0`"
+    ],
+    "answer": 0,
+    "explanation": "$140 = 128 + 8 + 4 = 2^7 + 2^3 + 2^2 = (10001100)_2$."
+  },
+  {
+    "id": "dsa_c2_13",
+    "question": "Cho mảng `A[] = {44, 55, 66, 22, 33, 11}`. Chương trình duyệt lần lượt từng phần tử: nếu là **số chẵn** thì chèn vào **cuối** DSLK, nếu là **số lẻ** thì chèn vào **đầu** DSLK. Kết quả duyệt từ `head` đến `tail` là:",
+    "image": null,
+    "code": "if (A[i] % 2 == 0) { /* chèn vào tail */ }\nelse { /* chèn vào head */ }",
+    "options": [
+      "`11, 33, 55, 44, 66, 22`",
+      "`55, 33, 11, 44, 66, 22`",
+      "`11, 33, 55, 22, 66, 44`",
+      "`44, 66, 22, 55, 33, 11`"
+    ],
+    "answer": 0,
+    "explanation": "Các số lẻ chèn đầu theo thứ tự `55` $\\to$ `33` $\\to$ `11` nên bị đảo ngược thành `11, 33, 55`. Các số chẵn chèn cuối giữ nguyên thứ tự `44, 66, 22`. Ghép lại: `11, 33, 55, 44, 66, 22`."
+  },
+  {
+    "id": "dsa_c2_14",
+    "question": "Tương tự quy tắc trên (chẵn chèn cuối, lẻ chèn đầu), với mảng `A[] = {44, 33, 66, 11, 55, 22}`, kết quả `output` là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`55, 11, 33, 44, 66, 22`",
+      "`33, 11, 55, 44, 66, 22`",
+      "`55, 33, 11, 44, 66, 22`",
+      "`22, 66, 44, 55, 11, 33`"
+    ],
+    "answer": 0,
+    "explanation": "Số lẻ vào lần lượt `33, 11, 55` $\\Rightarrow$ nằm ở đầu theo thứ tự ngược `55, 11, 33`. Số chẵn vào lần lượt `44, 66, 22` $\\Rightarrow$ nằm ở cuối `44, 66, 22`."
+  },
+  {
+    "id": "dsa_c2_15",
+    "question": "Cho hàng đợi (Queue): `Front -> [13, 6, 9, 7, 1, 10] <- Rear`. Sau khi thêm vào `2`, `3` rồi loại bỏ 3 phần tử khỏi hàng đợi, trạng thái còn lại là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`[7, 1, 10, 2, 3]`",
+      "`[13, 6, 9, 7, 1]`",
+      "`[6, 9, 7, 1, 10]`",
+      "`[13, 6, 9, 2, 3]`"
+    ],
+    "answer": 0,
+    "explanation": "Thêm `2, 3` vào cuối (`Rear`) được `[13, 6, 9, 7, 1, 10, 2, 3]`. Loại 3 phần tử ở đầu (`Front`: `13, 6, 9`) còn lại `[7, 1, 10, 2, 3]`."
+  },
+  {
+    "id": "dsa_c2_16",
+    "question": "Để truy cập trực tiếp vào giá trị của phần tử thứ 3 (tính từ 1) trong danh sách liên kết đơn có con trỏ đầu `head` (giả thiết danh sách có ít nhất 3 nút), ta viết:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`head->next->next->info`",
+      "`head->next->info`",
+      "`head[2].info`",
+      "`head->next->next->next->info`"
+    ],
+    "answer": 0,
+    "explanation": "Nút 1 là `head`, nút 2 là `head->next`, nút 3 là `head->next->next`."
+  },
+  {
+    "id": "dsa_c2_17",
+    "question": "Trong cài đặt Hàng đợi vòng (Circular Queue) dùng mảng kích thước `MAX`, công thức tăng chỉ số `rear` lên 1 bước là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`rear = (rear + 1) % MAX`",
+      "`rear = rear + 1`",
+      "`rear = (rear - 1) % MAX`",
+      "`rear = rear % (MAX + 1)`"
+    ],
+    "answer": 0,
+    "explanation": "Phép chia lấy dư `% MAX` giúp chỉ số `rear` tự động quay vòng về `0` khi vượt quá `MAX - 1`."
+  },
+  {
+    "id": "dsa_c2_18",
+    "question": "Cấu trúc dữ liệu nào hoạt động theo nguyên tắc **FIFO** (First In, First Out — Vào trước, Ra trước)?",
+    "image": null,
+    "code": null,
+    "options": ["Hàng đợi (Queue)", "Ngăn xếp (Stack)", "Cây nhị phân", "Đống (Heap)"],
+    "answer": 0,
+    "explanation": "Queue (Hàng đợi) hoạt động theo nguyên tắc FIFO; còn Stack (Ngăn xếp) hoạt động theo nguyên tắc LIFO."
+  },
+  {
+    "id": "dsa_c2_19",
+    "question": "Trong danh sách liên kết đôi (Doubly Linked List), so với danh sách liên kết đơn, ưu điểm nổi bật nhất là gì?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Có thể duyệt ngược và xóa một nút cho trước trong $O(1)$",
+      "Tiết kiệm bộ nhớ hơn cho mỗi nút",
+      "Truy cập phần tử thứ $i$ mất $O(1)$",
+      "Không cần dùng con trỏ `head`"
+    ],
+    "answer": 0,
+    "explanation": "Mỗi nút có thêm con trỏ `prev` trỏ về nút liền trước, giúp duyệt hai chiều và xóa trực tiếp nút bất kỳ (khi biết con trỏ tới nó) trong $O(1)$."
+  },
+  {
+    "id": "dsa_c2_20",
+    "question": "Trong cấu trúc dữ liệu Stack, thao tác `Peek()` (hoặc `Top()`) thực hiện việc gì?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Xem giá trị phần tử trên đỉnh mà không xóa nó khỏi Stack",
+      "Lấy và xóa phần tử trên đỉnh khỏi Stack",
+      "Thêm một phần tử mới vào đỉnh Stack",
+      "Xóa toàn bộ các phần tử trong Stack"
+    ],
+    "answer": 0,
+    "explanation": "`Peek()` chỉ đọc giá trị tại đỉnh `top` mà giữ nguyên trạng thái Stack, khác với `Pop()` sẽ xóa phần tử đó đi."
+  }
+]

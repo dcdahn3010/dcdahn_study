@@ -1,0 +1,307 @@
+[
+  {
+    "id": "dsa_c3_01",
+    "question": "Cho biết tác dụng của hàm `Search` sau đây?",
+    "image": null,
+    "code": "int Search(int x, int A[], int N) {\n    for (int i = 0; i < N; i++) {\n        if (x == A[i]) return i;\n    }\n    return -1;\n}",
+    "options": [
+      "Tìm vị trí đầu tiên của `x` trong mảng `A`",
+      "Tìm tất cả các vị trí có giá trị bằng `x` trong mảng `A`",
+      "Tìm tất cả các vị trí có giá trị khác `x` trong mảng `A`",
+      "Tìm vị trí cuối cùng của `x` trong mảng `A`"
+    ],
+    "answer": 0,
+    "explanation": "Vòng lặp duyệt từ đầu mảng (`i = 0`) và `return i` ngay lập tức khi gặp phần tử đầu tiên bằng `x`."
+  },
+  {
+    "id": "dsa_c3_02",
+    "question": "Cho biết hàm `Search()` sau trả về vị trí của phần tử nào trong mảng đầu vào?",
+    "image": null,
+    "code": "int Search(int* A, int N, int x) {\n    int k = -1;\n    for (int i = 0; i < N; i++) {\n        if (A[i] > x) return i;\n    }\n    return k;\n}",
+    "options": [
+      "Phần tử cuối cùng lớn hơn `x`",
+      "Phần tử cuối cùng nhỏ hơn `x`",
+      "Phần tử đầu tiên lớn hơn `x`",
+      "Phần tử đầu tiên nhỏ hơn `x`"
+    ],
+    "answer": 2,
+    "explanation": "Ngay khi gặp phần tử đầu tiên thỏa mãn `A[i] > x`, hàm lập tức trả về chỉ số `i`."
+  },
+  {
+    "id": "dsa_c3_03",
+    "question": "Cho biết hàm `Search()` sau trả về vị trí của phần tử nào trong mảng đầu vào?",
+    "image": null,
+    "code": "int Search(int* A, int N, int x) {\n    int k = -1;\n    for (int i = 0; i < N; i++) {\n        if (A[i] < x) k = i;\n    }\n    return k;\n}",
+    "options": [
+      "Phần tử đầu tiên nhỏ hơn `x`",
+      "Phần tử đầu tiên lớn hơn `x`",
+      "Phần tử cuối cùng nhỏ hơn `x`",
+      "Phần tử cuối cùng lớn hơn `x`"
+    ],
+    "answer": 2,
+    "explanation": "Vòng lặp chạy hết mảng và liên tục cập nhật `k = i` mỗi khi `A[i] < x`, nên giá trị trả về cuối cùng là vị trí cuối cùng nhỏ hơn `x`."
+  },
+  {
+    "id": "dsa_c3_04",
+    "question": "Cho dãy `A = [5, 12, 7, 18, 3, 25, 9, 14, 20]`. Thực hiện tìm kiếm tuần tự (Linear Search) để tìm giá trị `25`. Số phép so sánh là:",
+    "image": null,
+    "code": null,
+    "options": ["7", "6", "5", "9"],
+    "answer": 1,
+    "explanation": "Duyệt lần lượt qua `5, 12, 7, 18, 3, 25` — tìm thấy `25` ở phần tử thứ 6 (chỉ số 5), tốn 6 phép so sánh."
+  },
+  {
+    "id": "dsa_c3_05",
+    "question": "Biến `middle` được tính bao nhiêu lần khi gọi `Search()` với `x = 66`?",
+    "image": null,
+    "code": "int A[] = {11, 22, 33, 44, 55, 66, 77, 88, 99};\nint x = 66;\nint Search() {\n    int first = 0, last = 8;\n    while (last >= first) {\n        int middle = (first + last) / 2;\n        int comp = A[middle] - x;\n        if (comp == 0) return middle;\n        if (comp < 0) first = middle + 1;\n        else last = middle - 1;\n    }\n    return -1;\n}",
+    "options": ["3", "2", "4", "1"],
+    "answer": 0,
+    "explanation": "Lần 1: `mid = (0+8)/2 = 4` (`55 < 66` $\\to$ `first=5`). Lần 2: `mid = (5+8)/2 = 6` (`77 > 66` $\\to$ `last=5`). Lần 3: `mid = 5` (`66 == 66`, dừng). Tổng cộng 3 lần."
+  },
+  {
+    "id": "dsa_c3_06",
+    "question": "Với cùng đoạn code tìm kiếm nhị phân trên mảng `A[] = {11, 22, 33, 44, 55, 66, 77, 88, 99}`, nếu tìm `x = 22` thì biến `middle` được tính bao nhiêu lần?",
+    "image": null,
+    "code": null,
+    "options": ["3", "4", "1", "2"],
+    "answer": 3,
+    "explanation": "Lần 1: `mid = (0+8)/2 = 4` (`55 > 22` $\\to$ `last=3`). Lần 2: `mid = (0+3)/2 = 1` (`22 == 22`, dừng). Tổng cộng 2 lần."
+  },
+  {
+    "id": "dsa_c3_07",
+    "question": "Cho dãy `A = [6, 9, 13, 17, 21, 25, 29, 34, 40]`. Ở bước thứ hai của giải thuật tìm kiếm nhị phân để tìm giá trị `25`, chỉ số `mid` là:",
+    "image": null,
+    "code": null,
+    "options": ["4", "7", "6", "5"],
+    "answer": 2,
+    "explanation": "Bước 1: `first=0, last=8` $\\Rightarrow$ `mid = 4` (`A[4] = 21 < 25` $\\Rightarrow$ `first = 5`). Bước 2: `mid = (5 + 8) / 2 = 6`."
+  },
+  {
+    "id": "dsa_c3_08",
+    "question": "Cho dãy đã sắp xếp `A = [3, 6, 9, 12, 15, 18, 21, 24, 27]`. Tìm giá trị `9`. Thuật toán nào dừng sớm hơn?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Linear Search và Binary Search như nhau",
+      "Binary Search",
+      "Không xác định",
+      "Linear Search"
+    ],
+    "answer": 0,
+    "explanation": "Linear Search kiểm tra `3, 6, 9` (3 bước). Binary Search kiểm tra `mid=4 (15)`, `mid=1 (6)`, `mid=2 (9)` (3 bước). Cả hai dừng sau đúng 3 bước."
+  },
+  {
+    "id": "dsa_c3_09",
+    "question": "Cho mảng `A[] = {55, 11, 66, 44, 99, 88, 33, 22, 77}`. Trạng thái của mảng `A` sau khi thực hiện 2 vòng lặp đầu tiên của thuật toán Sắp xếp chọn (Selection Sort) tăng dần là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`11, 22, 33, 44, 99, 88, 66, 55, 77`",
+      "`11, 55, 66, 44, 99, 88, 33, 22, 77`",
+      "`11, 55, 22, 66, 44, 99, 88, 33, 77`",
+      "`11, 22, 66, 44, 99, 88, 33, 55, 77`"
+    ],
+    "answer": 3,
+    "explanation": "Vòng 1: đổi chỗ `55` và `11` $\\to$ `11, 55, 66, 44, 99, 88, 33, 22, 77`. Vòng 2: đổi chỗ `55` và `22` $\\to$ `11, 22, 66, 44, 99, 88, 33, 55, 77`."
+  },
+  {
+    "id": "dsa_c3_10",
+    "question": "[Selection Sort] Cho dãy: `6 3 9 1 7 4 8 2 5`. Sau 2 lần chọn min liên tiếp, dãy là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`2 9 1 6 7 4 8 3 5`",
+      "`1 2 9 6 7 4 8 3 5`",
+      "`1 2 9 7 6 4 8 3 5`",
+      "`1 5 9 6 7 4 8 3 2`"
+    ],
+    "answer": 1,
+    "explanation": "Lần 1: đổi `6` và `1` $\\to$ `1 3 9 6 7 4 8 2 5`. Lần 2: đổi `3` và `2` $\\to$ `1 2 9 6 7 4 8 3 5`."
+  },
+  {
+    "id": "dsa_c3_11",
+    "question": "[Insertion Sort] Cho dãy: `8 5 3 9 1 6 4 7 2`. Sau khi chèn xong phần tử thứ 2 (`i = 1`), dãy là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`5 8 3 9 1 4 6 7 2`",
+      "`5 2 3 9 1 6 4 7 8`",
+      "`5 8 3 9 1 6 4 7 2`",
+      "`5 8 3 1 6 9 4 7 2`"
+    ],
+    "answer": 2,
+    "explanation": "Tại `i = 1` (giá trị `5`), chèn `5` vào trước `8` và giữ nguyên phần còn lại của mảng $\\to$ `5 8 3 9 1 6 4 7 2`."
+  },
+  {
+    "id": "dsa_c3_12",
+    "question": "Cho một danh sách các phần tử gần như đã được sắp xếp (chỉ sai 1 hoặc 2 vị trí). Sử dụng thuật toán sắp xếp nào cho kết quả NHANH NHẤT?",
+    "image": null,
+    "code": null,
+    "options": ["Merge Sort", "Quick Sort", "Heap Sort", "Insertion Sort"],
+    "answer": 3,
+    "explanation": "Insertion Sort có độ phức tạp tốt nhất là $O(n)$ khi mảng gần như đã được sắp xếp vì vòng lặp dịch phần tử dừng rất sớm."
+  },
+  {
+    "id": "dsa_c3_13",
+    "question": "[Bubble Sort — đẩy nhỏ về đầu, quét từ phải sang trái] Cho dãy: `7 4 9 1 6 3 8 2 5`. Sau 2 vòng lặp ngoài, dãy là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`1 6 7 4 9 3 2 5 8`",
+      "`1 7 4 2 9 3 6 5 8`",
+      "`1 7 2 4 9 3 6 5 8`",
+      "`1 2 7 4 9 3 6 5 8`"
+    ],
+    "answer": 3,
+    "explanation": "Sau vòng 1 (`1` nổi lên đầu): `1 7 4 9 2 6 3 8 5`. Sau vòng 2 (`2` nổi lên vị trí thứ 2): `1 2 7 4 9 3 6 5 8`."
+  },
+  {
+    "id": "dsa_c3_14",
+    "question": "Cho mảng `A[] = {44, 77, 66, 11, 88, 55, 33, 22}`. Sau khi thực hiện `step = 1` vòng lặp Bubble Sort (quét từ phải sang trái đẩy phần tử nhỏ về đầu), mảng `A` là:",
+    "image": null,
+    "code": "for (int k = N - 1; k > 0; k--) {\n    if (A[k] < A[k - 1]) swap(A[k], A[k - 1]);\n}",
+    "options": [
+      "`11, 44, 77, 66, 22, 88, 55, 33`",
+      "`11, 22, 44, 77, 66, 88, 55, 33`",
+      "`44, 66, 11, 77, 55, 33, 22, 88`",
+      "`11, 44, 66, 77, 22, 33, 55, 88`"
+    ],
+    "answer": 0,
+    "explanation": "Quét từ phải: `22` nổi lên gặp `11` thì dừng (vị trí `22, 88, 55, 33`), sau đó `11` tiếp tục nổi lên vị trí đầu tiên $\\to$ `11, 44, 77, 66, 22, 88, 55, 33`."
+  },
+  {
+    "id": "dsa_c3_15",
+    "question": "Cho mảng `A[] = {55, 11, 66, 22, 99, 88, 33, 44, 77}`. Trạng thái của mảng `A` sau khi thực hiện phân đoạn (Partition) lần đầu với phần tử chốt là `A[0]` (`55`) là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`33, 11, 44, 22, 55, 88, 99, 66, 77`",
+      "`44, 33, 22, 11, 55, 88, 99, 66, 77`",
+      "`66, 99, 88, 77, 55, 44, 33, 22, 11`",
+      "`33, 11, 44, 22, 55, 99, 88, 66, 77`"
+    ],
+    "answer": 0,
+    "explanation": "Hai con trỏ `i` (từ trái) và `k` (từ phải): đổi `66` với `44`, đổi `99` với `33`, rồi đổi chốt `55` với `A[k] = 33` $\\to$ `33, 11, 44, 22, 55, 88, 99, 66, 77`."
+  },
+  {
+    "id": "dsa_c3_16",
+    "question": "Chạy đoạn code phân đoạn (Partition) dưới đây với mảng `A[] = {44, 66, 11, 77, 88, 55, 22, 33}`. Kết quả mảng `A` là:",
+    "image": null,
+    "code": "int i = 1, k = N - 1, e = A[0];\nwhile (k >= i) {\n    while (k >= i && A[i] < e) i++;\n    while (k >= i && A[k] > e) k--;\n    if (i < k) swap(A[i++], A[k--]);\n}\nswap(A[0], A[k]);",
+    "options": [
+      "`22, 33, 11, 44, 88, 55, 77, 66`",
+      "`33, 22, 11, 44, 88, 55, 77, 66`",
+      "`11, 33, 22, 44, 88, 55, 77, 66`",
+      "`22, 11, 33, 44, 55, 66, 77, 88`"
+    ],
+    "answer": 0,
+    "explanation": "Lần 1: đổi `66` (`i=1`) với `33` (`k=7`). Lần 2: đổi `77` (`i=3`) với `22` (`k=6`). Dừng khi `k=3` (`A[3]=22`), đổi `A[0]=44` với `A[3]=22` $\\to$ `22, 33, 11, 44, 88, 55, 77, 66`."
+  },
+  {
+    "id": "dsa_c3_17",
+    "question": "Cho mảng `A[] = {11, 66, 22, 33, 44, 55}`. Trạng thái của mảng `A` sau khi thực hiện vun đống cây ban đầu (Build Max-Heap) là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`66, 33, 55, 11, 44, 22`",
+      "`66, 11, 55, 22, 33, 44`",
+      "`55, 66, 22, 11, 33, 44`",
+      "`66, 44, 55, 33, 11, 22`"
+    ],
+    "answer": 3,
+    "explanation": "Vun đống từ nút cha cuối `i = 2` (`22` đổi `55`), `i = 1` (`66` giữ nguyên), `i = 0` (`11` đổi `66`, rồi `11` tiếp tục đổi `44`) $\\to$ `66, 44, 55, 33, 11, 22`."
+  },
+  {
+    "id": "dsa_c3_18",
+    "question": "[Heap Sort — Build Max-Heap] Cho dãy: `4 9 3 5 1 2 8 6 7`. Sau bước xây dựng Max-Heap, mảng là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`1 7 8 6 10 2 3 4 5`",
+      "`9 7 8 6 1 2 3 4 5`",
+      "`9 8 6 7 1 2 3 4 5`",
+      "`9 7 8 6 1 2 3 5 4`"
+    ],
+    "answer": 1,
+    "explanation": "Heapify từ chỉ số `i = 3` về `0`: `i=3` đổi `5`–`7`; `i=2` đổi `3`–`8`; `i=1` giữ nguyên `9`; `i=0` đẩy `4` xuống qua `9` $\\to$ `7` $\\to$ `6`. Kết quả: `9 7 8 6 1 2 3 4 5`."
+  },
+  {
+    "id": "dsa_c3_19",
+    "question": "Chèn lần lượt các phần tử của mảng `A[] = {44, 22, 33, 55, 66, 11}` vào một **Min-Heap** rỗng (hàm `add(v)` đẩy phần tử nhỏ hơn lên cha). Trạng thái cuối cùng của mảng là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`11, 44, 22, 55, 66, 33`",
+      "`11, 22, 33, 44, 55, 66`",
+      "`11, 22, 44, 55, 66, 33`",
+      "`22, 44, 11, 55, 66, 33`"
+    ],
+    "answer": 0,
+    "explanation": "Trước khi chèn `11`: `[22, 44, 33, 55, 66]`. Chèn `11` vào vị trí 5: so với cha ở vị trí 2 (`33`) $\\to$ đổi chỗ; so với cha ở vị trí 0 (`22`) $\\to$ đổi chỗ. Kết quả: `11, 44, 22, 55, 66, 33`."
+  },
+  {
+    "id": "dsa_c3_20",
+    "question": "Điều kiện bắt buộc để áp dụng được thuật toán Tìm kiếm nhị phân (Binary Search) trên một mảng là gì?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Mảng phải có số lượng phần tử là lũy thừa của 2",
+      "Mảng phải được sắp xếp sẵn (tăng dần hoặc giảm dần)",
+      "Các phần tử trong mảng phải là số nguyên dương",
+      "Mảng không được có phần tử trùng nhau"
+    ],
+    "answer": 1,
+    "explanation": "Binary Search dựa vào việc so sánh với phần tử giữa để loại bỏ một nửa mảng, nên mảng bắt buộc phải có thứ tự (đã sắp xếp)."
+  },
+  {
+    "id": "dsa_c3_21",
+    "question": "Độ phức tạp thời gian trong trường hợp XẤU NHẤT (worst-case) của thuật toán Quick Sort là:",
+    "image": null,
+    "code": null,
+    "options": ["$O(n)$", "$O(n \\log n)$", "$O(n^2)$", "$O(\\log n)$"],
+    "answer": 2,
+    "explanation": "Khi chốt (pivot) luôn rơi vào phần tử nhỏ nhất hoặc lớn nhất (ví dụ mảng đã sắp xếp sẵn và chọn `A[0]` làm chốt), Quick Sort suy biến về $O(n^2)$."
+  },
+  {
+    "id": "dsa_c3_22",
+    "question": "Thuật toán sắp xếp nào sau đây luôn đảm bảo độ phức tạp $O(n \\log n)$ trong CẢ trường hợp tốt nhất, trung bình và xấu nhất?",
+    "image": null,
+    "code": null,
+    "options": ["Quick Sort", "Insertion Sort", "Merge Sort", "Bubble Sort"],
+    "answer": 2,
+    "explanation": "Merge Sort (và Heap Sort) luôn chia đôi đều đặn nên có độ phức tạp $O(n \\log n)$ trong mọi trường hợp."
+  },
+  {
+    "id": "dsa_c3_23",
+    "question": "Trong các thuật toán sắp xếp sau, thuật toán nào có tính ỔN ĐỊNH (Stable — giữ nguyên thứ tự tương đối của các phần tử bằng nhau)?",
+    "image": null,
+    "code": null,
+    "options": ["Quick Sort", "Heap Sort", "Selection Sort", "Merge Sort"],
+    "answer": 3,
+    "explanation": "Merge Sort (cùng với Insertion Sort và Bubble Sort) là các thuật toán sắp xếp ổn định."
+  },
+  {
+    "id": "dsa_c3_24",
+    "question": "Độ phức tạp không gian phụ (Auxiliary Space) của thuật toán Heap Sort cài đặt tại chỗ (in-place) là:",
+    "image": null,
+    "code": null,
+    "options": ["$O(1)$", "$O(\\log n)$", "$O(n)$", "$O(n \\log n)$"],
+    "answer": 0,
+    "explanation": "Heap Sort thao tác trực tiếp trên mảng ban đầu mà không cần mảng phụ như Merge Sort, nên độ phức tạp không gian phụ là $O(1)$."
+  },
+  {
+    "id": "dsa_c3_25",
+    "question": "Trong mảng biểu diễn cây nhị phân hoàn chỉnh (Heap) đánh chỉ số từ `0`, với một nút có chỉ số `i`, chỉ số của nút con trái và nút con phải lần lượt là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`2*i` và `2*i + 1`",
+      "`2*i + 1` và `2*i + 2`",
+      "`i/2` và `i/2 + 1`",
+      "`2*i - 1` và `2*i`"
+    ],
+    "answer": 1,
+    "explanation": "Khi đánh chỉ số từ `0`: con trái là `2*i + 1`, con phải là `2*i + 2`, và nút cha là `(i - 1) / 2`."
+  }
+]

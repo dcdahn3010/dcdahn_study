@@ -1,0 +1,227 @@
+[
+  {
+    "id": "dsa_c5_01",
+    "question": "Dùng cấu trúc dữ liệu nào là tối ưu để mô hình hóa và tính toán mạch điện (hoặc sắp xếp thứ tự đăng ký các môn học tiên quyết)?",
+    "image": null,
+    "code": null,
+    "options": ["Cây (Tree)", "Ngăn xếp (Stack)", "Hàng đợi (Queue)", "Đồ thị (Graph)"],
+    "answer": 3,
+    "explanation": "Mạch điện (các nút và nhánh linh kiện) hay quan hệ môn học tiên quyết có thể tạo thành lưới nhiều đường nối phức tạp (không chỉ phân cấp cha–con), nên dùng Đồ thị (Graph) là tối ưu nhất."
+  },
+  {
+    "id": "dsa_c5_02",
+    "question": "Cho đồ thị có hướng lưu bằng ma trận kề bên dưới. Thứ tự các nút khi duyệt theo chiều rộng (**BFS**) bắt đầu từ nút `E` (ưu tiên thứ tự bảng chữ cái) là:",
+    "image": null,
+    "code": "  A B C D E F\nA 0 0 0 0 0 1\nB 0 0 1 0 0 0\nC 0 0 0 0 1 0\nD 1 1 0 0 0 0\nE 1 0 0 1 0 0\nF 0 1 0 1 0 0",
+    "options": ["`EDAFCB`", "`EAFBCD`", "`BEDAFC`", "`EADFBC`"],
+    "answer": 3,
+    "explanation": "Từ `E` kề `A, D` $\\to$ thăm `E, A, D`. Từ `A` kề `F`; từ `D` kề `B` (`A` đã thăm) $\\to$ thêm `F, B`. Từ `B` kề `C` $\\to$ thêm `C`. Kết quả: `EADFBC`."
+  },
+  {
+    "id": "dsa_c5_03",
+    "question": "Cho đồ thị lưu bằng ma trận kề bên dưới. Thứ tự các nút khi duyệt theo chiều sâu (**DFS**) bắt đầu từ nút `B` (ưu tiên thứ tự bảng chữ cái) là:",
+    "image": null,
+    "code": "  A B C D E F\nA 0 1 1 0 0 0\nB 1 0 0 0 1 0\nC 0 0 0 0 0 1\nD 0 0 1 0 1 0\nE 0 1 0 1 0 0\nF 1 0 0 1 0 0",
+    "options": ["`BACFDE`", "`BDAFCE`", "`AEDEFB`", "`BCAFDE`"],
+    "answer": 0,
+    "explanation": "Đi sâu từ `B` $\\to$ `A` $\\to$ `C` $\\to$ `F` $\\to$ `D` $\\to$ `E`. Kết quả: `BACFDE`."
+  },
+  {
+    "id": "dsa_c5_04",
+    "question": "Cho đồ thị vô hướng có trọng số lưu bằng ma trận kề bên dưới. Thứ tự các cạnh của cây khung nhỏ nhất xây dựng bằng thuật toán **Kruskal** là:",
+    "image": null,
+    "code": "  A B C D E F\nA 0 2 0 3 3 0\nB 2 0 4 2 2 0\nC 0 4 0 0 1 4\nD 3 2 0 0 0 3\nE 3 2 1 0 0 0\nF 0 0 4 3 0 0",
+    "options": [
+      "`CE, AB, BD, BE, DF`",
+      "`CE, AB, BD, BE, BC`",
+      "`CE, AB, BD, BE, AE`",
+      "`CE, AB, BD, BE, AD`"
+    ],
+    "answer": 0,
+    "explanation": "Chọn cạnh nhỏ nhất không tạo chu trình: `CE(1)`, `AB(2)`, `BD(2)`, `BE(2)` (đủ 5 đỉnh A,B,C,D,E). Tiếp theo `AD(3)` và `AE(3)` tạo chu trình nên bỏ, chọn `DF(3)` nối đỉnh `F`."
+  },
+  {
+    "id": "dsa_c5_05",
+    "question": "Cho đồ thị vô hướng có trọng số như hình vẽ. Thứ tự các cạnh của cây khung nhỏ nhất (MST) xây dựng bằng thuật toán **Kruskal** là:",
+    "image": "<svg viewBox='0 0 300 200' width='290' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><g stroke='#64748b' stroke-width='1.8'><line x1='45' y1='35' x2='150' y2='35'/><line x1='150' y1='35' x2='255' y2='35'/><line x1='45' y1='35' x2='45' y2='100'/><line x1='45' y1='35' x2='150' y2='100'/><line x1='150' y1='35' x2='150' y2='100'/><line x1='255' y1='35' x2='150' y2='100'/><line x1='255' y1='35' x2='255' y2='100'/><line x1='45' y1='100' x2='150' y2='100'/><line x1='150' y1='100' x2='255' y2='100'/><line x1='45' y1='100' x2='45' y2='165'/><line x1='45' y1='100' x2='150' y2='165'/><line x1='150' y1='100' x2='150' y2='165'/><line x1='255' y1='100' x2='150' y2='165'/><line x1='45' y1='165' x2='150' y2='165'/></g><g font-size='10' font-weight='bold' fill='#dc2626' text-anchor='middle'><text x='97' y='29'>2</text><text x='202' y='29'>1</text><text x='36' y='70'>4</text><text x='90' y='62'>4</text><text x='158' y='70'>1</text><text x='212' y='62'>2</text><text x='265' y='70'>5</text><text x='97' y='95'>3</text><text x='202' y='95'>4</text><text x='36' y='135'>5</text><text x='90' y='142'>3</text><text x='158' y='135'>3</text><text x='212' y='142'>5</text><text x='97' y='178'>6</text></g><g font-size='11' font-weight='bold' text-anchor='middle' fill='#0f172a'><circle cx='45' cy='35' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='45' y='39'>A</text><circle cx='150' cy='35' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='150' y='39'>B</text><circle cx='255' cy='35' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='255' y='39'>C</text><circle cx='45' cy='100' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='45' y='104'>D</text><circle cx='150' cy='100' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='150' y='104'>E</text><circle cx='255' cy='100' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='255' y='104'>F</text><circle cx='45' cy='165' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='45' y='169'>G</text><circle cx='150' cy='165' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='150' y='169'>H</text></g></svg>",
+    "code": null,
+    "options": [
+      "`BE, BC, AB, DE, DH, DG, EF`",
+      "`BC, BE, AB, CE, DE, EH, EF, DG`",
+      "`BC, BE, AB, DE, EH, DG, EF`",
+      "`BC, BE, AB, DE, DH, EF, DG`"
+    ],
+    "answer": 3,
+    "explanation": "Sắp xếp cạnh tăng dần: `BC(1)`, `BE(1)`, `AB(2)`, bỏ `CE(2)` (tạo chu trình), `DE(3)`, `DH(3)`, `EF(4)` (nhỏ hơn `DG(5)`), cuối cùng `DG(5)`."
+  },
+  {
+    "id": "dsa_c5_06",
+    "question": "Cho đồ thị có hướng như hình vẽ. Thứ tự các nút khi duyệt theo chiều rộng (**BFS**) bắt đầu từ nút `A`, ưu tiên thứ tự bảng chữ cái là:",
+    "image": "<svg viewBox='0 0 300 205' width='290' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arr' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#0f172a'/></marker></defs><g stroke='#0f172a' stroke-width='1.6' fill='none' marker-end='url(#arr)'><line x1='58' y1='42' x2='135' y2='42'/><path d='M 55 32 Q 150 5 245 32'/><line x1='55' y1='50' x2='138' y2='95'/><line x1='161' y1='50' x2='244' y2='95'/><line x1='137' y1='102' x2='60' y2='102'/><line x1='45' y1='115' x2='45' y2='148'/><line x1='58' y1='162' x2='135' y2='162'/><line x1='244' y1='110' x2='162' y2='155'/><path d='M 262 52 Q 288 188 60 170'/></g><g font-size='11' font-weight='bold' text-anchor='middle' fill='#0f172a'><circle cx='45' cy='42' r='13' fill='#dbeafe' stroke='#2563eb' stroke-width='1.8'/><text x='45' y='46'>A</text><circle cx='150' cy='42' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='150' y='46'>B</text><circle cx='255' cy='42' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='255' y='46'>C</text><circle cx='45' cy='102' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='45' y='106'>D</text><circle cx='150' cy='102' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='150' y='106'>E</text><circle cx='255' cy='102' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='255' y='106'>F</text><circle cx='45' cy='162' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='45' y='166'>G</text><circle cx='150' cy='162' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='150' y='166'>H</text></g></svg>",
+    "code": null,
+    "options": [
+      "`A, B, C, F, G, H, D, E`",
+      "`A, B, C, E, D, G, F, H`",
+      "`A, B, C, E, F, G, D, H`",
+      "`A, B, C, E, F, H, G, D`"
+    ],
+    "answer": 2,
+    "explanation": "Lớp 0: `A`. Lớp 1 (kề A): `B, C, E`. Lớp 2: từ `B` thêm `F`, từ `C` thêm `G`, từ `E` thêm `D`. Lớp 3: từ `F` thêm `H`. Kết quả: `A, B, C, E, F, G, D, H`."
+  },
+  {
+    "id": "dsa_c5_07",
+    "question": "Với cùng đồ thị có hướng ở hình vẽ trên, thứ tự các nút khi duyệt theo chiều sâu (**DFS**) bắt đầu từ nút `A`, ưu tiên thứ tự bảng chữ cái là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`A, B, C, E, F, G, D, H`",
+      "`A, B, E, C, G, F, H, D`",
+      "`A, B, C, E, D, G, F, H`",
+      "`A, B, F, H, C, G, E, D`"
+    ],
+    "answer": 3,
+    "explanation": "Đi sâu nhánh đầu: `A -> B -> F -> H` (hết đường, quay lui về `A`). Sang nhánh thứ 2: `C -> G` (`H` đã thăm, quay lui về `A`). Sang nhánh thứ 3: `E -> D` (`G` đã thăm). Kết quả: `A, B, F, H, C, G, E, D`."
+  },
+  {
+    "id": "dsa_c5_08",
+    "question": "Cho đồ thị vô hướng có trọng số lưu bằng ma trận trọng số bên dưới (ô `0` là không có cạnh). Thứ tự các đỉnh được chọn cố định đường đi ngắn nhất từ `A` bằng thuật toán **Dijkstra** là:",
+    "image": null,
+    "code": "  A B C D E F G\nA 0 5 0 1 0 0 0\nB 5 0 1 0 4 0 0\nC 0 1 0 0 0 2 0\nD 1 0 0 0 1 0 2\nE 0 4 0 1 0 2 2\nF 0 0 2 0 2 0 0\nG 0 0 0 2 2 0 0",
+    "options": [
+      "`A, D, E, F, G, B, C`",
+      "`A, D, E, G, F, B, C`",
+      "`A, D, G, E, F, C, B`",
+      "`A, D, E, B, G, F, C`"
+    ],
+    "answer": 1,
+    "explanation": "Khoảng cách ngắn nhất từ `A`: `A(0)` $\\to$ `D(1)` $\\to$ `E(2)` $\\to$ `G(3)` $\\to$ `F(4)` $\\to$ `B(5)` $\\to$ `C(6)`. Thứ tự chọn: `A, D, E, G, F, B, C`."
+  },
+  {
+    "id": "dsa_c5_09",
+    "question": "Cho biết kết quả in ra màn hình khi chạy đoạn chương trình duyệt đồ thị sau:",
+    "image": null,
+    "code": "int adj[5][5] = {\n    {0,1,0,0,0}, {0,0,1,0,0}, {0,0,0,1,0},\n    {1,0,0,0,0}, {0,0,1,0,0}\n};\nint visited[5] = {0}, count = 0;\nvoid f(int u) {\n    visited[u] = 1; count++;\n    for (int v = 0; v < 5; v++)\n        if (adj[u][v] && !visited[v]) f(v);\n}\nint main() { f(0); cout << count; }",
+    "options": ["4", "5", "3", "6"],
+    "answer": 0,
+    "explanation": "Các cạnh có hướng là $0\\to 1\\to 2\\to 3\\to 0$ và $4\\to 2$. Bắt đầu từ đỉnh `0` chỉ đi tới được 4 đỉnh `{0, 1, 2, 3}`, không đi tới được đỉnh `4`, nên `count = 4`."
+  },
+  {
+    "id": "dsa_c5_10",
+    "question": "Duyệt đồ thị theo chiều rộng (**BFS**) sử dụng cấu trúc dữ liệu hỗ trợ nào?",
+    "image": null,
+    "code": null,
+    "options": ["Hàng đợi (Queue)", "Ngăn xếp (Stack)", "Cây nhị phân tìm kiếm", "Bảng băm (Hash Table)"],
+    "answer": 0,
+    "explanation": "BFS duyệt từng lớp đỉnh theo khoảng cách tăng dần nên dùng Hàng đợi (Queue — FIFO)."
+  },
+  {
+    "id": "dsa_c5_11",
+    "question": "Duyệt đồ thị theo chiều sâu (**DFS**) sử dụng cấu trúc dữ liệu hỗ trợ nào (khi cài đặt không đệ quy)?",
+    "image": null,
+    "code": null,
+    "options": ["Hàng đợi (Queue)", "Ngăn xếp (Stack)", "Hàng đợi ưu tiên", "Danh sách liên kết đôi"],
+    "answer": 1,
+    "explanation": "DFS đi sâu nhất có thể rồi mới quay lui nên sử dụng Ngăn xếp (Stack — LIFO) hoặc cơ chế Call Stack của đệ quy."
+  },
+  {
+    "id": "dsa_c5_12",
+    "question": "Thuật toán **Dijkstra** tìm đường đi ngắn nhất từ một đỉnh nguồn KHÔNG đảm bảo cho kết quả đúng trong trường hợp nào?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Đồ thị có hướng",
+      "Đồ thị có chu trình trọng số dương",
+      "Đồ thị có cạnh mang trọng số âm",
+      "Đồ thị vô hướng không liên thông"
+    ],
+    "answer": 2,
+    "explanation": "Dijkstra giả định khi một đỉnh đã được chốt khoảng cách thì không thể có đường đi nào ngắn hơn nữa; nếu có cạnh trọng số âm, giả định này bị phá vỡ."
+  },
+  {
+    "id": "dsa_c5_13",
+    "question": "Một đồ thị vô hướng liên thông có $V$ đỉnh và $E$ cạnh. Cây khung (Spanning Tree) của đồ thị này có bao nhiêu cạnh?",
+    "image": null,
+    "code": null,
+    "options": ["$E$", "$V$", "$V - 1$", "$E - V + 1$"],
+    "answer": 2,
+    "explanation": "Cây khung đi qua tất cả $V$ đỉnh và không chứa chu trình nên luôn có đúng $V - 1$ cạnh."
+  },
+  {
+    "id": "dsa_c5_14",
+    "question": "Độ phức tạp không gian (bộ nhớ) để lưu trữ một đồ thị có $V$ đỉnh và $E$ cạnh bằng **Ma trận kề** (Adjacency Matrix) là:",
+    "image": null,
+    "code": null,
+    "options": ["$O(V)$", "$O(V + E)$", "$O(V^2)$", "$O(E^2)$"],
+    "answer": 2,
+    "explanation": "Ma trận kề là mảng 2 chiều kích thước $V \\times V$, luôn tốn $O(V^2)$ bộ nhớ bất kể đồ thị thưa hay dày."
+  },
+  {
+    "id": "dsa_c5_15",
+    "question": "Độ phức tạp không gian để lưu trữ đồ thị có $V$ đỉnh và $E$ cạnh bằng **Danh sách kề** (Adjacency List) là:",
+    "image": null,
+    "code": null,
+    "options": ["$O(V + E)$", "$O(V^2)$", "$O(V \\cdot E)$", "$O(E \\log V)$"],
+    "answer": 0,
+    "explanation": "Danh sách kề lưu mảng $V$ con trỏ đầu và tổng cộng $E$ (có hướng) hoặc $2E$ (vô hướng) nút cạnh, nên tốn $O(V + E)$."
+  },
+  {
+    "id": "dsa_c5_16",
+    "question": "Với đồ thị **không có trọng số**, thuật toán nào tìm được đường đi ngắn nhất (ít cạnh nhất) từ đỉnh nguồn `s` đến mọi đỉnh khác?",
+    "image": null,
+    "code": null,
+    "options": ["DFS", "BFS", "Kruskal", "Prim"],
+    "answer": 1,
+    "explanation": "BFS duyệt theo từng lớp khoảng cách $0, 1, 2, \\dots$ nên lần đầu tiên chạm tới một đỉnh chính là đường đi ít cạnh nhất."
+  },
+  {
+    "id": "dsa_c5_17",
+    "question": "Hai thuật toán kinh điển dùng để tìm **Cây khung nhỏ nhất** (Minimum Spanning Tree) của đồ thị vô hướng liên thông có trọng số là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "Dijkstra và Bellman-Ford",
+      "BFS và DFS",
+      "Prim và Kruskal",
+      "Floyd-Warshall và Dijkstra"
+    ],
+    "answer": 2,
+    "explanation": "Prim (mở rộng từ một đỉnh) và Kruskal (chọn cạnh nhỏ nhất không tạo chu trình) là hai thuật toán tham lam tìm MST."
+  },
+  {
+    "id": "dsa_c5_18",
+    "question": "Trong đồ thị vô hướng biểu diễn bằng **Ma trận kề** `A`, ma trận `A` luôn có tính chất nào sau đây?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Là ma trận đối xứng (`A[i][j] == A[j][i]`)",
+      "Là ma trận tam giác trên",
+      "Mọi phần tử trên đường chéo chính đều bằng 1",
+      "Tổng mỗi hàng luôn bằng 1"
+    ],
+    "answer": 0,
+    "explanation": "Vì cạnh vô hướng nối hai chiều giữa `i` và `j`, nên `A[i][j]` luôn bằng `A[j][i]`."
+  },
+  {
+    "id": "dsa_c5_19",
+    "question": "Độ phức tạp thời gian của thuật toán duyệt **BFS** hoặc **DFS** trên đồ thị lưu bằng **Danh sách kề** là:",
+    "image": null,
+    "code": null,
+    "options": ["$O(V)$", "$O(E)$", "$O(V + E)$", "$O(V^2)$"],
+    "answer": 2,
+    "explanation": "Mỗi đỉnh được thăm tối đa 1 lần và mỗi cạnh trong danh sách kề được xét tối đa 1–2 lần, nên tổng thời gian là $O(V + E)$."
+  },
+  {
+    "id": "dsa_c5_20",
+    "question": "Cho đồ thị có hướng không chu trình (DAG). Thuật toán **Sắp xếp Topo** (Topological Sort) dùng để giải quyết bài toán nào sau đây?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Tìm đường đi ngắn nhất giữa mọi cặp đỉnh",
+      "Tìm thứ tự thực hiện các công việc/môn học có ràng buộc phụ thuộc tiên quyết",
+      "Tìm cây khung nhỏ nhất",
+      "Sắp xếp mảng số nguyên tăng dần"
+    ],
+    "answer": 1,
+    "explanation": "Sắp xếp Topo sắp xếp các đỉnh sao cho với mọi cạnh có hướng $u \\to v$, đỉnh $u$ luôn đứng trước $v$ (rất phù hợp cho lập lịch môn học tiên quyết)."
+  }
+]

@@ -1,0 +1,247 @@
+[
+  {
+    "id": "dsa_c4_01",
+    "question": "Dùng cấu trúc dữ liệu nào là tối ưu để lưu trữ cơ cấu tổ chức các đơn vị trong Đại học Bách khoa Hà Nội?",
+    "image": null,
+    "code": null,
+    "options": ["Cây (Tree)", "Ngăn xếp (Stack)", "Đồ thị (Graph)", "Hàng đợi (Queue)"],
+    "answer": 0,
+    "explanation": "Cơ cấu tổ chức (Đại học $\\to$ Trường/Khoa $\\to$ Bộ môn/Phòng ban) có quan hệ phân cấp cha–con rõ ràng, nên cấu trúc Cây (Tree) là tối ưu nhất."
+  },
+  {
+    "id": "dsa_c4_02",
+    "question": "Cây nhị phân được lưu trữ bằng mảng `int A[] = {55, 66, 11, 33, 44, 22};` (đánh chỉ số từ `0`). Thứ tự các giá trị được thăm khi duyệt cây theo thứ tự giữa (**inOrder**) là:",
+    "image": "<svg viewBox='0 0 240 140' width='230' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><g stroke='#0f172a' stroke-width='1.8' fill='none'><line x1='120' y1='25' x2='70' y2='68'/><line x1='120' y1='25' x2='170' y2='68'/><line x1='70' y1='68' x2='40' y2='112'/><line x1='70' y1='68' x2='100' y2='112'/><line x1='170' y1='68' x2='140' y2='112'/></g><g font-size='11' font-weight='bold' text-anchor='middle' fill='#0f172a'><circle cx='120' cy='25' r='14' fill='#dbeafe' stroke='#2563eb' stroke-width='1.8'/><text x='120' y='29'>55</text><circle cx='70' cy='68' r='14' fill='#ffffff' stroke='#0f172a' stroke-width='1.8'/><text x='70' y='72'>66</text><circle cx='170' cy='68' r='14' fill='#ffffff' stroke='#0f172a' stroke-width='1.8'/><text x='170' y='72'>11</text><circle cx='40' cy='112' r='14' fill='#ffffff' stroke='#0f172a' stroke-width='1.8'/><text x='40' y='116'>33</text><circle cx='100' cy='112' r='14' fill='#ffffff' stroke='#0f172a' stroke-width='1.8'/><text x='100' y='116'>44</text><circle cx='140' cy='112' r='14' fill='#ffffff' stroke='#0f172a' stroke-width='1.8'/><text x='140' y='116'>22</text></g></svg>",
+    "code": null,
+    "options": [
+      "`66, 55, 22, 33, 44, 11`",
+      "`55, 66, 33, 44, 11, 22`",
+      "`33, 66, 44, 55, 22, 11`",
+      "`33, 44, 66, 22, 11, 55`"
+    ],
+    "answer": 2,
+    "explanation": "Duyệt giữa (Trái – Gốc – Phải): nhánh trái `33 -> 66 -> 44`, đến gốc `55`, nhánh phải `22 -> 11`. Kết quả: `33, 66, 44, 55, 22, 11`."
+  },
+  {
+    "id": "dsa_c4_03",
+    "question": "Đưa lần lượt các phần tử của mảng `A[] = {55, 66, 11, 44, 77, 99, 88, 22, 33}` vào cây nhị phân tìm kiếm (BST). Thứ tự các giá trị khi duyệt theo thứ tự sau (**postOrder**) là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`55, 11, 44, 22, 33, 66, 77, 99, 88`",
+      "`11, 33, 44, 22, 66, 88, 99, 77, 55`",
+      "`33, 22, 44, 11, 88, 99, 77, 66, 55`",
+      "`55, 22, 11, 44, 33, 77, 66, 99, 88`"
+    ],
+    "answer": 2,
+    "explanation": "Gốc `55`. Nhánh trái: `11 -> R:44 -> L:22 -> R:33` (postOrder: `33, 22, 44, 11`). Nhánh phải: `66 -> R:77 -> R:99 -> L:88` (postOrder: `88, 99, 77, 66`). Cuối cùng là gốc `55`."
+  },
+  {
+    "id": "dsa_c4_04",
+    "question": "Đưa lần lượt các phần tử của mảng `A[] = {55, 77, 22, 44, 33, 99, 66, 11, 88}` vào cây nhị phân tìm kiếm (BST). Thứ tự duyệt theo thứ tự trước (**preOrder**) là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`55, 11, 44, 22, 33, 66, 77, 99, 88`",
+      "`33, 22, 44, 11, 88, 99, 77, 66, 55`",
+      "`55, 22, 11, 44, 33, 77, 66, 99, 88`",
+      "`11, 33, 44, 22, 66, 88, 99, 77, 55`"
+    ],
+    "answer": 2,
+    "explanation": "Duyệt trước (Gốc – Trái – Phải): gốc `55` $\\to$ nhánh trái `22 (L:11, R:44(L:33))` $\\to$ nhánh phải `77 (L:66, R:99(L:88))`. Kết quả: `55, 22, 11, 44, 33, 77, 66, 99, 88`."
+  },
+  {
+    "id": "dsa_c4_05",
+    "question": "Xây dựng cây BST bằng cách lần lượt chèn các phần tử của mảng `A[] = {12, 7, 9, 10, 21, 14, 2, 6, 8, 25, 1}`. Khi tìm kiếm giá trị `8`, thuật toán sẽ đi qua những nút nào trước khi tới `8`?",
+    "image": null,
+    "code": null,
+    "options": [
+      "`[12, 7, 9]`",
+      "`[12, 7, 2]`",
+      "`[12, 7, 9, 10, 11]`",
+      "`[1, 6, 2, 7]`"
+    ],
+    "answer": 0,
+    "explanation": "Bắt đầu từ gốc `12` ($8 < 12$ $\\to$ sang trái `7`), tại `7` ($8 > 7$ $\\to$ sang phải `9`), tại `9` ($8 < 9$ $\\to$ sang trái gặp `8`). Đường đi qua các nút: `[12, 7, 9]`."
+  },
+  {
+    "id": "dsa_c4_06",
+    "question": "Đưa lần lượt các phần tử của mảng `A[] = {55, 66, 11, 44, 77, 99, 88, 22, 33}` vào cây cân bằng **AVL**. Thứ tự duyệt theo thứ tự trước (**preOrder**) là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`33, 22, 44, 11, 88, 99, 77, 66, 55`",
+      "`55, 11, 44, 22, 33, 66, 77, 99, 88`",
+      "`11, 33, 44, 22, 66, 88, 99, 77, 55`",
+      "`55, 22, 11, 44, 33, 77, 66, 99, 88`"
+    ],
+    "answer": 3,
+    "explanation": "Sau các phép xoay cân bằng AVL, gốc vẫn là `55`; nhánh trái cân bằng với gốc `22 (L:11, R:44(L:33))`; nhánh phải cân bằng với gốc `77 (L:66, R:99(L:88))`. Duyệt preOrder: `55, 22, 11, 44, 33, 77, 66, 99, 88`."
+  },
+  {
+    "id": "dsa_c4_07",
+    "question": "Đưa lần lượt các phần tử của mảng `A[] = {10, 8, 6, 9, 18, 20, 16, 23}` vào cây cân bằng **AVL**. Thứ tự các nút khi duyệt theo thứ tự sau (**postOrder**) là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`10, 8, 6, 9, 18, 16, 20, 23`",
+      "`6, 9, 8, 18, 16, 23, 20, 10`",
+      "`6, 8, 9, 10, 16, 18, 20, 23`",
+      "`6, 9, 8, 16, 23, 20, 18, 10`"
+    ],
+    "answer": 3,
+    "explanation": "Cây AVL hoàn chỉnh có gốc `10`, con trái `8 (L:6, R:9)`, con phải `18 (L:16, R:20(R:23))`. Duyệt postOrder: `6, 9, 8, 16, 23, 20, 18, 10`."
+  },
+  {
+    "id": "dsa_c4_08",
+    "question": "Cho một cây AVL có $N$ nút. Độ phức tạp thời gian trung bình (và xấu nhất) khi thực hiện chèn 1 giá trị vào cây là:",
+    "image": null,
+    "code": null,
+    "options": ["$O(N \\log N)$", "$O(N^2)$", "$O(\\log N)$", "$O(1)$"],
+    "answer": 2,
+    "explanation": "Cây AVL luôn duy trì chiều cao xấp xỉ $O(\\log N)$, nên các thao tác tìm kiếm, chèn và xóa đều mất $O(\\log N)$."
+  },
+  {
+    "id": "dsa_c4_09",
+    "question": "Cho biểu thức toán học: `x/3 + (4+y)*2 - z/5 + 4`. Sau khi dựng cây biểu thức và duyệt cây theo thứ tự sau (**postOrder**), ta thu được biểu thức hậu tố nào?",
+    "image": null,
+    "code": null,
+    "options": [
+      "`3 x / 4 y + 2 * + 5 z / 4 + -`",
+      "`3 x / 4 y + 2 * + 5 z / - 4 -`",
+      "`x 3 / 4 y + 2 * + z 5 / 4 - +`",
+      "`x 3 / 4 y + 2 * + z 5 / - 4 +`"
+    ],
+    "answer": 3,
+    "explanation": "Theo thứ tự ưu tiên từ trái sang phải: `((x/3 + (4+y)*2) - z/5) + 4` $\\Rightarrow$ `x 3 / 4 y + 2 * + z 5 / - 4 +`."
+  },
+  {
+    "id": "dsa_c4_10",
+    "question": "Cho cây tổng quát trong hình. Nếu chuyển sang cây nhị phân tương đương theo quy tắc **con cả làm con trái, em kế cận làm con phải**, thì nút `E` sẽ là con nào của nút nào?",
+    "image": "<svg viewBox='0 0 240 140' width='230' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><g stroke='#0f172a' stroke-width='1.8' fill='none'><line x1='120' y1='25' x2='65' y2='68'/><line x1='120' y1='25' x2='155' y2='68'/><line x1='155' y1='68' x2='105' y2='112'/><line x1='155' y1='68' x2='155' y2='112'/><line x1='155' y1='68' x2='205' y2='112'/></g><g font-size='11' font-weight='bold' text-anchor='middle' fill='#0f172a'><circle cx='120' cy='25' r='13' fill='#dbeafe' stroke='#2563eb' stroke-width='1.8'/><text x='120' y='29'>A</text><circle cx='65' cy='68' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='65' y='72'>B</text><circle cx='155' cy='68' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='155' y='72'>C</text><circle cx='105' cy='112' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='105' y='116'>D</text><circle cx='155' cy='112' r='13' fill='#dcfce7' stroke='#16a34a' stroke-width='1.8'/><text x='155' y='116'>E</text><circle cx='205' cy='112' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='205' y='116'>F</text></g></svg>",
+    "code": null,
+    "options": [
+      "Con phải của nút `D`",
+      "Con trái của nút `C`",
+      "Con phải của nút `C`",
+      "Con trái của nút `F`"
+    ],
+    "answer": 0,
+    "explanation": "Nút `D` là con cả của `C` nên trở thành con trái của `C`; nút `E` là em kế cận của `D` nên trở thành **con phải của `D`**."
+  },
+  {
+    "id": "dsa_c4_11",
+    "question": "Khi duyệt một cây nhị phân tìm kiếm (BST) theo thứ tự nào sau đây sẽ thu được dãy khóa **tăng dần**?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Thứ tự trước (Pre-order)",
+      "Thứ tự giữa (In-order)",
+      "Thứ tự sau (Post-order)",
+      "Duyệt theo mức (Level-order)"
+    ],
+    "answer": 1,
+    "explanation": "Tính chất đặc trưng của BST là mọi nút bên trái đều nhỏ hơn gốc và mọi nút bên phải đều lớn hơn gốc, nên duyệt Trái – Gốc – Phải (In-order) luôn cho dãy tăng dần."
+  },
+  {
+    "id": "dsa_c4_12",
+    "question": "Độ phức tạp thời gian tìm kiếm trong trường hợp XẤU NHẤT của một cây nhị phân tìm kiếm (BST) thông thường (không tự cân bằng) có $N$ nút là:",
+    "image": null,
+    "code": null,
+    "options": ["$O(1)$", "$O(\\log N)$", "$O(N)$", "$O(N \\log N)$"],
+    "answer": 2,
+    "explanation": "Nếu các phần tử được chèn theo thứ tự tăng dần hoặc giảm dần, BST sẽ suy biến thành một danh sách liên kết có chiều cao $N$, khiến việc tìm kiếm mất $O(N)$."
+  },
+  {
+    "id": "dsa_c4_13",
+    "question": "Trong cây AVL, hệ số cân bằng (Balance Factor = chiều cao cây con trái $-$ chiều cao cây con phải) tại MỌI nút phải thuộc tập giá trị nào?",
+    "image": null,
+    "code": null,
+    "options": [
+      "`{-1, 0, 1}`",
+      "`{0, 1}`",
+      "`{-2, -1, 0, 1, 2}`",
+      "`{0}`"
+    ],
+    "answer": 0,
+    "explanation": "Cây AVL yêu cầu độ chênh lệch chiều cao giữa cây con trái và cây con phải tại mọi nút không được vượt quá 1, tức hệ số cân bằng $\\in \\{-1, 0, 1\\}$."
+  },
+  {
+    "id": "dsa_c4_14",
+    "question": "Một cây (Tree) bất kỳ có $N$ đỉnh thì có chính xác bao nhiêu cạnh?",
+    "image": null,
+    "code": null,
+    "options": ["$N$", "$N - 1$", "$N + 1$", "$2N$"],
+    "answer": 1,
+    "explanation": "Cây là đồ thị liên thông không có chu trình, nên với $N$ đỉnh luôn có đúng $N - 1$ cạnh."
+  },
+  {
+    "id": "dsa_c4_15",
+    "question": "Số nút TỐI ĐA của một cây nhị phân có chiều cao $h$ (quy ước nút gốc ở mức $0$) là:",
+    "image": null,
+    "code": null,
+    "options": ["$2^h$", "$2^h - 1$", "$2^{h+1} - 1$", "$2^{h+1}$"],
+    "answer": 2,
+    "explanation": "Tổng số nút tối đa từ mức $0$ đến mức $h$ là $1 + 2 + 4 + \\dots + 2^h = 2^{h+1} - 1$."
+  },
+  {
+    "id": "dsa_c4_16",
+    "question": "Trong cây nhị phân, một nút không có cả con trái lẫn con phải được gọi là:",
+    "image": null,
+    "code": null,
+    "options": ["Nút gốc (Root)", "Nút lá (Leaf)", "Nút trong (Internal node)", "Nút cân bằng"],
+    "answer": 1,
+    "explanation": "Nút có bậc bằng 0 (không có nút con nào) được gọi là nút lá (Leaf node)."
+  },
+  {
+    "id": "dsa_c4_17",
+    "question": "Khi xóa một nút `X` có **đủ cả 2 con** trong cây nhị phân tìm kiếm (BST), ta thường thay thế giá trị của `X` bằng nút nào sau đây để giữ nguyên tính chất BST?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Nút con trái trực tiếp của `X`",
+      "Nút nhỏ nhất của cây con phải (hoặc nút lớn nhất của cây con trái) của `X`",
+      "Nút gốc của toàn bộ cây",
+      "Một nút lá bất kỳ trên cây"
+    ],
+    "answer": 1,
+    "explanation": "Phần tử nhỏ nhất bên cây con phải (inorder successor) hoặc lớn nhất bên cây con trái (inorder predecessor) đảm bảo lớn hơn toàn bộ nhánh trái và nhỏ hơn toàn bộ nhánh phải."
+  },
+  {
+    "id": "dsa_c4_18",
+    "question": "Trong cây AVL, khi chèn một nút mới vào **cây con phải của con trái** gây mất cân bằng (trường hợp **Left-Right / LR**), ta cần thực hiện phép xoay nào?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Xoay đơn sang phải (Right Rotation)",
+      "Xoay đơn sang trái (Left Rotation)",
+      "Xoay trái tại con trái, sau đó xoay phải tại nút mất cân bằng",
+      "Xoay phải tại con phải, sau đó xoay trái tại nút mất cân bằng"
+    ],
+    "answer": 2,
+    "explanation": "Trường hợp mất cân bằng kép LR đòi hỏi xoay trái ở nút con trái trước (biến về dạng LL), rồi xoay phải ở nút mất cân bằng."
+  },
+  {
+    "id": "dsa_c4_19",
+    "question": "Khi duyệt cây nhị phân theo mức (**Level-order traversal** — từ trên xuống dưới, từ trái sang phải), ta sử dụng cấu trúc dữ liệu hỗ trợ nào?",
+    "image": null,
+    "code": null,
+    "options": ["Ngăn xếp (Stack)", "Hàng đợi (Queue)", "Bảng băm (Hash Table)", "Đống (Heap)"],
+    "answer": 1,
+    "explanation": "Duyệt theo mức (tương tự BFS) dùng Hàng đợi (Queue) để thăm hết các nút ở mức hiện tại rồi mới sang mức tiếp theo."
+  },
+  {
+    "id": "dsa_c4_20",
+    "question": "Với cây nhị phân gồm 3 nút: gốc `A`, con trái `B`, con phải `C`. Kết quả duyệt theo 3 thứ tự `Pre-order`, `In-order`, `Post-order` lần lượt là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "`ABC` — `BAC` — `BCA`",
+      "`BAC` — `ABC` — `BCA`",
+      "`ABC` — `BCA` — `BAC`",
+      "`BCA` — `BAC` — `ABC`"
+    ],
+    "answer": 0,
+    "explanation": "Pre-order (Gốc-Trái-Phải): `ABC`. In-order (Trái-Gốc-Phải): `BAC`. Post-order (Trái-Phải-Gốc): `BCA`."
+  }
+]

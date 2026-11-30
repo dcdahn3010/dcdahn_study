@@ -1,20 +1,267 @@
 [
   {
     "id": "dsa_c1_01",
-    "question": "Độ phức tạp thời gian của đoạn code C++ sau là bao nhiêu?",
+    "question": "Cho biết độ phức tạp thời gian của đoạn code sau:",
     "image": null,
-    "code": "for (int i = 1; i < n; i *= 2) {\n    cout << i << endl;\n}",
-    "options": ["$O(1)$", "$O(\\log n)$", "$O(n)$", "$O(n \\log n)$"],
-    "answer": 1,
-    "explanation": "Biến $i$ tăng gấp đôi sau mỗi vòng lặp ($1, 2, 4, 8, ...$), nên số lần lặp xấp xỉ $\\log_2(n)$."
+    "code": "for (int i = 1; i < N; i *= 2) {\n    // thao tác O(1)\n}",
+    "options": ["$O(\\log N)$", "$O(N\\log N)$", "$O(N)$", "$O(N^2)$"],
+    "answer": 0,
+    "explanation": "Biến $i$ tăng theo cấp số nhân ($1, 2, 4, 8, \\dots, 2^k < N$), nên số lần lặp là $k \\approx \\log_2 N$. Độ phức tạp là $O(\\log N)$."
   },
   {
     "id": "dsa_c1_02",
-    "question": "Cấu trúc dữ liệu nào hoạt động theo nguyên tắc LIFO (Vào sau ra trước)?",
+    "question": "Cho biết độ phức tạp thời gian của đoạn code sau:",
+    "image": null,
+    "code": "while (--N) {\n    // thao tác O(1)\n}",
+    "options": ["$O(N)$", "$O(N^2)$", "$O(\\log N)$", "$O(N\\log N)$"],
+    "answer": 0,
+    "explanation": "Vòng lặp giảm $N$ đi 1 đơn vị sau mỗi bước cho đến khi $N = 0$, thực hiện $N - 1$ lần lặp nên độ phức tạp là $O(N)$."
+  },
+  {
+    "id": "dsa_c1_03",
+    "question": "Cho biết độ phức tạp thời gian của đoạn code sau:",
+    "image": null,
+    "code": "for (int i = 1; i < N - 1; i++) {\n    for (int j = i + 1; j < N; j++) {\n        // thao tác O(1)\n    }\n}",
+    "options": ["$O(N\\log N)$", "$O(\\log N)$", "$O(N^2)$", "$O(N)$"],
+    "answer": 2,
+    "explanation": "Tổng số lần lặp của hai vòng for lồng nhau xấp xỉ $\\frac{N(N-1)}{2}$, nên độ phức tạp là $O(N^2)$."
+  },
+  {
+    "id": "dsa_c1_04",
+    "question": "Độ phức tạp thời gian của đoạn mã sau là gì?",
+    "image": null,
+    "code": "int i, j;\nfor (i = 1; i <= n; i++) {\n    j = i;\n    while (j > 1) j = j / 2;\n}",
+    "options": ["$O(n)$", "$O(n \\log n)$", "$O(\\log n)$", "$O(n^2)$"],
+    "answer": 1,
+    "explanation": "Vòng lặp ngoài chạy $n$ lần. Với mỗi giá trị $i$, vòng lặp `while` chia đôi $j$ mất $O(\\log i)$ bước. Tổng cộng $\\sum_{i=1}^n \\log i = \\log(n!) = O(n \\log n)$."
+  },
+  {
+    "id": "dsa_c1_05",
+    "question": "Cho quan hệ truy hồi $T(n) = 2T(n-1) + 1$. Độ phức tạp thời gian của thuật toán tương ứng là:",
     "image": null,
     "code": null,
-    "options": ["Queue (Hàng đợi)", "Stack (Ngăn xếp)", "Linked List", "Binary Tree"],
+    "options": ["$O(2^n)$", "$O(n^2)$", "$O(n)$", "$O(n\\log n)$"],
+    "answer": 0,
+    "explanation": "Khai triển truy hồi: $T(n) = 2(2T(n-2)+1)+1 = \\dots = 2^n - 1 = O(2^n)$."
+  },
+  {
+    "id": "dsa_c1_06",
+    "question": "Xác định độ phức tạp $O$-lớn của hàm sau: $f(n) = 5n^2 + \\log(n) + 32n$.",
+    "image": null,
+    "code": null,
+    "options": ["$O(n)$", "$O(n\\log n)$", "$O(n^2)$", "$O(5n^2)$"],
+    "answer": 2,
+    "explanation": "Khi $n \\to \\infty$, số hạng bậc cao nhất là $5n^2$ chi phối tốc độ tăng. Bỏ hằng số nhân 5 ta được $O(n^2)$."
+  },
+  {
+    "id": "dsa_c1_07",
+    "question": "Đâu là phát biểu ĐÚNG NHẤT về khái niệm mảng (Array)?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Độ phức tạp khi truy cập phần tử theo chỉ số bất kỳ là $O(1)$.",
+      "Các phần tử có thể nằm rải rác, không liên tiếp trong bộ nhớ.",
+      "Độ phức tạp khi thêm phần tử vào đầu mảng luôn là $O(1)$.",
+      "Mảng tĩnh luôn tự động co giãn kích thước."
+    ],
+    "answer": 0,
+    "explanation": "Mảng lưu các phần tử liên tiếp trong bộ nhớ nên tính được ngay địa chỉ của phần tử thứ $i$ trong thời gian hằng số $O(1)$."
+  },
+  {
+    "id": "dsa_c1_08",
+    "question": "Cho mảng các số nguyên `arr`. Phần tử thứ `i` của mảng được truy cập theo cách nào sau đây?",
+    "image": null,
+    "code": null,
+    "options": ["`*arr + i`", "`arr + i`", "`*(arr + i)`", "Tất cả các cách trên"],
+    "answer": 2,
+    "explanation": "`arr + i` là địa chỉ của phần tử thứ `i`, nên lấy giá trị tại địa chỉ đó là `*(arr + i)` (tương đương `arr[i]`)."
+  },
+  {
+    "id": "dsa_c1_09",
+    "question": "Cho mảng `short arr[] = {5, 3, 6, 4, 0, 8, 1, 2, 9};`. Biết kiểu `short` chiếm 2 byte và mảng được cấp phát tại địa chỉ `1000`. Địa chỉ của `arr[6]` là:",
+    "image": null,
+    "code": null,
+    "options": ["1006", "1012", "1014", "1024"],
     "answer": 1,
-    "explanation": "Stack (Ngăn xếp) hoạt động theo cơ chế Last-In, First-Out (LIFO)."
+    "explanation": "Công thức địa chỉ mảng 1 chiều: $\\text{Addr}(arr[i]) = \\text{Base} + i \\times \\text{size} = 1000 + 6 \\times 2 = 1012$."
+  },
+  {
+    "id": "dsa_c1_10",
+    "question": "Cho mảng hai chiều `short mark[20][5]` bắt đầu tại địa chỉ `1000` (kiểu `short` chiếm 2 byte). Giả sử mảng lưu ưu tiên theo hàng (row-major), địa chỉ của phần tử `mark[18][4]` là:",
+    "image": null,
+    "code": null,
+    "options": ["1184", "1188", "1094", "1190"],
+    "answer": 1,
+    "explanation": "Số phần tử đứng trước `mark[18][4]` là $18 \\times 5 + 4 = 94$. Địa chỉ là $1000 + 94 \\times 2 = 1188$."
+  },
+  {
+    "id": "dsa_c1_11",
+    "question": "Cho khai báo `char str[] = \"CTDLGT\";`. Kích thước cấp phát cho mảng này là bao nhiêu byte?",
+    "image": null,
+    "code": null,
+    "options": ["5", "6", "7", "4"],
+    "answer": 2,
+    "explanation": "Chuỗi `\"CTDLGT\"` có 6 ký tự cộng thêm 1 ký tự kết thúc chuỗi `'\\0'` ở cuối, tổng cộng là 7 byte."
+  },
+  {
+    "id": "dsa_c1_12",
+    "question": "Cho khai báo `char str[] = \"Algorithm\";`. Kích thước cấp phát cho mảng này là bao nhiêu byte?",
+    "image": null,
+    "code": null,
+    "options": ["10", "9", "11", "12"],
+    "answer": 0,
+    "explanation": "Chuỗi `\"Algorithm\"` gồm 9 ký tự cộng thêm 1 byte cho ký tự kết thúc `'\\0'`, tổng cộng là 10 byte."
+  },
+  {
+    "id": "dsa_c1_13",
+    "question": "Cho hàm đệ quy sau. Hãy tính giá trị `Fn(8)`:",
+    "image": null,
+    "code": "int Fn(int t) {\n    return t < 3 ? 1 : Fn(t - 1) + Fn(t - 2);\n}",
+    "options": ["13", "34", "55", "21"],
+    "answer": 3,
+    "explanation": "Đây là dãy Fibonacci với $F(1)=1, F(2)=1$: $1, 1, 2, 3, 5, 8, 13, 21$. Vậy $Fn(8) = 21$."
+  },
+  {
+    "id": "dsa_c1_14",
+    "question": "Cho hàm đệ quy sau. Hãy xác định giá trị `f(5)`:",
+    "image": null,
+    "code": "int f(int n) {\n    if (n <= 1) return 1;\n    if (n % 2 != 0) return f(n - 2) + 2;\n    return f(n - 3) + 3;\n}",
+    "options": ["5", "4", "6", "7"],
+    "answer": 0,
+    "explanation": "$n=5$ (lẻ) $\\Rightarrow f(5) = f(3) + 2$. $n=3$ (lẻ) $\\Rightarrow f(3) = f(1) + 2 = 1 + 2 = 3$. Vậy $f(5) = 3 + 2 = 5$."
+  },
+  {
+    "id": "dsa_c1_15",
+    "question": "Hàm `s(a, n)` dưới đây trả về kết quả gì?",
+    "image": null,
+    "code": "int s(int a[], int n) {\n    if (n == 0) return 0;\n    if (a[n - 1] < 0) return s(a, n - 1);\n    return 1 + s(a, n - 1);\n}",
+    "options": [
+      "Tổng các phần tử không âm trong `a[0..n-1]`",
+      "Số lượng phần tử không âm trong `a[0..n-1]`",
+      "Số lượng phần tử âm trong `a[0..n-1]`",
+      "Chỉ số phần tử không âm cuối cùng"
+    ],
+    "answer": 1,
+    "explanation": "Mỗi khi gặp phần tử `a[n-1] >= 0`, hàm cộng thêm `1` vào kết quả đệ quy; nếu âm thì bỏ qua. Do đó hàm đếm số lượng phần tử không âm."
+  },
+  {
+    "id": "dsa_c1_16",
+    "question": "Trong thiết kế thuật toán đệ quy, “trường hợp cơ sở” (base case) có vai trò gì?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Là bước để giảm độ phức tạp từ $O(n)$ về $O(1)$.",
+      "Chỉ cần khi $n$ là số chẵn.",
+      "Bảo đảm tiến trình dừng, tránh gọi đệ quy vô hạn.",
+      "Luôn làm cho thuật toán nhanh hơn dạng lặp."
+    ],
+    "answer": 2,
+    "explanation": "Trường hợp cơ sở là điều kiện dừng để hàm không tự gọi lại chính nó mãi mãi gây tràn bộ nhớ ngăn xếp (Stack Overflow)."
+  },
+  {
+    "id": "dsa_c1_17",
+    "question": "Hàm `f` dưới đây thực hiện nhiệm vụ nào?",
+    "image": null,
+    "code": "int f(int a[], int n) {\n    for (int i = 1; i < n; i++)\n        if (a[i] < a[i - 1]) return 0;\n    return 1;\n}",
+    "options": [
+      "Sắp xếp mảng tăng dần.",
+      "Kiểm tra mảng được sắp xếp không giảm (non-decreasing).",
+      "Kiểm tra mảng có phần tử trùng nhau.",
+      "Kiểm tra mảng là hoán vị của `1..n`."
+    ],
+    "answer": 1,
+    "explanation": "Nếu tồn tại bất kỳ phần tử nào nhỏ hơn phần tử đứng ngay trước nó (`a[i] < a[i-1]`) thì trả về 0; ngược lại trả về 1 (tức mảng không giảm)."
+  },
+  {
+    "id": "dsa_c1_18",
+    "question": "Xét thuật toán tìm phần tử lớn nhất dưới đây. Phát biểu nào đúng nhất tại thời điểm BẮT ĐẦU vòng lặp với chỉ số `i`?",
+    "image": null,
+    "code": "int mx = a[0];\nfor (int i = 1; i < n; i++)\n    if (a[i] > mx) mx = a[i];",
+    "options": [
+      "`mx` là phần tử lớn nhất của đoạn `a[0..i-1]`",
+      "`mx` là phần tử lớn nhất của đoạn `a[i..n-1]`",
+      "`mx` luôn bằng `a[i-1]`",
+      "`mx` là phần tử lớn nhất của toàn bộ `a[0..n-1]`"
+    ],
+    "answer": 0,
+    "explanation": "Đây là tính bất biến vòng lặp (loop invariant): trước khi xét `a[i]`, biến `mx` đã lưu giá trị lớn nhất trong tất cả các phần tử đã duyệt từ `0` đến `i - 1`."
+  },
+  {
+    "id": "dsa_c1_19",
+    "question": "Phương pháp nào sau đây có thể chứng minh chặt chẽ tính đúng đắn của một giải thuật?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Chuẩn bị hai bộ đầu vào, chạy chương trình nếu không lỗi thì giải thuật đúng.",
+      "Đo thời gian thực hiện trên một tập dữ liệu cho trước.",
+      "Cho chương trình chạy và xem nó có dừng sau một khoảng thời gian hay không.",
+      "Chứng minh bằng quy nạp toán học (hoặc bất biến vòng lặp)."
+    ],
+    "answer": 3,
+    "explanation": "Chạy thử trên vài bộ test chỉ giúp phát hiện lỗi chứ không chứng minh được tính đúng đắn cho mọi đầu vào; cần dùng quy nạp toán học."
+  },
+  {
+    "id": "dsa_c1_20",
+    "question": "Cho quan hệ truy hồi của thuật toán Merge Sort: $T(n) = 2T(n/2) + O(n)$. Độ phức tạp thời gian của thuật toán là:",
+    "image": null,
+    "code": null,
+    "options": ["$O(n)$", "$O(n \\log n)$", "$O(n^2)$", "$O(\\log n)$"],
+    "answer": 1,
+    "explanation": "Theo Định lý Thợ (Master Theorem) với $a = 2, b = 2, f(n) = O(n) = O(n^{\\log_2 2})$, ta rơi vào trường hợp 2 nên $T(n) = O(n \\log n)$."
+  },
+  {
+    "id": "dsa_c1_21",
+    "question": "Cho quan hệ truy hồi của thuật toán Tìm kiếm nhị phân: $T(n) = T(n/2) + O(1)$. Độ phức tạp thời gian là:",
+    "image": null,
+    "code": null,
+    "options": ["$O(1)$", "$O(\\log n)$", "$O(n)$", "$O(n \\log n)$"],
+    "answer": 1,
+    "explanation": "Mỗi bước kích thước bài toán giảm đi một nửa với chi phí chia/kết hợp là $O(1)$, nên $T(n) = O(\\log n)$."
+  },
+  {
+    "id": "dsa_c1_22",
+    "question": "Độ phức tạp KHÔNG GIAN (bộ nhớ phụ trên Call Stack) của hàm tính giai thừa đệ quy `fact(n) = n * fact(n-1)` là:",
+    "image": null,
+    "code": null,
+    "options": ["$O(1)$", "$O(\\log n)$", "$O(n)$", "$O(n^2)$"],
+    "answer": 2,
+    "explanation": "Hàm gọi đệ quy lồng nhau sâu tối đa $n$ mức trước khi chạm điều kiện dừng, nên chiếm $O(n)$ không gian trên ngăn xếp gọi hàm."
+  },
+  {
+    "id": "dsa_c1_23",
+    "question": "Thứ tự tăng dần ĐÚNG của các hàm độ phức tạp thời gian khi $n \\to \\infty$ là:",
+    "image": null,
+    "code": null,
+    "options": [
+      "$O(1) < O(\\log n) < O(n) < O(n\\log n) < O(n^2) < O(2^n)$",
+      "$O(1) < O(n) < O(\\log n) < O(n\\log n) < O(n^2) < O(2^n)$",
+      "$O(1) < O(\\log n) < O(n\\log n) < O(n) < O(n^2) < O(2^n)$",
+      "$O(1) < O(\\log n) < O(n) < O(n^2) < O(n\\log n) < O(2^n)$"
+    ],
+    "answer": 0,
+    "explanation": "Hằng số < Logarit < Tuyến tính < Tuyến tính-Logarit < Bậc hai < Hàm mũ."
+  },
+  {
+    "id": "dsa_c1_24",
+    "question": "Trong mảng tĩnh có $n$ phần tử, độ phức tạp thời gian trung bình để CHÈN một phần tử mới vào ĐẦU mảng (vị trí `0`) là:",
+    "image": null,
+    "code": null,
+    "options": ["$O(1)$", "$O(\\log n)$", "$O(n)$", "$O(n^2)$"],
+    "answer": 2,
+    "explanation": "Để chèn vào vị trí 0, toàn bộ $n$ phần tử hiện có phải dịch sang phải 1 vị trí, tốn thời gian $O(n)$."
+  },
+  {
+    "id": "dsa_c1_25",
+    "question": "Điều gì xảy ra nếu một hàm đệ quy KHÔNG có trường hợp cơ sở (hoặc gọi đệ quy không tiến về trường hợp cơ sở)?",
+    "image": null,
+    "code": null,
+    "options": [
+      "Chương trình tự động trả về 0.",
+      "Gây lỗi tràn ngăn xếp (Stack Overflow) khi chạy.",
+      "Trình biên dịch tự động chuyển sang vòng lặp `for`.",
+      "Độ phức tạp giảm xuống $O(1)$."
+    ],
+    "answer": 1,
+    "explanation": "Mỗi lần gọi hàm sẽ cấp phát thêm một stack frame mới trên bộ nhớ Stack; gọi vô hạn sẽ làm cạn bộ nhớ và gây lỗi Stack Overflow."
   }
 ]
