@@ -16,7 +16,11 @@
     "name": "Cấu trúc dữ liệu & Giải thuật",
     "description": "O(n), Stack, Queue, Linked List, Recursion, Sort, Searching, Tree, Graph",
     "chapters": [
-      { "id": "c1", "title": "O(n)", "file": "data/dsa/chuong-1.json" }
-    ]
+        { "id": "dsa_c1", "title": "Chương 1: O(n), Array & Recursion", "file": "data/dsa/chuong-1.json" },
+        { "id": "dsa_c2", "title": "Chương 2: Linked List, Stack & Queue", "file": "data/dsa/chuong-2.json" },
+        { "id": "dsa_c3", "title": "Chương 3: Sort & Search", "file": "data/dsa/chuong-3.json" },
+        { "id": "dsa_c4", "title": "Chương 4: Tree, BST & AVL", "file": "data/dsa/chuong-4.json" },
+        { "id": "dsa_c5", "title": "Chương 5: Graph", "file": "data/dsa/chuong-5.json" }
+      ]
   }
 ]
