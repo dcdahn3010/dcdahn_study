@@ -499,7 +499,12 @@ function bindEvents() {
     initQuiz(wrongOnly, 'Làm lại các câu sai');
   });
  }
-  function formatText(str) {
+ function formatText(str) {
   if (!str) return '';
-  return str.replace(/`([^`]+)`/g, '<code style="background:#1e293b;padding:2px 6px;border-radius:4px;color:#38bdf8;font-family:monospace">$1</code>');
+  return str
+    .replace(/`([^`]+)`/g, (_, code) => {
+      const safe = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return `<code style="background:#1e293b;padding:2px 6px;border-radius:4px;color:#38bdf8;font-family:monospace">${safe}</code>`;
+    })
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 }
