@@ -101,9 +101,9 @@
   },
   {
     "id": "dsa_c2_11",
-    "question": "Cho đoạn code dùng Stack để chuyển số nguyên `x = 133` sang chuỗi nhị phân 8 bit (`N = 8`). Giá trị của mảng `output` là:",
+    "question": "Cho biết các giá trị của `output` sau khi thực hiện đoạn chương trình sau:",
     "image": null,
-    "code": "for (int i = 0; i < 8; i++) {\n    push(x % 2);\n    x /= 2;\n}\nwhile (top >= 0) {\n    output[len++] = pop() + '0';\n}",
+    "code": "int N = 8;\nint x = 133;\nchar* output = new char[N];\nint len = 0;\n\n// stack\nint S[10];\nint top = -1;\nvoid push(int i) { S[++top] = i; }\nint pop() { return S[top--]; }\n\nint main() {\n    for (int i = 0; i < N; i++) {\n        push(x % 2);\n        x /= 2;\n    }\n    while (top >= 0) {\n        output[len++] = pop() | 0x30;\n    }\n    // Kết quả: Điền các giá trị của output\n}",
     "options": [
       "`1,0,0,0,0,1,0,1`",
       "`1,0,1,0,0,0,0,1`",
@@ -111,13 +111,13 @@
       "`0,1,1,1,1,0,1,0`"
     ],
     "answer": 0,
-    "explanation": "Chia liên tiếp 133 cho 2 lấy dư rồi đảo ngược qua Stack chính là biểu diễn nhị phân 8 bit: $133 = 128 + 4 + 1 = (10000101)_2$."
+    "explanation": "Chia liên tiếp 133 cho 2 lấy dư đưa vào Stack rồi lấy ngược ra (phép `| 0x30` chuyển số `0, 1` sang ký tự `'0', '1'`) chính là biểu diễn nhị phân 8 bit: $133 = 128 + 4 + 1 = (10000101)_2$."
   },
   {
     "id": "dsa_c2_12",
-    "question": "Với thuật toán đổi nhị phân 8 bit bằng Stack ở trên, nếu đầu vào là `x = 140` thì `output` là:",
+    "question": "Cho biết các giá trị của `output` sau khi thực hiện đoạn chương trình sau:",
     "image": null,
-    "code": null,
+    "code": "int N = 8;\nint x = 140;\nchar* output = new char[N];\nint len = 0;\n\n// stack\nint S[10];\nint top = -1;\nvoid push(int i) { S[++top] = i; }\nint pop() { return S[top--]; }\n\nint main() {\n    for (int i = 0; i < N; i++) {\n        push(x % 2);\n        x /= 2;\n    }\n    while (top >= 0) {\n        output[len++] = pop() | 0x30;\n    }\n    // Kết quả: Điền các giá trị của output\n}",
     "options": [
       "`1,0,0,0,1,1,0,0`",
       "`1,0,0,1,0,1,1,0`",
@@ -125,13 +125,13 @@
       "`1,1,0,1,1,1,1,0`"
     ],
     "answer": 0,
-    "explanation": "$140 = 128 + 8 + 4 = 2^7 + 2^3 + 2^2 = (10001100)_2$."
+    "explanation": "Đoạn chương trình chuyển `x = 140` sang chuỗi nhị phân 8 bit bằng Stack: $140 = 128 + 8 + 4 = 2^7 + 2^3 + 2^2 = (10001100)_2$."
   },
   {
     "id": "dsa_c2_13",
-    "question": "Cho mảng `A[] = {44, 55, 66, 22, 33, 11}`. Chương trình duyệt lần lượt từng phần tử: nếu là **số chẵn** thì chèn vào **cuối** DSLK, nếu là **số lẻ** thì chèn vào **đầu** DSLK. Kết quả duyệt từ `head` đến `tail` là:",
+    "question": "Cho biết các giá trị của `output` sau khi thực hiện đoạn chương trình sau:",
     "image": null,
-    "code": "if (A[i] % 2 == 0) { /* chèn vào tail */ }\nelse { /* chèn vào head */ }",
+    "code": "int N = 6;\nint A[] = { 44, 55, 66, 22, 33, 11 };\nstruct Node {\n    int info;\n    Node* next;\n};\nint* output = new int[N];\nint len = 0;\nvoid visit(Node* node) { output[len++] = node->info; }\nNode* head = NULL;\nNode* tail = NULL;\n\nint main() {\n    Node* node;\n    for (int i = 0; i < N; i++) {\n        node = new Node(); node->info = A[i];\n        if (A[i] % 2 == 0) { // số chẵn\n            node->next = NULL;\n            if (tail == NULL) {\n                head = tail = node;\n            }\n            else {\n                tail->next = node;\n                tail = node;\n            }\n        }\n        else { // số lẻ\n            node->next = head;\n            if (head == NULL) tail = node;\n            head = node;\n        }\n    }\n    node = head;\n    while (node != NULL) { visit(node); node = node->next; }\n    // Điền các giá trị của output\n}",
     "options": [
       "`11, 33, 55, 44, 66, 22`",
       "`55, 33, 11, 44, 66, 22`",
@@ -139,13 +139,13 @@
       "`44, 66, 22, 55, 33, 11`"
     ],
     "answer": 0,
-    "explanation": "Các số lẻ chèn đầu theo thứ tự `55` $\\to$ `33` $\\to$ `11` nên bị đảo ngược thành `11, 33, 55`. Các số chẵn chèn cuối giữ nguyên thứ tự `44, 66, 22`. Ghép lại: `11, 33, 55, 44, 66, 22`."
+    "explanation": "Nhánh số chẵn chèn vào cuối (`tail`), nhánh số lẻ chèn vào đầu (`head`). Các số lẻ vào lần lượt `55, 33, 11` nên bị đảo thành `11, 33, 55`; các số chẵn giữ nguyên thứ tự `44, 66, 22`. Ghép lại: `11, 33, 55, 44, 66, 22`."
   },
   {
     "id": "dsa_c2_14",
-    "question": "Tương tự quy tắc trên (chẵn chèn cuối, lẻ chèn đầu), với mảng `A[] = {44, 33, 66, 11, 55, 22}`, kết quả `output` là:",
+    "question": "Cho biết các giá trị của `output` sau khi thực hiện đoạn chương trình sau:",
     "image": null,
-    "code": null,
+    "code": "int N = 6;\nint A[] = { 44, 33, 66, 11, 55, 22 };\nstruct Node {\n    int info;\n    Node* next;\n};\nint* output = new int[N];\nint len = 0;\nvoid visit(Node* node) { output[len++] = node->info; }\nNode* head = NULL;\nNode* tail = NULL;\n\nint main() {\n    Node* node;\n    for (int i = 0; i < N; i++) {\n        node = new Node(); node->info = A[i];\n        if (A[i] % 2 == 0) { // số chẵn\n            node->next = NULL;\n            if (tail == NULL) {\n                head = tail = node;\n            }\n            else {\n                tail->next = node;\n                tail = node;\n            }\n        }\n        else { // số lẻ\n            node->next = head;\n            if (head == NULL) tail = node;\n            head = node;\n        }\n    }\n    node = head;\n    while (node != NULL) { visit(node); node = node->next; }\n    // Điền các giá trị của output\n}",
     "options": [
       "`55, 11, 33, 44, 66, 22`",
       "`33, 11, 55, 44, 66, 22`",
@@ -153,7 +153,7 @@
       "`22, 66, 44, 55, 11, 33`"
     ],
     "answer": 0,
-    "explanation": "Số lẻ vào lần lượt `33, 11, 55` $\\Rightarrow$ nằm ở đầu theo thứ tự ngược `55, 11, 33`. Số chẵn vào lần lượt `44, 66, 22` $\\Rightarrow$ nằm ở cuối `44, 66, 22`."
+    "explanation": "Số lẻ chèn vào đầu (`head`) lần lượt `33, 11, 55` $\\Rightarrow$ nằm ở đầu theo thứ tự ngược `55, 11, 33`. Số chẵn chèn vào cuối (`tail`) lần lượt `44, 66, 22` $\\Rightarrow$ kết quả `55, 11, 33, 44, 66, 22`."
   },
   {
     "id": "dsa_c2_15",

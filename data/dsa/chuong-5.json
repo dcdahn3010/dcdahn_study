@@ -70,8 +70,8 @@
   },
   {
     "id": "dsa_c5_07",
-    "question": "Với cùng đồ thị có hướng ở hình vẽ trên, thứ tự các nút khi duyệt theo chiều sâu (**DFS**) bắt đầu từ nút `A`, ưu tiên thứ tự bảng chữ cái là:",
-    "image": null,
+    "question": "Cho đồ thị dưới đây. Cho biết thứ tự các nút khi duyệt đồ thị theo chiều sâu (**DFS**), bắt đầu từ nút `A`, ưu tiên theo thứ tự bảng chữ cái:",
+    "image": "<svg viewBox='0 0 300 205' width='290' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arr2' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#0f172a'/></marker></defs><g stroke='#0f172a' stroke-width='1.6' fill='none' marker-end='url(#arr2)'><line x1='58' y1='42' x2='135' y2='42'/><path d='M 55 32 Q 150 5 245 32'/><line x1='55' y1='50' x2='138' y2='95'/><line x1='161' y1='50' x2='244' y2='95'/><line x1='137' y1='102' x2='60' y2='102'/><line x1='45' y1='115' x2='45' y2='148'/><line x1='58' y1='162' x2='135' y2='162'/><line x1='244' y1='110' x2='162' y2='155'/><path d='M 262 52 Q 288 188 60 170'/></g><g font-size='11' font-weight='bold' text-anchor='middle' fill='#0f172a'><circle cx='45' cy='42' r='13' fill='#dbeafe' stroke='#2563eb' stroke-width='1.8'/><text x='45' y='46'>A</text><circle cx='150' cy='42' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='150' y='46'>B</text><circle cx='255' cy='42' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='255' y='46'>C</text><circle cx='45' cy='102' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='45' y='106'>D</text><circle cx='150' cy='102' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='150' y='106'>E</text><circle cx='255' cy='102' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='255' y='106'>F</text><circle cx='45' cy='162' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='45' y='166'>G</text><circle cx='150' cy='162' r='13' fill='#fff' stroke='#0f172a' stroke-width='1.8'/><text x='150' y='166'>H</text></g></svg>",
     "code": null,
     "options": [
       "`A, B, C, E, F, G, D, H`",
@@ -98,12 +98,12 @@
   },
   {
     "id": "dsa_c5_09",
-    "question": "Cho biết kết quả in ra màn hình khi chạy đoạn chương trình duyệt đồ thị sau:",
+    "question": "Cho biết kết quả hiện màn hình:",
     "image": null,
-    "code": "int adj[5][5] = {\n    {0,1,0,0,0}, {0,0,1,0,0}, {0,0,0,1,0},\n    {1,0,0,0,0}, {0,0,1,0,0}\n};\nint visited[5] = {0}, count = 0;\nvoid f(int u) {\n    visited[u] = 1; count++;\n    for (int v = 0; v < 5; v++)\n        if (adj[u][v] && !visited[v]) f(v);\n}\nint main() { f(0); cout << count; }",
+    "code": "#include <stdio.h>\nusing namespace std;\nint adj[5][5] = {\n    {0,1,0,0,0}, {0,0,1,0,0}, {0,0,0,1,0},\n    {1,0,0,0,0}, {0,0,1,0,0}\n};\nint visited[5] = {0,0,0,0,0};\nint count = 0;\nvoid f(int u) {\n    visited[u] = 1; count++;\n    for (int v = 0; v < 5; v++) {\n        if (adj[u][v] && !visited[v]) f(v);\n    }\n}\nint main() { f(0); printf(\"%d\", count); return 0; }",
     "options": ["4", "5", "3", "6"],
     "answer": 0,
-    "explanation": "Các cạnh có hướng là $0\\to 1\\to 2\\to 3\\to 0$ và $4\\to 2$. Bắt đầu từ đỉnh `0` chỉ đi tới được 4 đỉnh `{0, 1, 2, 3}`, không đi tới được đỉnh `4`, nên `count = 4`."
+    "explanation": "Hàm `f` là duyệt DFS trên đồ thị có hướng lưu bằng ma trận kề `adj` (các cạnh $0\\to 1\\to 2\\to 3\\to 0$ và $4\\to 2$). Bắt đầu từ đỉnh `0` chỉ đi tới được 4 đỉnh `{0, 1, 2, 3}`, không đi tới được đỉnh `4`, nên `count = 4`."
   },
   {
     "id": "dsa_c5_10",

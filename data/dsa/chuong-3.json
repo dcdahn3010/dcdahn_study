@@ -52,21 +52,21 @@
   },
   {
     "id": "dsa_c3_05",
-    "question": "Biến `middle` được tính bao nhiêu lần khi gọi `Search()` với `x = 66`?",
+    "question": "Biến `middle` được tính bao nhiêu lần khi gọi `Search()`?",
     "image": null,
-    "code": "int A[] = {11, 22, 33, 44, 55, 66, 77, 88, 99};\nint x = 66;\nint Search() {\n    int first = 0, last = 8;\n    while (last >= first) {\n        int middle = (first + last) / 2;\n        int comp = A[middle] - x;\n        if (comp == 0) return middle;\n        if (comp < 0) first = middle + 1;\n        else last = middle - 1;\n    }\n    return -1;\n}",
+    "code": "int A[] = { 11, 22, 33, 44, 55, 66, 77, 88, 99 };\nint x = 66;\nint Search() {\n    int first = 0, last = 8;\n    while (last >= first) {\n        int middle = (first + last) / 2;\n        int comp = A[middle] - x;\n        if (comp == 0) return middle;\n        if (comp < 0) {\n            first = middle + 1;\n        } else {\n            last = middle - 1;\n        }\n    }\n    return -1;\n}",
     "options": ["3", "2", "4", "1"],
     "answer": 0,
-    "explanation": "Lần 1: `mid = (0+8)/2 = 4` (`55 < 66` $\\to$ `first=5`). Lần 2: `mid = (5+8)/2 = 6` (`77 > 66` $\\to$ `last=5`). Lần 3: `mid = 5` (`66 == 66`, dừng). Tổng cộng 3 lần."
+    "explanation": "Đây là tìm kiếm nhị phân với `x = 66`. Lần 1: `mid = (0+8)/2 = 4` (`55 < 66` $\\to$ `first=5`). Lần 2: `mid = (5+8)/2 = 6` (`77 > 66` $\\to$ `last=5`). Lần 3: `mid = 5` (`66 == 66`, dừng). Tổng cộng 3 lần."
   },
   {
     "id": "dsa_c3_06",
-    "question": "Với cùng đoạn code tìm kiếm nhị phân trên mảng `A[] = {11, 22, 33, 44, 55, 66, 77, 88, 99}`, nếu tìm `x = 22` thì biến `middle` được tính bao nhiêu lần?",
+    "question": "Biến `middle` được tính bao nhiêu lần khi gọi `Search()`?",
     "image": null,
-    "code": null,
+    "code": "int A[] = { 11, 22, 33, 44, 55, 66, 77, 88, 99 };\nint x = 22;\nint Search() {\n    int first = 0, last = 8;\n    while (last >= first) {\n        int middle = (first + last) / 2;\n        int comp = A[middle] - x;\n        if (comp == 0) return middle;\n        (comp < 0) ? first = middle + 1 : last = middle - 1;\n    }\n    return -1;\n}",
     "options": ["3", "4", "1", "2"],
     "answer": 3,
-    "explanation": "Lần 1: `mid = (0+8)/2 = 4` (`55 > 22` $\\to$ `last=3`). Lần 2: `mid = (0+3)/2 = 1` (`22 == 22`, dừng). Tổng cộng 2 lần."
+    "explanation": "Đây là tìm kiếm nhị phân với `x = 22`. Lần 1: `mid = (0+8)/2 = 4` (`55 > 22` $\\to$ `last=3`). Lần 2: `mid = (0+3)/2 = 1` (`22 == 22`, dừng). Tổng cộng 2 lần."
   },
   {
     "id": "dsa_c3_07",
@@ -158,9 +158,9 @@
   },
   {
     "id": "dsa_c3_14",
-    "question": "Cho mảng `A[] = {44, 77, 66, 11, 88, 55, 33, 22}`. Sau khi thực hiện `step = 1` vòng lặp Bubble Sort (quét từ phải sang trái đẩy phần tử nhỏ về đầu), mảng `A` là:",
+    "question": "Cho biết các giá trị của `output` sau khi thực hiện đoạn chương trình sau:",
     "image": null,
-    "code": "for (int k = N - 1; k > 0; k--) {\n    if (A[k] < A[k - 1]) swap(A[k], A[k - 1]);\n}",
+    "code": "int N = 8;\nint A[] = { 44, 77, 66, 11, 88, 55, 33, 22 };\nint step = 1;\nint* output = A;\n\nint main() {\n    for (int i = 0; i < step; i++) {\n        bool c = false;\n        for (int k = N - 1; k > i; k--) {\n            if (A[k] < A[k - 1]) {\n                c = true;\n                swap(A[k], A[k - 1]);\n            }\n        }\n        if (c == false) break;\n    }\n    // Kết quả: Điền các giá trị của output\n}",
     "options": [
       "`11, 44, 77, 66, 22, 88, 55, 33`",
       "`11, 22, 44, 77, 66, 88, 55, 33`",
@@ -168,7 +168,7 @@
       "`11, 44, 66, 77, 22, 33, 55, 88`"
     ],
     "answer": 0,
-    "explanation": "Quét từ phải: `22` nổi lên gặp `11` thì dừng (vị trí `22, 88, 55, 33`), sau đó `11` tiếp tục nổi lên vị trí đầu tiên $\\to$ `11, 44, 77, 66, 22, 88, 55, 33`."
+    "explanation": "Đoạn chương trình thực hiện `step = 1` vòng Bubble Sort quét từ phải sang trái (đẩy phần tử nhỏ về đầu). `22` nổi lên gặp `11` thì dừng (thành `22, 88, 55, 33`), sau đó `11` tiếp tục nổi lên vị trí đầu tiên $\\to$ `11, 44, 77, 66, 22, 88, 55, 33`."
   },
   {
     "id": "dsa_c3_15",
@@ -186,9 +186,9 @@
   },
   {
     "id": "dsa_c3_16",
-    "question": "Chạy đoạn code phân đoạn (Partition) dưới đây với mảng `A[] = {44, 66, 11, 77, 88, 55, 22, 33}`. Kết quả mảng `A` là:",
+    "question": "Cho biết các giá trị của `output` sau khi thực hiện đoạn chương trình sau:",
     "image": null,
-    "code": "int i = 1, k = N - 1, e = A[0];\nwhile (k >= i) {\n    while (k >= i && A[i] < e) i++;\n    while (k >= i && A[k] > e) k--;\n    if (i < k) swap(A[i++], A[k--]);\n}\nswap(A[0], A[k]);",
+    "code": "int N = 8;\nint A[] = { 44, 66, 11, 77, 88, 55, 22, 33 };\nint* output = A;\n\nint main() {\n    int i = 1, k = N - 1;\n    int e = A[0];\n    while (k >= i) {\n        while (k >= i && A[i] < e) i++;\n        while (k >= i && A[k] > e) k--;\n        if (i < k) swap(A[i++], A[k--]);\n    }\n    swap(A[0], A[k]);\n    // Kết quả: Điền các giá trị của output\n}",
     "options": [
       "`22, 33, 11, 44, 88, 55, 77, 66`",
       "`33, 22, 11, 44, 88, 55, 77, 66`",
@@ -196,7 +196,7 @@
       "`22, 11, 33, 44, 55, 66, 77, 88`"
     ],
     "answer": 0,
-    "explanation": "Lần 1: đổi `66` (`i=1`) với `33` (`k=7`). Lần 2: đổi `77` (`i=3`) với `22` (`k=6`). Dừng khi `k=3` (`A[3]=22`), đổi `A[0]=44` với `A[3]=22` $\\to$ `22, 33, 11, 44, 88, 55, 77, 66`."
+    "explanation": "Đây là thuật toán phân đoạn (Partition) với chốt `e = A[0] = 44`. Lần 1: đổi `66` (`i=1`) với `33` (`k=7`). Lần 2: đổi `77` (`i=3`) với `22` (`k=6`). Dừng khi `k=3` (`A[3]=22`), đổi `A[0]=44` với `A[3]=22` $\\to$ `22, 33, 11, 44, 88, 55, 77, 66`."
   },
   {
     "id": "dsa_c3_17",
@@ -228,9 +228,9 @@
   },
   {
     "id": "dsa_c3_19",
-    "question": "Chèn lần lượt các phần tử của mảng `A[] = {44, 22, 33, 55, 66, 11}` vào một **Min-Heap** rỗng (hàm `add(v)` đẩy phần tử nhỏ hơn lên cha). Trạng thái cuối cùng của mảng là:",
+    "question": "Cho biết các giá trị của `output` sau khi thực hiện đoạn chương trình sau:",
     "image": null,
-    "code": null,
+    "code": "int N = 6;\nint A[] = { 44, 22, 33, 55, 66, 11 };\nint count = 0;\nint* output = new int[N];\n\nvoid add(int v) {\n    int k = count++;\n    output[k] = v;\n    while (k != 0) {\n        int i = (k - 1) / 2;\n        if (output[i] <= v) break;\n        output[k] = output[i];\n        output[i] = v;\n        k = i;\n    }\n}\n\nint main() {\n    for (int i = 0; i < N; i++) {\n        add(A[i]);\n    }\n    // Điền các giá trị của output\n}",
     "options": [
       "`11, 44, 22, 55, 66, 33`",
       "`11, 22, 33, 44, 55, 66`",
@@ -238,7 +238,7 @@
       "`22, 44, 11, 55, 66, 33`"
     ],
     "answer": 0,
-    "explanation": "Trước khi chèn `11`: `[22, 44, 33, 55, 66]`. Chèn `11` vào vị trí 5: so với cha ở vị trí 2 (`33`) $\\to$ đổi chỗ; so với cha ở vị trí 0 (`22`) $\\to$ đổi chỗ. Kết quả: `11, 44, 22, 55, 66, 33`."
+    "explanation": "Hàm `add(v)` thực chất là thao tác chèn vào **Min-Heap** (đẩy phần tử nhỏ hơn nút cha `(k-1)/2` đi lên). Trước khi chèn `11`: `[22, 44, 33, 55, 66]`. Chèn `11` vào vị trí 5: đổi với cha `33` (vị trí 2), rồi đổi với cha `22` (vị trí 0) $\\to$ `11, 44, 22, 55, 66, 33`."
   },
   {
     "id": "dsa_c3_20",
