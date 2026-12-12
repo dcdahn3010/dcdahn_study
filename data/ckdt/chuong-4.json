@@ -253,8 +253,8 @@
   },
   {
     "id": "ckdt_c4_29",
-    "question": "[Cần chèn ảnh] Cho vi mạch KĐTT mắc theo sơ đồ khuếch đại không đảo. Nếu giảm giá trị của điện trở hồi tiếp $R_f$, thì hệ số KĐ điện áp sẽ:",
-    "image": null,
+    "question": "Cho vi mạch KĐTT mắc theo sơ đồ khuếch đại không đảo như hình. Nếu giảm giá trị của điện trở hồi tiếp $R_f$, thì hệ số KĐ điện áp sẽ:",
+    "image": "<svg viewBox='0 0 280 165' width='270' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><polygon points='125,52 125,112 185,82' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><text x='132' y='73' font-size='14' font-weight='bold' fill='#0f172a'>-</text><text x='131' y='100' font-size='14' font-weight='bold' fill='#0f172a'>+</text><path d='M45 96 H125 M95 69 H125 M95 69 V28 H130 M170 28 H212 V82 M95 69 V106 M95 142 V150 M83 150 H107 M88 155 H102 M92 160 H98 M185 82 H235' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M130 28 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M95 106 l-5 4 l10 6 l-10 6 l10 6 l-10 6 l5 8' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='95' cy='69' r='2.5' fill='#0f172a'/><circle cx='212' cy='82' r='2.5' fill='#0f172a'/><circle cx='42' cy='96' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='238' cy='82' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='12' y='100' fill='#2563eb' font-size='12' font-weight='bold'>Vin</text><text x='245' y='86' fill='#2563eb' font-size='12' font-weight='bold'>Vout</text><text x='150' y='17' text-anchor='middle' font-size='12' font-weight='bold'>Rf</text><text x='72' y='128' font-size='12' font-weight='bold'>Ri</text></svg>",
     "code": null,
     "options": ["Tăng", "Giảm", "Không đổi", "Không có phương án đúng"],
     "answer": 1,
@@ -262,8 +262,8 @@
   },
   {
     "id": "ckdt_c4_30",
-    "question": "[Cần chèn ảnh] Cho vi mạch KĐTT mắc theo sơ đồ khuếch đại không đảo. Nếu $V_{in} = 1\\text{ mV}$, $R_f$ hở mạch, điện áp ra $V_{out}$ sẽ:",
-    "image": null,
+    "question": "Cho vi mạch KĐTT mắc theo sơ đồ khuếch đại không đảo như hình. Nếu $V_{in} = 1\\text{ mV}$, $R_f$ hở mạch, điện áp ra $V_{out}$ sẽ:",
+    "image": "<svg viewBox='0 0 280 165' width='270' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><polygon points='125,52 125,112 185,82' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><text x='132' y='73' font-size='14' font-weight='bold' fill='#0f172a'>-</text><text x='131' y='100' font-size='14' font-weight='bold' fill='#0f172a'>+</text><path d='M45 96 H125 M95 69 H125 M95 69 V28 H130 M170 28 H212 V82 M95 69 V106 M95 142 V150 M83 150 H107 M88 155 H102 M92 160 H98 M185 82 H235' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M130 28 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M95 106 l-5 4 l10 6 l-10 6 l10 6 l-10 6 l5 8' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='95' cy='69' r='2.5' fill='#0f172a'/><circle cx='212' cy='82' r='2.5' fill='#0f172a'/><circle cx='42' cy='96' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='238' cy='82' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='12' y='100' fill='#2563eb' font-size='12' font-weight='bold'>Vin</text><text x='245' y='86' fill='#2563eb' font-size='12' font-weight='bold'>Vout</text><text x='150' y='17' text-anchor='middle' font-size='12' font-weight='bold'>Rf</text><text x='72' y='128' font-size='12' font-weight='bold'>Ri</text></svg>",
     "code": null,
     "options": ["Tăng", "Giảm", "Không đổi", "Không có phương án đúng"],
     "answer": 0,
@@ -271,8 +271,8 @@
   },
   {
     "id": "ckdt_c4_31",
-    "question": "[Cần chèn ảnh] Nếu giảm giá trị của $R_f$ trong mạch khuếch đại có hồi tiếp âm thì hệ số KĐ điện áp sẽ:",
-    "image": null,
+    "question": "Nếu giảm giá trị của $R_f$ trong mạch khuếch đại có hồi tiếp âm như hình thì hệ số KĐ điện áp sẽ:",
+    "image": "<svg viewBox='0 0 280 165' width='270' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><polygon points='125,52 125,112 185,82' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><text x='132' y='73' font-size='14' font-weight='bold' fill='#0f172a'>-</text><text x='131' y='100' font-size='14' font-weight='bold' fill='#0f172a'>+</text><path d='M45 96 H125 M95 69 H125 M95 69 V28 H130 M170 28 H212 V82 M95 69 V106 M95 142 V150 M83 150 H107 M88 155 H102 M92 160 H98 M185 82 H235' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M130 28 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M95 106 l-5 4 l10 6 l-10 6 l10 6 l-10 6 l5 8' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='95' cy='69' r='2.5' fill='#0f172a'/><circle cx='212' cy='82' r='2.5' fill='#0f172a'/><circle cx='42' cy='96' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='238' cy='82' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='12' y='100' fill='#2563eb' font-size='12' font-weight='bold'>Vin</text><text x='245' y='86' fill='#2563eb' font-size='12' font-weight='bold'>Vout</text><text x='150' y='17' text-anchor='middle' font-size='12' font-weight='bold'>Rf</text><text x='72' y='128' font-size='12' font-weight='bold'>Ri</text></svg>",
     "code": null,
     "options": ["Tăng", "Giảm", "Không đổi", "Không có phương án đúng"],
     "answer": 1,
@@ -280,8 +280,8 @@
   },
   {
     "id": "ckdt_c4_32",
-    "question": "[Cần chèn ảnh] Cho mạch KĐ đảo có $R_i = 1.0\\text{ k}\\Omega$ và $R_f = 100\\text{ k}\\Omega$. Nếu giảm $R_f$ xuống $68\\text{ k}\\Omega$ thì hệ số hồi tiếp (sự suy hao hồi tiếp $B$) sẽ như thế nào?",
-    "image": null,
+    "question": "Cho mạch KĐ đảo có $R_i = 1.0\\text{ k}\\Omega$ và $R_f = 100\\text{ k}\\Omega$. Nếu giảm $R_f$ xuống $68\\text{ k}\\Omega$ thì hệ số hồi tiếp (sự suy hao hồi tiếp $B$) sẽ như thế nào?",
+    "image": "<svg viewBox='0 0 280 155' width='270' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><polygon points='135,52 135,112 195,82' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><text x='142' y='73' font-size='14' font-weight='bold' fill='#0f172a'>-</text><text x='141' y='100' font-size='14' font-weight='bold' fill='#0f172a'>+</text><path d='M38 69 H56 M96 69 H135 M112 69 V28 H138 M178 28 H218 V82 M135 96 H112 V132 M100 132 H124 M105 137 H119 M109 142 H115 M195 82 H238' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M56 69 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M138 28 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='112' cy='69' r='2.5' fill='#0f172a'/><circle cx='218' cy='82' r='2.5' fill='#0f172a'/><circle cx='35' cy='69' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='241' cy='82' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='6' y='73' fill='#2563eb' font-size='12' font-weight='bold'>Vin</text><text x='247' y='86' fill='#2563eb' font-size='12' font-weight='bold'>Vout</text><text x='76' y='56' text-anchor='middle' font-size='11' font-weight='bold'>Ri (1kΩ)</text><text x='158' y='17' text-anchor='middle' font-size='11' font-weight='bold'>Rf (100kΩ)</text></svg>",
     "code": null,
     "options": ["Tăng", "Giảm", "Không đổi", "Không cái nào đúng"],
     "answer": 0,
@@ -289,8 +289,8 @@
   },
   {
     "id": "ckdt_c4_33",
-    "question": "[Cần chèn ảnh] Cho vi mạch KĐTT như hình (mạch không đảo). Nếu tăng hệ số KĐ vòng kín bằng cách tăng giá trị của $R_f$ thì dải thông của mạch sẽ:",
-    "image": null,
+    "question": "Cho vi mạch KĐTT như hình (mạch không đảo). Nếu tăng hệ số KĐ vòng kín bằng cách tăng giá trị của $R_f$ thì dải thông của mạch sẽ:",
+    "image": "<svg viewBox='0 0 280 165' width='270' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><polygon points='125,52 125,112 185,82' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><text x='132' y='73' font-size='14' font-weight='bold' fill='#0f172a'>-</text><text x='131' y='100' font-size='14' font-weight='bold' fill='#0f172a'>+</text><path d='M45 96 H125 M95 69 H125 M95 69 V28 H130 M170 28 H212 V82 M95 69 V106 M95 142 V150 M83 150 H107 M88 155 H102 M92 160 H98 M185 82 H235' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M130 28 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M95 106 l-5 4 l10 6 l-10 6 l10 6 l-10 6 l5 8' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='95' cy='69' r='2.5' fill='#0f172a'/><circle cx='212' cy='82' r='2.5' fill='#0f172a'/><circle cx='42' cy='96' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='238' cy='82' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='12' y='100' fill='#2563eb' font-size='12' font-weight='bold'>Vin</text><text x='245' y='86' fill='#2563eb' font-size='12' font-weight='bold'>Vout</text><text x='150' y='17' text-anchor='middle' font-size='12' font-weight='bold'>Rf</text><text x='72' y='128' font-size='12' font-weight='bold'>Ri</text></svg>",
     "code": null,
     "options": ["Tăng", "Giảm", "Không đổi", "Không có phương án đúng"],
     "answer": 1,
@@ -298,8 +298,8 @@
   },
   {
     "id": "ckdt_c4_34",
-    "question": "[Cần chèn ảnh] Cho vi mạch KĐTT mắc theo sơ đồ khuếch đại đảo ($R_i = 1.0\\text{ k}\\Omega, R_f = 47\\text{ k}\\Omega$). Nếu hở mạch điện trở $R_i$ tại điểm nối với $R_f$ thì điện áp ra sẽ:",
-    "image": null,
+    "question": "Cho vi mạch KĐTT mắc theo sơ đồ khuếch đại đảo ($R_i = 1.0\\text{ k}\\Omega, R_f = 47\\text{ k}\\Omega$). Nếu hở mạch điện trở $R_i$ tại điểm nối với $R_f$ thì điện áp ra sẽ:",
+    "image": "<svg viewBox='0 0 280 155' width='270' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><polygon points='135,52 135,112 195,82' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><text x='142' y='73' font-size='14' font-weight='bold' fill='#0f172a'>-</text><text x='141' y='100' font-size='14' font-weight='bold' fill='#0f172a'>+</text><path d='M38 69 H56 M96 69 H135 M112 69 V28 H138 M178 28 H218 V82 M135 96 H112 V132 M100 132 H124 M105 137 H119 M109 142 H115 M195 82 H238' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M56 69 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M138 28 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='112' cy='69' r='2.5' fill='#0f172a'/><circle cx='218' cy='82' r='2.5' fill='#0f172a'/><circle cx='35' cy='69' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='241' cy='82' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='6' y='73' fill='#2563eb' font-size='12' font-weight='bold'>Vin</text><text x='247' y='86' fill='#2563eb' font-size='12' font-weight='bold'>Vout</text><text x='76' y='56' text-anchor='middle' font-size='11' font-weight='bold'>Ri (1kΩ)</text><text x='158' y='17' text-anchor='middle' font-size='11' font-weight='bold'>Rf (47kΩ)</text></svg>",
     "code": null,
     "options": ["Tăng", "Giảm", "Không đổi", "$= 0$"],
     "answer": 3,
@@ -599,8 +599,8 @@
   },
   {
     "id": "ckdt_c4_58",
-    "question": "[Cần chèn ảnh] Phát biểu nào sau đây đúng về mạch trong hình ($U_{vào}$ nối cực $-$, $R_2 = 3.3\\text{ k}\\Omega$ hồi tiếp từ $U_{ra}$ về cực $+$, $R_1 = 2.2\\text{ k}\\Omega$ nối cực $+$ xuống đất)?",
-    "image": null,
+    "question": "Phát biểu nào sau đây đúng về mạch trong hình?",
+    "image": "<svg viewBox='0 0 280 175' width='270' style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px' xmlns='http://www.w3.org/2000/svg'><polygon points='125,38 125,98 185,68' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><text x='132' y='59' font-size='14' font-weight='bold' fill='#0f172a'>-</text><text x='131' y='86' font-size='14' font-weight='bold' fill='#0f172a'>+</text><path d='M48 55 H125 M75 82 H125 M75 82 V98 M75 134 V146 M63 146 H87 M68 151 H82 M72 156 H78 M102 82 V128 H130 M170 128 H215 V68 M185 68 H238' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M75 98 l-5 4 l10 6 l-10 6 l10 6 l-10 6 l5 8' stroke='#0f172a' stroke-width='2' fill='none'/><path d='M130 128 l5 -6 l7 12 l7 -12 l7 12 l7 -12 l7 6' stroke='#0f172a' stroke-width='2' fill='none'/><circle cx='102' cy='82' r='2.5' fill='#0f172a'/><circle cx='215' cy='68' r='2.5' fill='#0f172a'/><circle cx='45' cy='55' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><circle cx='241' cy='68' r='3.5' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><text x='6' y='59' fill='#2563eb' font-size='12' font-weight='bold'>Uvào</text><text x='248' y='72' fill='#2563eb' font-size='12' font-weight='bold'>Ura</text><text x='8' y='120' font-size='11' font-weight='bold'>R1 (2.2kΩ)</text><text x='150' y='152' text-anchor='middle' font-size='11' font-weight='bold'>R2 (3.3kΩ)</text></svg>",
     "code": null,
     "options": [
       "Hệ số khuếch đại $1.5$",
