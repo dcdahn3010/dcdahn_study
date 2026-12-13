@@ -88,16 +88,18 @@
           </div>
 
           <div class="quiz-nav">
-            <button id="btn-prev" class="btn-secondary">← </button>
-            <button id="btn-next" class="btn-primary"> →</button>
-            <button id="btn-submit" class="btn-success hidden">Nộp bài</button>
+            <button id="btn-prev" class="btn-nav">←</button>
+            <button id="btn-next" class="btn-nav">→</button>
           </div>
         </div>
 
-        <!-- Bảng số thứ tự câu hỏi -->
+        <!-- Bảng số thứ tự câu hỏi & Nút kết thúc -->
         <aside class="quiz-sidebar">
           <h4>Danh sách câu hỏi</h4>
           <div id="question-palette" class="question-palette"></div>
+          <div class="sidebar-footer">
+            <button id="btn-submit" class="btn-success btn-full">Kết thúc</button>
+          </div>
         </aside>
       </div>
     </section>
@@ -109,8 +111,8 @@
         <div id="result-score" class="result-score">0 / 0</div>
         <p id="result-time" class="subtitle"></p>
         <div class="result-actions">
-          <button id="btn-retry-wrong" class="btn-primary hidden">Làm lại các câu sai</button>
-          <button id="btn-review-all" class="btn-secondary">Xem lại bài làm</button>
+          <button id="btn-retry-wrong" class="btn-primary hidden">Làm lại câu sai</button>
+          <button id="btn-review-all" class="btn-secondary">Xem lại</button>
           <button id="btn-result-back" class="btn-secondary">Về danh sách chương</button>
         </div>
       </div>

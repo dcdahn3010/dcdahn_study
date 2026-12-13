@@ -3,7 +3,8 @@ let subjects = [];
 let currentSubject = null;
 let questions = [];
 let currentIndex = 0;
-let userAnswers = []; // Lưu index đáp án người dùng chọn
+let userAnswers = []; // Lưu index đáp án đã chốt
+let stagedAnswers = []; // Lưu index đáp án đang chọn tạm (chờ nhấn Enter xác nhận ở chế độ ôn luyện)
 let flaggedQuestions = new Set();
 let quizMode = 'chill'; // 'chill' hoặc 'exam'
 let isReviewMode = false;
@@ -182,6 +183,7 @@ function initQuiz(rawQuestions, title) {
 
   currentIndex = 0;
   userAnswers = new Array(questions.length).fill(null);
+  stagedAnswers = new Array(questions.length).fill(null);
   flaggedQuestions.clear();
   isReviewMode = false;
 
@@ -196,6 +198,7 @@ function initQuiz(rawQuestions, title) {
 function renderQuestion() {
   const q = questions[currentIndex];
   const userAns = userAnswers[currentIndex];
+  const stagedAns = stagedAnswers[currentIndex];
 
   document.getElementById('question-counter').textContent = `Câu ${currentIndex + 1} / ${questions.length}`;
 
@@ -208,17 +211,17 @@ function renderQuestion() {
   qTextEl.innerHTML = formatText(q.question);
 
   // Hình ảnh (nếu có)
-const imgEl = document.getElementById('question-image');
-if (q.image) {
-  if (q.image.trim().startsWith('<svg')) {
-    imgEl.innerHTML = q.image;
+  const imgEl = document.getElementById('question-image');
+  if (q.image) {
+    if (q.image.trim().startsWith('<svg')) {
+      imgEl.innerHTML = q.image;
+    } else {
+      imgEl.innerHTML = `<img src="${q.image}" alt="Hình minh họa" style="max-width:100%; border-radius:8px;">`;
+    }
+    imgEl.style.display = 'block';
   } else {
-    imgEl.innerHTML = `<img src="${q.image}" alt="Hình minh họa" style="max-width:100%; border-radius:8px;">`;
+    imgEl.style.display = 'none';
   }
-  imgEl.style.display = 'block';
-} else {
-  imgEl.style.display = 'none';
-}
 
   // Đoạn code (nếu có)
   const codeWrap = document.getElementById('question-code-wrap');
@@ -248,11 +251,13 @@ if (q.image) {
       btn.disabled = true;
       if (idx === q.answer) btn.classList.add('correct');
       else if (idx === userAns) btn.classList.add('wrong');
+    } else if (quizMode === 'chill') {
+      if (stagedAns === idx) btn.classList.add('selected');
     } else if (userAns === idx) {
       btn.classList.add('selected');
     }
 
-    btn.addEventListener('click', () => selectOption(idx));
+    btn.addEventListener('click', () => handleOptionClick(idx));
     optionsEl.appendChild(btn);
   });
 
@@ -266,22 +271,45 @@ if (q.image) {
     expBox.classList.add('hidden');
   }
 
-  // Nút điều hướng
+  // Nút điều hướng < >
   document.getElementById('btn-prev').disabled = currentIndex === 0;
   document.getElementById('btn-next').disabled = currentIndex === questions.length - 1;
 
+  // Nút kết thúc / nộp bài nằm ở danh sách câu hỏi
   const btnSubmit = document.getElementById('btn-submit');
   if (isReviewMode) {
     btnSubmit.textContent = 'Xem lại điểm';
-    btnSubmit.classList.remove('hidden');
   } else {
-    btnSubmit.textContent = quizMode === 'chill' ? 'Kết thúc' : 'Nộp bài';
-    btnSubmit.classList.remove('hidden');
+    btnSubmit.textContent = 'Kết thúc';
   }
+  btnSubmit.classList.remove('hidden');
 
   // Render công thức toán học (KaTeX)
   renderMath(document.querySelector('.quiz-main'));
   renderPalette();
+}
+
+function handleOptionClick(idx) {
+  if (isReviewMode) return;
+  if (quizMode === 'chill' && userAnswers[currentIndex] !== null) return;
+
+  if (quizMode === 'chill') {
+    stagedAnswers[currentIndex] = idx;
+    renderQuestion();
+  } else {
+    selectOption(idx);
+  }
+}
+
+function confirmChillAnswer() {
+  if (isReviewMode || quizMode !== 'chill') return false;
+  if (userAnswers[currentIndex] !== null) return false;
+
+  const chosen = stagedAnswers[currentIndex];
+  if (chosen === null || chosen === undefined) return false;
+
+  selectOption(chosen);
+  return true;
 }
 
 function selectOption(idx) {
@@ -289,6 +317,7 @@ function selectOption(idx) {
   if (quizMode === 'chill' && userAnswers[currentIndex] !== null) return;
 
   userAnswers[currentIndex] = idx;
+  stagedAnswers[currentIndex] = idx;
 
   // Cập nhật danh sách câu hay sai trong localStorage
   const q = questions[currentIndex];
@@ -298,6 +327,20 @@ function selectOption(idx) {
   }
 
   renderQuestion();
+}
+
+function goPrevQuestion() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+  }
+}
+
+function goNextQuestion() {
+  if (currentIndex < questions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  }
 }
 
 function renderPalette() {
@@ -431,7 +474,7 @@ function renderMath(el) {
   }
 }
 
-// ===== GẮN SỰ KIỆN NÚT BẤM =====
+// ===== GẮN SỰ KIỆN NÚT BẤM & BÀN PHÍM =====
 function bindEvents() {
   document.getElementById('btn-home').addEventListener('click', () => showView('home'));
   document.getElementById('btn-back-home').addEventListener('click', () => showView('home'));
@@ -465,19 +508,8 @@ function bindEvents() {
     renderQuestion();
   });
 
-  document.getElementById('btn-prev').addEventListener('click', () => {
-    if (currentIndex > 0) {
-      currentIndex--;
-      renderQuestion();
-    }
-  });
-
-  document.getElementById('btn-next').addEventListener('click', () => {
-    if (currentIndex < questions.length - 1) {
-      currentIndex++;
-      renderQuestion();
-    }
-  });
+  document.getElementById('btn-prev').addEventListener('click', goPrevQuestion);
+  document.getElementById('btn-next').addEventListener('click', goNextQuestion);
 
   document.getElementById('btn-submit').addEventListener('click', () => {
     if (isReviewMode) {
@@ -498,8 +530,57 @@ function bindEvents() {
     const wrongOnly = questions.filter((q, idx) => userAnswers[idx] !== q.answer);
     initQuiz(wrongOnly, 'Làm lại các câu sai');
   });
- }
- function formatText(str) {
+
+  // Phím tắt khi đang làm bài
+  document.addEventListener('keydown', (e) => {
+    if (views.quiz.classList.contains('hidden')) return;
+
+    const activeTag = document.activeElement ? document.activeElement.tagName : '';
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goPrevQuestion();
+      return;
+    }
+
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goNextQuestion();
+      return;
+    }
+
+    const q = questions[currentIndex];
+    if (!q) return;
+
+    // Phím 1, 2, 3, 4... chọn đáp án
+    if (/^[1-9]$/.test(e.key)) {
+      const optIdx = Number(e.key) - 1;
+      if (optIdx < q.options.length) {
+        e.preventDefault();
+        handleOptionClick(optIdx);
+      }
+      return;
+    }
+
+    // Phím Enter: xác nhận đáp án (nếu đang chọn tạm), hoặc sang câu tiếp theo
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (!isReviewMode && quizMode === 'chill' && userAnswers[currentIndex] === null) {
+        if (stagedAnswers[currentIndex] !== null) {
+          confirmChillAnswer();
+        }
+        return;
+      }
+
+      if (currentIndex < questions.length - 1) {
+        goNextQuestion();
+      }
+    }
+  });
+}
+
+function formatText(str) {
   if (!str) return '';
   return str
     .replace(/`([^`]+)`/g, (_, code) => {

@@ -120,11 +120,11 @@ button {
   border: none;
   border-radius: 8px;
   font-weight: 500;
-  transition: opacity 0.15s, background-color 0.15s;
+  transition: opacity 0.15s, background-color 0.15s, border-color 0.15s;
 }
 
 button:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
@@ -149,6 +149,31 @@ button:disabled {
   background: var(--success);
   color: #fff;
   padding: 10px 18px;
+}
+
+.btn-success:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Đồng bộ màu sắc và kích thước cặp nút điều hướng < > */
+.btn-nav {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 22px;
+  min-width: 64px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-nav:hover:not(:disabled) {
+  background: var(--primary-hover);
 }
 
 .btn-back {
@@ -392,10 +417,11 @@ button:disabled {
 .quiz-nav {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
 }
 
-/* Bảng số thứ tự câu hỏi */
+/* Bảng số thứ tự câu hỏi & nút kết thúc */
 .quiz-sidebar h4 {
   margin-bottom: 12px;
   font-size: 0.95rem;
@@ -405,6 +431,12 @@ button:disabled {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 8px;
+}
+
+.sidebar-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
 }
 
 .palette-btn {
