@@ -369,7 +369,34 @@ button:disabled {
   align-items: center;
   margin-bottom: 14px;
 }
+.sim-input-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
 
+.sim-input-bar input {
+  flex: 1;
+  min-width: 140px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+.sim-input-bar input:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+#sim-target-input {
+  max-width: 110px;
+  flex: 0 0 110px;
+}
 .step-counter {
   font-size: 0.9rem;
   font-weight: 600;
