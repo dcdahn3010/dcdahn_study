@@ -1,0 +1,52 @@
+[
+  {
+    "chapter": "Ch.1",
+    "title": "Vật liệu bán dẫn & Tiếp xúc P-N",
+    "complexity": "Công thức cốt lõi: n·p = n_i^2 | I = I_S(e^{V_D / (n·V_T)} - 1)",
+    "summary": "Nghiên cứu chất bán dẫn thuần và bán dẫn tạp chất (loại N dùng donor như P, As; loại P dùng acceptor như B), cơ chế khuếch tán và trôi của hạt tải điện, cùng đặc tính chỉnh lưu của tiếp xúc P-N.",
+    "keyPoints": [
+      "**Phân cực thuận & ngược:** Phân cực thuận (`V_D > 0`) làm thu hẹp vùng nghèo, dòng khuếch tán tăng mạnh theo hàm mũ; phân cực ngược (`V_D < 0`) làm mở rộng vùng nghèo, chỉ còn dòng rò ngược nhỏ `I_S` (tăng theo nhiệt độ).",
+      "**Điện áp ngưỡng & đánh thủng:** Diode Silic thường có điện áp rơi thuận khoảng `0.6V – 0.7V` ở vùng dẫn mạnh; nếu điện áp ngược vượt ngưỡng `V_BR` sẽ xảy ra đánh thủng thác lũ hoặc đánh thủng Zener."
+    ]
+  },
+  {
+    "chapter": "Ch.2",
+    "title": "Diode bán dẫn & Mạch ứng dụng",
+    "complexity": "Mô hình: Lý tưởng | Ngưỡng V_γ | Tín hiệu nhỏ r_d = n·V_T / I_D",
+    "summary": "Áp dụng mô hình diode vào các mạch cơ bản như chỉnh lưu (nửa chu kỳ, cầu toàn sóng), mạch hạn chế (clipper), mạch ghim áp (clamper), và mạch ổn áp dùng diode Zener.",
+    "keyPoints": [
+      "**Chỉnh lưu & lọc tụ:** Với mạch chỉnh lưu cầu có tụ lọc lớn, điện áp một chiều đầu ra xấp xỉ đỉnh trừ sụt áp 2 diode (`V_DC ≈ V_m - 1.4V`), độ gợn sóng giảm khi tăng điện dung `C` hoặc điện trở tải `R_L`.",
+      "**Diode Zener:** Làm việc ở vùng đánh thủng ngược có kiểm soát để giữ điện áp ra xấp xỉ `V_Z` khi `I_Z` nằm trong khoảng `[I_Zmin, I_Zmax]` và nguồn vào đủ lớn (`V_in > V_Z`)."
+    ]
+  },
+  {
+    "chapter": "Ch.3",
+    "title": "Transistor lưỡng cực (BJT)",
+    "complexity": "Quan hệ dòng: I_E = I_B + I_C | I_C ≈ β·I_B | g_m = I_C / V_T",
+    "summary": "Linh kiện 3 cực (`B, C, E`) điều khiển bằng dòng điện `I_B`, gồm các chế độ tích cực thuận (khuếch đại), bão hòa (đóng khóa) và ngắt (mở khóa), cùng 3 cấu hình mắc cơ bản: CE, CB, CC.",
+    "keyPoints": [
+      "**Điều kiện chế độ tích cực thuận:** Tiếp giáp `B-E` phân cực thuận (`V_BE ≈ 0.7V` với Si) và tiếp giáp `B-C` phân cực ngược (`V_CB > 0` hoặc `V_CE > V_CE(sat)`).",
+      "**Đặc điểm 3 cấu hình:** Mắc **CE** có hệ số khuếch đại dòng `β` và áp lớn, đảo pha tín hiệu; **CC (Emitter Follower)** có độ lợi áp xấp xỉ `1`, trở kháng vào lớn, trở kháng ra nhỏ dùng làm tầng đệm; **CB** có trở kháng vào nhỏ, đáp ứng tần số cao tốt."
+    ]
+  },
+  {
+    "chapter": "Ch.4",
+    "title": "Transistor hiệu ứng trường (FET / MOSFET)",
+    "complexity": "MOSFET kênh N: I_D = K_n[(V_GS - V_TH)V_DS - V_DS^2/2] (bão hòa: I_D = (K_n/2)(V_GS - V_TH)^2)",
+    "summary": "Linh kiện điều khiển bằng điện áp (`V_GS`), gồm JFET và MOSFET (kênh N, kênh P; loại tăng cường Enhancement và loại làm nghèo Depletion). Được dùng rộng rãi trong mạch analog và số tích hợp.",
+    "keyPoints": [
+      "**Các vùng làm việc của E-MOSFET kênh N:** Vùng ngắt khi `V_GS < V_TH`; vùng tuyến tính/triode khi `V_GS > V_TH` và `V_DS < V_GS - V_TH`; vùng bão hòa (khuếch đại) khi `V_GS > V_TH` và `V_DS >= V_GS - V_TH`.",
+      "**So sánh nhanh với BJT:** MOSFET có dòng cổng `I_G ≈ 0` nên trở kháng vào cực kỳ lớn, ít tiêu hao công suất tĩnh ở mạch số CMOS, nhưng hệ số truyền dẫn `g_m` thường nhỏ hơn BJT ở cùng dòng tĩnh."
+    ]
+  },
+  {
+    "chapter": "Ch.5",
+    "title": "Khuếch đại thuật toán (Op-Amp) & Mạch hồi tiếp",
+    "complexity": "Op-Amp lý tưởng: A_OL → ∞ | V_+ = V_- (ảo nối đất khi có hồi tiếp âm) | I_+ = I_- = 0",
+    "summary": "Khối khuếch đại vi sai có hệ số khuếch đại vòng hở rất lớn, trở kháng vào lớn và trở kháng ra nhỏ. Khi mắc hồi tiếp âm, mạch đạt độ ổn định cao và dễ dàng thực hiện các phép toán tín hiệu.",
+    "keyPoints": [
+      "**Các mạch cơ bản:** Khuếch đại đảo có `A_v = -R_f / R_in`; khuếch đại không đảo có `A_v = 1 + R_f / R_1`; đệm điện áp có `A_v = 1`; ngoài ra còn có mạch cộng, trừ, tích phân và vi phân.",
+      "**Lưu ý thực tế:** Tín hiệu ra bị giới hạn trong khoảng nguồn cấp `[-V_sat, +V_sat]`; khi không có hồi tiếp âm hoặc vượt ngưỡng bão hòa, nguyên lý `V_+ = V_-` không còn đúng."
+    ]
+  }
+]

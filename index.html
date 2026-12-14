@@ -81,8 +81,11 @@
 
           <div class="handbook-card sim-card">
             <div class="sim-top">
-              <strong>Mô tả từng bước thuật toán</strong>
-              <span id="sim-step-counter" class="step-counter">Bước 0 / 0</span>
+              <strong>Mô phỏng từng bước thuật toán</strong>
+              <div class="sim-badges">
+                <span id="sim-swap-counter" class="step-counter swap-counter hidden">Đổi chỗ: 0</span>
+                <span id="sim-step-counter" class="step-counter">Bước 0 / 0</span>
+              </div>
             </div>
 
             <div class="sim-input-bar">
@@ -90,6 +93,14 @@
               <input type="text" id="sim-target-input" class="hidden" placeholder="Target..." autocomplete="off">
               <button id="btn-sim-apply" class="btn-secondary btn-small">Chạy dữ liệu này</button>
               <button id="btn-sim-random" class="btn-secondary btn-small">🎲 Ngẫu nhiên</button>
+            </div>
+
+            <div id="sim-avl-presets" class="sim-presets hidden">
+              <span class="sim-presets-label">Mẫu xoay AVL:</span>
+              <button type="button" class="btn-small sim-preset-btn" data-avl-preset="LL">Mẫu LL</button>
+              <button type="button" class="btn-small sim-preset-btn" data-avl-preset="RR">Mẫu RR</button>
+              <button type="button" class="btn-small sim-preset-btn" data-avl-preset="LR">Mẫu LR</button>
+              <button type="button" class="btn-small sim-preset-btn" data-avl-preset="RL">Mẫu RL</button>
             </div>
 
             <div id="sim-visual" class="sim-visual"></div>
@@ -169,6 +180,7 @@
     </section>
   </main>
 
+  <script src="js/tree-sim.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

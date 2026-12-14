@@ -2,100 +2,134 @@
   {
     "id": "stack",
     "chapter": "Ch.2",
-    "title": "Stack (LIFO)",
-    "complexity": "Time: O(1) push/pop | Space: O(n)",
-    "summary": "Vào sau ra trước (Last-In, First-Out). Thao tác chính ở đỉnh `top`: `push`, `pop`, `top/peek`.",
+    "title": "Stack (Ngăn xếp - LIFO)",
+    "complexity": "Time: O(1) push/pop/top | Space: O(n)",
+    "summary": "Cấu trúc dữ liệu hoạt động theo nguyên tắc **Vào sau ra trước (Last-In, First-Out)**. Mọi thao tác thêm (`push`), lấy ra (`pop`) và xem phần tử (`top/peek`) đều chỉ thực hiện ở một đầu duy nhất gọi là đỉnh ngăn xếp (`top`).",
     "keyPoints": [
-      "Dùng cho khử đệ quy, duyệt theo chiều sâu (`DFS`), kiểm tra ngoặc và biểu thức.",
-      "Khi đọc code C++, chú ý thứ tự `pop` ra sẽ đảo ngược thứ tự lúc `push` vào."
+      "**Ứng dụng điển hình:** Khử đệ quy (lưu call stack), thuật toán duyệt theo chiều sâu (`DFS`), kiểm tra tính hợp lệ của dấu ngoặc `()[]{}`, chuyển đổi và tính giá trị biểu thức trung tố sang hậu tố (Reverse Polish Notation).",
+      "**Lưu ý khi đọc code & làm trắc nghiệm:** Thứ tự các phần tử `pop` ra sẽ đảo ngược hoàn toàn so với thứ tự `push` vào. Luôn kiểm tra `empty()` trước khi gọi `pop()` hoặc `top()` để tránh lỗi truy cập bộ nhớ."
     ]
   },
   {
     "id": "queue",
     "chapter": "Ch.2",
-    "title": "Queue (FIFO)",
+    "title": "Queue (Hàng đợi - FIFO)",
     "complexity": "Time: O(1) enqueue/dequeue | Space: O(n)",
-    "summary": "Vào trước ra trước (First-In, First-Out). Thêm ở cuối (`rear`), lấy ra ở đầu (`front`).",
+    "summary": "Cấu trúc dữ liệu hoạt động theo nguyên tắc **Vào trước ra trước (First-In, First-Out)**. Phần tử mới được thêm vào cuối hàng đợi (`rear/back`) và phần tử cũ nhất được lấy ra ở đầu hàng đợi (`front`).",
     "keyPoints": [
-      "Ứng dụng cốt lõi của duyệt theo chiều rộng (`BFS`) và lập lịch hàng đợi.",
-      "Cẩn thận điều kiện tràn hoặc rỗng ở hàng đợi vòng (`circular queue`)."
+      "**Ứng dụng điển hình:** Thuật toán duyệt theo chiều rộng (`BFS`) trên đồ thị và cây theo từng mức (level-order), lập lịch tiến trình CPU, bộ đệm truyền dữ liệu.",
+      "**Hàng đợi vòng (Circular Queue):** Khi cài đặt bằng mảng tĩnh kích thước `N`, dùng phép chia lấy dư `(idx + 1) % N` để tái sử dụng vùng nhớ trống ở đầu mảng, tránh hiện tượng tràn giả."
     ]
   },
   {
     "id": "binary-search",
     "chapter": "Ch.3",
-    "title": "Binary Search",
-    "complexity": "Time: O(log n) | Space: O(1)",
-    "summary": "Áp dụng trên mảng **đã sắp xếp**, mỗi bước chia đôi phạm vi tìm kiếm `[left, right]` quanh `mid`.",
+    "title": "Binary Search (Tìm kiếm nhị phân)",
+    "complexity": "Time: O(log n) | Space: O(1) lặp / O(log n) đệ quy",
+    "summary": "Thuật toán tìm kiếm trên mảng **đã sắp xếp đơn điệu**. Ở mỗi bước, so sánh giá trị cần tìm (`target`) với phần tử ở giữa `mid = left + (right - left) / 2` để loại bỏ một nửa không gian tìm kiếm.",
     "keyPoints": [
-      "Điều kiện bắt buộc: mảng đơn điệu (tăng/giảm).",
-      "Cập nhật `left = mid + 1` hoặc `right = mid - 1` để tránh lặp vô hạn."
+      "**Điều kiện tiên quyết:** Dữ liệu bắt buộc phải được sắp xếp tăng dần (hoặc giảm dần) trước khi tìm.",
+      "**Cập nhật biên chính xác:** Nếu `a[mid] < target` thì dời `left = mid + 1`; nếu `a[mid] > target` thì dời `right = mid - 1`. Không gán `left = mid` hay `right = mid` để tránh vòng lặp vô hạn khi `right - left == 1`."
+    ]
+  },
+  {
+    "id": "selection-sort",
+    "chapter": "Ch.3",
+    "title": "Selection Sort (Sắp xếp lựa chọn)",
+    "complexity": "Time: O(n^2) mọi trường hợp | Space: O(1)",
+    "summary": "Chia mảng thành hai phần: đoạn đã sắp xếp ở bên trái và đoạn chưa sắp xếp ở bên phải. Ở mỗi lượt `i`, tìm vị trí `minIdx` của phần tử nhỏ nhất trong đoạn `[i .. n-1]` rồi đổi chỗ nó với `a[i]`.",
+    "keyPoints": [
+      "**Số phép đổi chỗ tối ưu:** Chỉ thực hiện tối đa `n - 1` lần hoán đổi (mỗi lượt đổi chỗ đúng 1 lần nếu `minIdx != i`), rất hữu ích khi chi phí ghi/hoán đổi dữ liệu lớn.",
+      "**Tính chất:** Thuật toán **không ổn định** (unstable) vì phép đổi chỗ tầm xa có thể làm đảo thứ tự tương đối của hai phần tử bằng nhau; số phép so sánh luôn là `n(n - 1)/2` bất kể mảng ban đầu đã có thứ tự hay chưa."
+    ]
+  },
+  {
+    "id": "insertion-sort",
+    "chapter": "Ch.3",
+    "title": "Insertion Sort (Sắp xếp chèn)",
+    "complexity": "Time: O(n) tốt nhất, O(n^2) trung bình/xấu nhất | Space: O(1)",
+    "summary": "Duyệt từng phần tử `key = a[i]` từ trái sang phải, dịch chuyển các phần tử lớn hơn `key` trong đoạn đã sắp xếp `[0 .. i-1]` sang phải một vị trí để tạo khe trống, sau đó chèn `key` vào đúng vị trí.",
+    "keyPoints": [
+      "**Hiệu quả trên mảng gần như đã sắp xếp:** Khi mảng đã tăng dần, vòng lặp bên trong dừng ngay sau 1 phép so sánh nên độ phức tạp đạt `O(n)`.",
+      "**Tính chất:** Thuật toán **ổn định** (stable) và sắp xếp tại chỗ (`in-place`), thường được dùng làm bước tối ưu cho các đoạn mảng kích thước nhỏ bên trong Quick Sort hoặc Tim Sort."
     ]
   },
   {
     "id": "bubble-sort",
     "chapter": "Ch.3",
-    "title": "Bubble Sort",
-    "complexity": "Time: O(n^2) | Space: O(1)",
-    "summary": "So sánh từng cặp phần tử liền kề và đổi chỗ nếu sai thứ tự, đẩy phần tử lớn nhất về cuối mỗi lượt.",
+    "title": "Bubble Sort (Sắp xếp nổi bọt)",
+    "complexity": "Time: O(n) tốt nhất (có cờ dừng), O(n^2) xấu nhất | Space: O(1)",
+    "summary": "So sánh từng cặp phần tử đứng liền kề `a[j]` và `a[j+1]`, nếu `a[j] > a[j+1]` thì đổi chỗ chúng. Sau mỗi lượt duyệt từ đầu đến cuối, phần tử lớn nhất của đoạn chưa sắp xếp sẽ 'nổi' về đúng vị trí ở cuối.",
     "keyPoints": [
-      "Thuật toán **ổn định** (stable): chỉ đổi chỗ khi `a[j] > a[j+1]` nghiêm ngặt.",
-      "Sau lượt thứ `i`, `i` phần tử cuối mảng đã về đúng vị trí."
+      "**Tính ổn định:** Chỉ đổi chỗ khi `a[j] > a[j+1]` (không đổi khi bằng nhau) nên bảo toàn thứ tự ban đầu của các phần tử bằng nhau.",
+      "**Tối ưu dừng sớm:** Dùng biến cờ `swapped` theo dõi trong cả một lượt duyệt; nếu không có bất kỳ phép đổi chỗ nào xảy ra nghĩa là toàn bộ mảng đã có thứ tự và thuật toán kết thúc ngay."
     ]
   },
   {
     "id": "quick-sort",
     "chapter": "Ch.3",
-    "title": "Quick Sort (Lomuto)",
-    "complexity": "Time: O(n log n) avg, O(n^2) worst | Space: O(log n)",
-    "summary": "Chọn một phần tử làm `pivot`, phân hoạch mảng sao cho các phần tử nhỏ hơn/bằng `pivot` nằm bên trái, lớn hơn nằm bên phải rồi đệ quy hai nửa.",
+    "title": "Quick Sort (Sắp xếp nhanh - Phân hoạch Lomuto)",
+    "complexity": "Time: O(n log n) trung bình, O(n^2) xấu nhất | Space: O(log n)",
+    "summary": "Áp dụng chiến lược Chia để trị: chọn một phần tử làm chốt (`pivot`), sắp đặt lại mảng sao cho mọi phần tử `<= pivot` nằm bên trái và mọi phần tử `> pivot` nằm bên phải, sau đó đệ quy sắp xếp hai nửa độc lập.",
     "keyPoints": [
-      "Không ổn định (unstable) khi phân hoạch đổi chỗ các phần tử xa nhau.",
-      "Chọn `pivot` xấu (mảng đã sắp xếp với `pivot` biên) dễ đẩy độ phức tạp về `O(n^2)`."
+      "**Phân hoạch Lomuto:** Chọn `pivot = a[right]`, dùng con trỏ `i` đánh dấu ranh giới vùng `<= pivot`. Mỗi khi gặp `a[j] <= pivot`, tăng `i` và đổi chỗ `a[i]` với `a[j]`; cuối cùng đổi `a[i+1]` với `pivot`.",
+      "**Trường hợp xấu nhất `O(n^2)`:** Xảy ra khi mảng đã sắp xếp sẵn mà luôn chọn `pivot` ở đầu hoặc cuối (chia mảng thành `n-1` và `0` phần tử). Khắc phục bằng chọn `pivot` ngẫu nhiên hoặc trung vị của 3 phần tử."
+    ]
+  },
+  {
+    "id": "heap-sort",
+    "chapter": "Ch.3",
+    "title": "Heap Sort (Sắp xếp vun đống)",
+    "complexity": "Time: O(n log n) mọi trường hợp | Space: O(1)",
+    "summary": "Gồm 2 giai đoạn trên mảng: (1) Xây dựng **Max-Heap** (`buildHeap`) để đưa phần tử lớn nhất lên gốc `a[0]`; (2) Lặp lại việc đổi chỗ gốc `a[0]` với phần tử cuối heap `a[i]`, thu nhỏ kích thước heap và vun đống lại (`heapify`) từ gốc.",
+    "keyPoints": [
+      "**Quan hệ chỉ số cây nhị phân trên mảng 0-indexed:** Nút cha tại `i` có con trái ở `2i + 1`, con phải ở `2i + 2`; nút trong cuối cùng nằm tại chỉ số `n / 2 - 1`.",
+      "**Tính chất:** Đảm bảo độ phức tạp `O(n log n)` ngay cả trong trường hợp xấu nhất với bộ nhớ phụ `O(1)`, nhưng **không ổn định** (unstable)."
     ]
   },
   {
     "id": "bst",
     "chapter": "Ch.4",
-    "title": "Binary Search Tree (BST)",
-    "complexity": "Time: O(h) -> O(log n) cân bằng, O(n) lệch | Space: O(h)",
-    "summary": "Cây nhị phân tìm kiếm: mọi khóa ở cây con trái **nhỏ hơn** nút gốc, mọi khóa ở cây con phải **lớn hơn** nút gốc.",
+    "title": "Binary Search Tree (Cây nhị phân tìm kiếm - BST)",
+    "complexity": "Time: O(h) -> O(log n) cân bằng, O(n) suy biến | Space: O(h)",
+    "summary": "Cây nhị phân thỏa mãn tính chất thứ tự tại mọi nút `X`: toàn bộ khóa trong **cây con trái của `X` đều nhỏ hơn `X.key`**, và toàn bộ khóa trong **cây con phải của `X` đều lớn hơn `X.key`**.",
     "keyPoints": [
-      "Duyệt trung tố (`In-order`: Left -> Node -> Right) trên BST luôn cho dãy giá trị **tăng dần**.",
-      "Khi xóa nút có đủ 2 con, thay bằng nút nhỏ nhất cây con phải (`inorder successor`) hoặc lớn nhất cây con trái."
+      "**Thao tác Tìm kiếm & Chèn:** Xuất phát từ gốc `root`, nếu khóa cần tìm nhỏ hơn nút hiện tại thì rẽ trái, lớn hơn thì rẽ phải cho đến khi gặp khóa hoặc tới vị trí `NULL` để gắn nút mới.",
+      "**Thao tác Xóa 3 trường hợp:** (1) Nút lá -> xóa trực tiếp; (2) Nút có 1 con -> nối thẳng cha của nó với nút con duy nhất; (3) Nút có đủ 2 con -> tìm **phần tử thế mạng** là nút nhỏ nhất của cây con phải (`inorder successor`, đi sang phải 1 bước rồi rẽ trái hết cỡ) hoặc lớn nhất của cây con trái, chép giá trị lên và xóa nút thế mạng.",
+      "**Hệ quả quan trọng:** Duyệt trung thứ tự (**In-order**: Trái -> Gốc -> Phải) trên BST luôn thu được dãy khóa **tăng dần nghiêm ngặt**."
     ]
   },
   {
     "id": "avl",
     "chapter": "Ch.4",
-    "title": "AVL Tree (Cân bằng)",
-    "complexity": "Time: O(log n) tìm/thêm/xóa | Space: O(n)",
-    "summary": "BST tự cân bằng có hệ số cân bằng `BF = height(Left) - height(Right)` thuộc `{-1, 0, 1}` tại mọi nút.",
+    "title": "AVL Tree (Cây tìm kiếm nhị phân tự cân bằng)",
+    "complexity": "Time: O(log n) tìm kiếm/chèn/xóa | Space: O(n)",
+    "summary": "Là cây BST tự động cân bằng chiều cao sau mỗi lần chèn hoặc xóa. Tại mọi nút, **hệ số cân bằng `BF = height(Left) - height(Right)`** chỉ được phép nhận giá trị trong tập `{-1, 0, +1}` (tức `|BF| <= 1`).",
     "keyPoints": [
-      "`BF > 1` là lệch trái; `BF < -1` là lệch phải.",
-      "Bốn trường hợp xoay cơ bản: `LL` (xoay phải), `RR` (xoay trái), `LR` (xoay trái rồi phải), `RL` (xoay phải rồi trái)."
+      "**Cách tính chiều cao & BF:** Nút rỗng có `h = 0`, nút lá có `h = 1`. Khi nút tổ tiên có `BF = +2` (lệch trái) hoặc `BF = -2` (lệch phải), cây mất cân bằng và phải xoay tại nút tổ tiên thấp nhất bị vi phạm.",
+      "**4 trường hợp xoay cân bằng:**\n  1. **LL (`BF > 1` và `BF(con trái) >= 0`):** Lệch hẳn về bên trái -> **Xoay phải** (`Right Rotate`) quanh nút mất cân bằng.\n  2. **RR (`BF < -1` và `BF(con phải) <= 0`):** Lệch hẳn về bên phải -> **Xoay trái** (`Left Rotate`) quanh nút mất cân bằng.\n  3. **LR (`BF > 1` và `BF(con trái) < 0`):** Lệch gấp khúc trái-phải -> **Xoay trái** con trái trước để đưa về dạng LL, sau đó **xoay phải** nút gốc.\n  4. **RL (`BF < -1` và `BF(con phải) > 0`):** Lệch gấp khúc phải-trái -> **Xoay phải** con phải trước để đưa về dạng RR, sau đó **xoay trái** nút gốc."
     ]
   },
   {
     "id": "dfs",
     "chapter": "Ch.5",
-    "title": "DFS (Depth-First Search)",
-    "complexity": "Time: O(V + E) | Space: O(V)",
-    "summary": "Duyệt đồ thị đi sâu hết một nhánh trước khi quay lui (`backtrack`) sang nhánh khác, dùng đệ quy hoặc `Stack`.",
+    "title": "DFS (Duyệt đồ thị theo chiều sâu)",
+    "complexity": "Time: O(V + E) danh sách kề, O(V^2) ma trận kề | Space: O(V)",
+    "summary": "Chiến lược duyệt đồ thị ưu tiên **đi sâu hết mức theo một nhánh** cho tới khi gặp đỉnh không còn đỉnh kề chưa thăm, sau đó **quay lui (`backtrack`)** về đỉnh trước đó để rẽ sang nhánh khác. Cài đặt bằng đệ quy hoặc ngăn xếp `Stack`.",
     "keyPoints": [
-      "Dùng để kiểm tra chu trình, thành phần liên thông, sắp xếp tô-pô (`Topological Sort`) trên DAG.",
-      "Nếu dùng `Stack` lặp thay cho đệ quy, thứ tự thăm đỉnh kề có thể đảo chiều so với đệ quy."
+      "**Cơ chế hoạt động từng bước:** Tại đỉnh `u`, đánh dấu `visited[u] = true`, sau đó lần lượt xét từng đỉnh kề `v` của `u`. Nếu `v` chưa thăm (`!visited[v]`), gọi đệ quy `DFS(v)` ngay lập tức trước khi xét các đỉnh kề tiếp theo của `u`.",
+      "**Ứng dụng cốt lõi:** Tìm thành phần liên thông của đồ thị vô hướng, phát hiện chu trình (cạnh ngược `back-edge`), sắp xếp tô-pô (`Topological Sort`) trên đồ thị có hướng không chu trình (`DAG`), tìm khớp và cầu (thuật toán Tarjan)."
     ]
   },
   {
     "id": "bfs",
     "chapter": "Ch.5",
-    "title": "BFS (Breadth-First Search)",
-    "complexity": "Time: O(V + E) | Space: O(V)",
-    "summary": "Duyệt đồ thị theo từng tầng khoảng cách từ đỉnh nguồn bằng cấu trúc `Queue`.",
+    "title": "BFS (Duyệt đồ thị theo chiều rộng)",
+    "complexity": "Time: O(V + E) danh sách kề, O(V^2) ma trận kề | Space: O(V)",
+    "summary": "Chiến lược duyệt đồ thị **lan tỏa theo từng lớp khoảng cách** từ đỉnh xuất phát `s`: thăm hết toàn bộ đỉnh cách `s` 1 cạnh, rồi đến các đỉnh cách `s` 2 cạnh, 3 cạnh... bằng cấu trúc hàng đợi `Queue (FIFO)`.",
     "keyPoints": [
-      "Phải đánh dấu `visited` ngay lúc đẩy vào `Queue` để tránh đẩy trùng đỉnh.",
-      "Tìm đường đi ngắn nhất theo số cạnh trên đồ thị không trọng số."
+      "**Nguyên tắc đánh dấu `visited`:** Phải gán `visited[v] = true` **ngay tại thời điểm đẩy `v` vào `Queue`** (không đợi lúc lấy `v` ra khỏi `Queue`), nếu không cùng một đỉnh có thể bị đẩy trùng nhiều lần vào hàng đợi.",
+      "**Ứng dụng cốt lõi:** Tìm **đường đi ngắn nhất theo số cạnh** trên đồ thị không trọng số (lưu mảng `dist[v] = dist[u] + 1` và `parent[v] = u`), kiểm tra đồ thị hai phía (Bipartite Graph) bằng tô 2 màu."
     ]
   }
 ]

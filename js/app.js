@@ -111,7 +111,7 @@ function renderSubjectContentByMode() {
 
   if (mode === 'handbook') {
     shuffleOpts.classList.add('hidden');
-    sectionTitle.textContent = 'Sổ tay & Mô tả thuật toán';
+    sectionTitle.textContent = 'Sổ tay & Mô phỏng thuật toán';
 
     const openHandbookItem = document.createElement('div');
     openHandbookItem.className = 'chapter-item chapter-all';
@@ -160,31 +160,37 @@ function renderSubjectContentByMode() {
 
 // ===== SỔ TAY & BỘ SINH BƯỚC CHẠY THUẬT TOÁN ĐỘNG =====
 async function loadHandbookData() {
-  if (handbookTopics.length > 0) return handbookTopics;
+  const handbookUrl =
+    (currentSubject && currentSubject.handbook) ||
+    `data/${currentSubject && currentSubject.id ? currentSubject.id : 'dsa'}/handbook.json`;
+
   try {
-    const res = await fetch('data/dsa/handbook.json');
+    const res = await fetch(handbookUrl);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     handbookTopics = await res.json();
     return handbookTopics;
   } catch (err) {
-    console.error('Lỗi tải data/dsa/handbook.json:', err);
+    console.error('Lỗi tải dữ liệu sổ tay:', handbookUrl, err);
     handbookTopics = [];
     return [];
   }
 }
 
 async function openHandbook(startIdx = 0) {
+  handbookTopics = [];
   const topics = await loadHandbookData();
   if (!topics.length) {
-    alert('Chưa có dữ liệu trong data/dsa/handbook.json');
+    alert(`Chưa có dữ liệu sổ tay cho môn ${currentSubject ? currentSubject.name : 'này'}.`);
     return;
   }
 
   currentTopicIndex = Math.max(0, Math.min(startIdx, topics.length - 1));
   stopSimAutoPlay();
 
-  document.getElementById('handbook-title').textContent = `Sổ tay ${currentSubject ? currentSubject.name : 'DSA'}`;
+  document.getElementById('handbook-title').textContent =
+    `Sổ tay ${currentSubject ? currentSubject.name : ''}`;
   document.getElementById('handbook-subtitle').textContent =
-    'Tóm tắt trọng tâm, độ phức tạp và chạy mô phỏng từng bước với dữ liệu tùy chỉnh';
+    'Tóm tắt trọng tâm, công thức & khái niệm cốt lõi';
 
   renderHandbookTopicList();
   setupTopicInputsAndRun(true);
@@ -215,20 +221,36 @@ function setupTopicInputsAndRun(resetDefaults = true) {
   if (!topic) return;
 
   document.getElementById('topic-heading').textContent = topic.title;
-  document.getElementById('topic-complexity').textContent = topic.complexity || '';
-  document.getElementById('topic-summary').textContent = topic.summary || '';
+  document.getElementById('topic-complexity').textContent = topic.complexity || topic.formula || '';
+  document.getElementById('topic-summary').innerHTML = formatText(topic.summary || '');
 
   const pointsEl = document.getElementById('topic-key-points');
   pointsEl.innerHTML = '';
   (topic.keyPoints || []).forEach(pt => {
     const li = document.createElement('li');
-    li.innerHTML = formatText(pt);
+    li.innerHTML = formatText(pt).replace(/\n/g, '<br>');
     pointsEl.appendChild(li);
   });
 
+  const isDsa = !currentSubject || currentSubject.id === 'dsa';
+  const simCard = document.querySelector('#view-handbook .sim-card');
+  if (simCard) {
+    simCard.classList.toggle('hidden', !isDsa);
+  }
+
+  if (!isDsa) {
+    stopSimAutoPlay();
+    generatedSteps = [];
+    simStepIndex = 0;
+    renderMath(document.getElementById('view-handbook'));
+    return;
+  }
+
   const mainInput = document.getElementById('sim-custom-input');
   const targetInput = document.getElementById('sim-target-input');
+  const avlPresets = document.getElementById('sim-avl-presets');
   targetInput.classList.add('hidden');
+  if (avlPresets) avlPresets.classList.toggle('hidden', topic.id !== 'avl');
 
   if (resetDefaults) {
     switch (topic.id) {
@@ -247,6 +269,14 @@ function setupTopicInputsAndRun(resetDefaults = true) {
         targetInput.placeholder = 'Target';
         targetInput.value = '27';
         break;
+      case 'selection-sort':
+        mainInput.placeholder = 'Mảng cần sắp xếp (VD: 29, 10, 14, 37, 13)';
+        mainInput.value = '29, 10, 14, 37, 13';
+        break;
+      case 'insertion-sort':
+        mainInput.placeholder = 'Mảng cần sắp xếp (VD: 12, 11, 13, 5, 6)';
+        mainInput.value = '12, 11, 13, 5, 6';
+        break;
       case 'bubble-sort':
         mainInput.placeholder = 'Mảng cần sắp xếp (VD: 6, 2, 8, 4, 1)';
         mainInput.value = '6, 2, 8, 4, 1';
@@ -254,6 +284,10 @@ function setupTopicInputsAndRun(resetDefaults = true) {
       case 'quick-sort':
         mainInput.placeholder = 'Mảng cần phân hoạch (VD: 10, 80, 30, 90, 40, 50)';
         mainInput.value = '10, 80, 30, 90, 40, 50';
+        break;
+      case 'heap-sort':
+        mainInput.placeholder = 'Mảng cần vun đống (VD: 4, 10, 3, 5, 1, 8)';
+        mainInput.value = '4, 10, 3, 5, 1, 8';
         break;
       case 'bst':
         mainInput.placeholder = 'Dãy khóa chèn BST (VD: 20, 10, 30, 25, 5, 35)';
@@ -278,7 +312,6 @@ function setupTopicInputsAndRun(resetDefaults = true) {
   buildDynamicSteps();
   renderMath(document.getElementById('view-handbook'));
 }
-
 function randomizeTopicInputs() {
   const topic = handbookTopics[currentTopicIndex];
   if (!topic) return;
@@ -303,9 +336,9 @@ function randomizeTopicInputs() {
   } else if (topic.id === 'dfs' || topic.id === 'bfs') {
     mainInput.value = String(Math.floor(Math.random() * 6));
   } else if (topic.id === 'avl' || topic.id === 'bst') {
-    mainInput.value = randArr(5, 5, 60).join(', ');
+    mainInput.value = randArr(6, 5, 60).join(', ');
   } else {
-    mainInput.value = randArr(5, 1, 40).join(', ');
+    mainInput.value = randArr(6, 1, 45).join(', ');
   }
 
   stopSimAutoPlay();
@@ -341,26 +374,39 @@ function buildDynamicSteps() {
       generatedSteps = genBinarySearchSteps(arr, Number.isNaN(target) ? arr[Math.floor(arr.length / 2)] : target);
       break;
     }
+    case 'selection-sort':
+      generatedSteps = genSelectionSortSteps(parseNumberList(rawInput, [29, 10, 14, 37, 13]));
+      break;
+    case 'insertion-sort':
+      generatedSteps = genInsertionSortSteps(parseNumberList(rawInput, [12, 11, 13, 5, 6]));
+      break;
     case 'bubble-sort':
       generatedSteps = genBubbleSortSteps(parseNumberList(rawInput, [6, 2, 8, 4, 1]));
       break;
     case 'quick-sort':
       generatedSteps = genQuickSortSteps(parseNumberList(rawInput, [10, 80, 30, 90, 40, 50]));
       break;
-    case 'bst':
-      generatedSteps = genBstSteps(parseNumberList(rawInput, [20, 10, 30, 25, 5, 35]));
+    case 'heap-sort':
+      generatedSteps = genHeapSortSteps(parseNumberList(rawInput, [4, 10, 3, 5, 1, 8]));
       break;
-    case 'avl':
-      generatedSteps = genAvlSteps(parseNumberList(rawInput, [30, 20, 10, 25, 28]));
+    case 'bst': {
+      const keys = parseNumberList(rawInput, [20, 10, 30, 25, 5, 35]);
+      generatedSteps = window.TreeSim ? window.TreeSim.buildBstSteps(keys) : [];
       break;
+    }
+    case 'avl': {
+      const keys = parseNumberList(rawInput, [30, 20, 10, 25, 28]);
+      generatedSteps = window.TreeSim ? window.TreeSim.buildAvlSteps(keys) : [];
+      break;
+    }
     case 'dfs': {
       const start = Math.max(0, Math.min(5, Number(rawInput.trim()) || 0));
-      generatedSteps = genDfsSteps(start);
+      generatedSteps = window.GraphSim ? window.GraphSim.buildDfsSteps(start) : [];
       break;
     }
     case 'bfs': {
       const start = Math.max(0, Math.min(5, Number(rawInput.trim()) || 0));
-      generatedSteps = genBfsSteps(start);
+      generatedSteps = window.GraphSim ? window.GraphSim.buildBfsSteps(start) : [];
       break;
     }
     default:
@@ -371,7 +417,7 @@ function buildDynamicSteps() {
   renderSimStep();
 }
 
-// --- CÁC HÀM SINH TỪNG BƯỚC THUẬT TOÁN ---
+// --- CÁC HÀM SINH TỪNG BƯỚC THUẬT TOÁN MẢNG & SẮP XẾP ---
 function genStackSteps(nums) {
   const steps = [];
   const st = [];
@@ -503,14 +549,158 @@ function genBinarySearchSteps(arr, target) {
   return steps;
 }
 
+// 1) SELECTION SORT (CÓ ĐẾM LẦN ĐỔI CHỖ)
+function genSelectionSortSteps(inputArr) {
+  const a = [...inputArr];
+  const n = a.length;
+  const steps = [];
+  let swapCount = 0;
+
+  steps.push({
+    isSort: true,
+    swapCount,
+    cells: a.map(v => ({ value: `${v}`, state: '' })),
+    description: `Mảng ban đầu: **[${a.join(', ')}]**. Số lần đổi chỗ = **0**.`
+  });
+
+  for (let i = 0; i < n - 1; i++) {
+    let minIdx = i;
+    steps.push({
+      isSort: true,
+      swapCount,
+      cells: a.map((v, idx) => ({
+        value: idx === minIdx ? `${v} [min]` : `${v}`,
+        state: idx < i ? 'done' : idx === minIdx ? 'active' : ''
+      })),
+      description: `Lượt ${i + 1}: Chọn tạm \`minIdx = ${i}\` (\`a[${i}] = ${a[i]}\`) để quét tìm phần tử nhỏ nhất trong \`[${i}..${n - 1}]\`.`
+    });
+
+    for (let j = i + 1; j < n; j++) {
+      const isSmaller = a[j] < a[minIdx];
+      steps.push({
+        isSort: true,
+        swapCount,
+        cells: a.map((v, idx) => ({
+          value: idx === minIdx ? `${v} [min]` : `${v}`,
+          state: idx < i ? 'done' : idx === minIdx ? 'active' : idx === j ? 'compare' : ''
+        })),
+        description: `So sánh \`a[${j}] = ${a[j]}\` với \`a[minIdx] = ${a[minIdx]}\` -> ${
+          isSmaller ? `\`${a[j]} < ${a[minIdx]}\`, cập nhật \`minIdx = ${j}\`.` : `không nhỏ hơn, giữ \`minIdx = ${minIdx}\`.`
+        }`
+      });
+      if (isSmaller) minIdx = j;
+    }
+
+    if (minIdx !== i) {
+      [a[i], a[minIdx]] = [a[minIdx], a[i]];
+      swapCount++;
+      steps.push({
+        isSort: true,
+        swapCount,
+        cells: a.map((v, idx) => ({
+          value: `${v}`,
+          state: idx <= i ? 'done' : idx === minIdx ? 'active' : ''
+        })),
+        description: `**Đổi chỗ lần thứ ${swapCount}:** Hoán đổi \`a[${i}]\` và \`a[${minIdx}]\` -> đưa **${a[i]}** về đầu đoạn chưa sắp xếp.`
+      });
+    } else {
+      steps.push({
+        isSort: true,
+        swapCount,
+        cells: a.map((v, idx) => ({
+          value: `${v}`,
+          state: idx <= i ? 'done' : ''
+        })),
+        description: `\`minIdx == ${i}\`: Phần tử **${a[i]}** đã nhỏ nhất nên **không cần đổi chỗ** (tổng đổi chỗ vẫn là **${swapCount}**).`
+      });
+    }
+  }
+
+  steps.push({
+    isSort: true,
+    swapCount,
+    cells: a.map(v => ({ value: `${v}`, state: 'done' })),
+    description: `Hoàn tất **Selection Sort**: **[${a.join(', ')}]**. Tổng số lần đổi chỗ: **${swapCount}**.`
+  });
+  return steps;
+}
+
+// 2) INSERTION SORT (CÓ ĐẾM LẦN DỊCH / CHÈN)
+function genInsertionSortSteps(inputArr) {
+  const a = [...inputArr];
+  const n = a.length;
+  const steps = [];
+  let shiftCount = 0;
+
+  steps.push({
+    isSort: true,
+    swapCount: shiftCount,
+    cells: a.map((v, idx) => ({ value: `${v}`, state: idx === 0 ? 'done' : '' })),
+    description: `Mảng ban đầu: **[${a.join(', ')}]**. Coi phần tử đầu tiên \`a[0] = ${a[0]}\` đã có thứ tự.`
+  });
+
+  for (let i = 1; i < n; i++) {
+    const key = a[i];
+    let j = i - 1;
+
+    steps.push({
+      isSort: true,
+      swapCount: shiftCount,
+      cells: a.map((v, idx) => ({
+        value: idx === i ? `${v} [key]` : `${v}`,
+        state: idx === i ? 'active' : idx < i ? 'done' : ''
+      })),
+      description: `Lượt ${i}: Lấy phần tử cần chèn \`key = a[${i}] = ${key}\` để chèn vào đoạn đã sắp xếp \`[0..${i - 1}]\`.`
+    });
+
+    while (j >= 0 && a[j] > key) {
+      a[j + 1] = a[j];
+      shiftCount++;
+      steps.push({
+        isSort: true,
+        swapCount: shiftCount,
+        cells: a.map((v, idx) => ({
+          value: idx === j ? `[trống]` : `${v}`,
+          state: idx === j + 1 ? 'compare' : idx <= i ? 'done' : ''
+        })),
+        description: `**Dịch chuyển lần thứ ${shiftCount}:** Vì \`${a[j + 1]} > ${key}\`, dời **${a[j + 1]}** sang phải 1 vị trí.`
+      });
+      j--;
+    }
+
+    a[j + 1] = key;
+    steps.push({
+      isSort: true,
+      swapCount: shiftCount,
+      cells: a.map((v, idx) => ({
+        value: `${v}`,
+        state: idx === j + 1 ? 'active' : idx <= i ? 'done' : ''
+      })),
+      description: `Chèn \`key = ${key}\` vào chỉ số \`${j + 1}\` -> đoạn \`[0..${i}]\` đã có thứ tự.`
+    });
+  }
+
+  steps.push({
+    isSort: true,
+    swapCount: shiftCount,
+    cells: a.map(v => ({ value: `${v}`, state: 'done' })),
+    description: `Hoàn tất **Insertion Sort**: **[${a.join(', ')}]**. Tổng số lần dịch chuyển phần tử: **${shiftCount}**.`
+  });
+  return steps;
+}
+
+// 3) BUBBLE SORT (CÓ ĐẾM LẦN ĐỔI CHỖ)
 function genBubbleSortSteps(inputArr) {
   const a = [...inputArr];
   const n = a.length;
   const steps = [];
+  let swapCount = 0;
 
   steps.push({
+    isSort: true,
+    swapCount,
     cells: a.map(v => ({ value: `${v}`, state: '' })),
-    description: `Mảng ban đầu gồm ${n} phần tử: **[${a.join(', ')}]**.`
+    description: `Mảng ban đầu gồm ${n} phần tử: **[${a.join(', ')}]**. Số lần đổi chỗ = **0**.`
   });
 
   for (let i = 0; i < n - 1; i++) {
@@ -518,59 +708,74 @@ function genBubbleSortSteps(inputArr) {
     for (let j = 0; j < n - 1 - i; j++) {
       const needSwap = a[j] > a[j + 1];
       steps.push({
+        isSort: true,
+        swapCount,
         cells: a.map((v, idx) => ({
           value: `${v}`,
           state: idx >= n - i ? 'done' : idx === j || idx === j + 1 ? 'compare' : ''
         })),
         description: `Lượt ${i + 1}: So sánh \`a[${j}] = ${a[j]}\` và \`a[${j + 1}] = ${a[j + 1]}\` -> ${
-          needSwap ? `\`${a[j]} > ${a[j + 1]}\` nên **đổi chỗ**.` : `đã đúng thứ tự, **giữ nguyên**.`
+          needSwap ? `\`${a[j]} > ${a[j + 1]}\` nên chuẩn bị đổi chỗ.` : `đã đúng thứ tự, giữ nguyên.`
         }`
       });
 
       if (needSwap) {
         [a[j], a[j + 1]] = [a[j + 1], a[j]];
         swapped = true;
+        swapCount++;
         steps.push({
+          isSort: true,
+          swapCount,
           cells: a.map((v, idx) => ({
             value: `${v}`,
             state: idx >= n - i ? 'done' : idx === j || idx === j + 1 ? 'active' : ''
           })),
-          description: `Sau khi đổi chỗ: **[${a.join(', ')}]**.`
+          description: `**Đổi chỗ lần thứ ${swapCount}:** Hoán đổi **${a[j + 1]}** và **${a[j]}** -> **[${a.join(', ')}]**.`
         });
       }
     }
 
     steps.push({
+      isSort: true,
+      swapCount,
       cells: a.map((v, idx) => ({
         value: `${v}`,
         state: idx >= n - 1 - i ? 'done' : ''
       })),
-      description: `Kết thúc lượt ${i + 1}: Phần tử **${a[n - 1 - i]}** đã cố định ở cuối.`
+      description: `Kết thúc lượt ${i + 1}: Phần tử **${a[n - 1 - i]}** đã nổi về đúng vị trí cuối.`
     });
 
     if (!swapped) {
       steps.push({
+        isSort: true,
+        swapCount,
         cells: a.map(v => ({ value: `${v}`, state: 'done' })),
-        description: `Không có phép đổi chỗ nào trong lượt ${i + 1} -> Mảng đã sắp xếp xong sớm!`
+        description: `Không có lần đổi chỗ nào trong lượt ${i + 1} -> Dừng sớm! Tổng đổi chỗ: **${swapCount}**.`
       });
       return steps;
     }
   }
 
   steps.push({
+    isSort: true,
+    swapCount,
     cells: a.map(v => ({ value: `${v}`, state: 'done' })),
-    description: `Hoàn tất Bubble Sort: **[${a.join(', ')}]**.`
+    description: `Hoàn tất **Bubble Sort**: **[${a.join(', ')}]**. Tổng số lần đổi chỗ: **${swapCount}**.`
   });
   return steps;
 }
 
+// 4) QUICK SORT LOMUTO (CÓ ĐẾM LẦN ĐỔI CHỖ)
 function genQuickSortSteps(inputArr) {
   const a = [...inputArr];
   const steps = [];
   const fixed = new Set();
+  let swapCount = 0;
 
   function snapshot(activeIdx = [], compareIdx = [], desc = '') {
     steps.push({
+      isSort: true,
+      swapCount,
       cells: a.map((v, idx) => ({
         value: `${v}`,
         state: fixed.has(idx) ? 'done' : activeIdx.includes(idx) ? 'active' : compareIdx.includes(idx) ? 'compare' : ''
@@ -596,317 +801,119 @@ function genQuickSortSteps(inputArr) {
     for (let j = l; j < r; j++) {
       if (a[j] <= pivot) {
         i++;
-        snapshot([r], [j, i], `\`a[${j}] = ${a[j]} <= ${pivot}\`: tăng \`i = ${i}\` và đổi chỗ \`a[${i}]\` với \`a[${j}]\`.`);
-        [a[i], a[j]] = [a[j], a[i]];
+        if (i !== j) {
+          [a[i], a[j]] = [a[j], a[i]];
+          swapCount++;
+          snapshot(
+            [r],
+            [j, i],
+            `**Đổi chỗ lần thứ ${swapCount}:** Vì \`${a[i]} <= ${pivot}\`, tăng \`i = ${i}\` và đổi chỗ \`a[${i}]\` với \`a[${j}]\`.`
+          );
+        } else {
+          snapshot([r], [j], `\`a[${j}] = ${a[j]} <= ${pivot}\`: tăng \`i = ${i}\` (trùng \`j\`, không cần đổi chỗ).`);
+        }
       } else {
         snapshot([r], [j], `\`a[${j}] = ${a[j]} > ${pivot}\`: giữ nguyên bên phải.`);
       }
     }
 
-    [a[i + 1], a[r]] = [a[r], a[i + 1]];
+    if (i + 1 !== r) {
+      [a[i + 1], a[r]] = [a[r], a[i + 1]];
+      swapCount++;
+    }
     const pIdx = i + 1;
     fixed.add(pIdx);
-    snapshot([], [], `Đưa \`pivot = ${pivot}\` về vị trí chốt \`index = ${pIdx}\` (trái <= ${pivot}, phải > ${pivot}).`);
+    snapshot(
+      [],
+      [],
+      `Đưa \`pivot = ${pivot}\` về vị trí chốt \`index = ${pIdx}\` (tổng đổi chỗ hiện tại: **${swapCount}**).`
+    );
 
     qs(l, pIdx - 1);
     qs(pIdx + 1, r);
   }
 
   qs(0, a.length - 1);
-  snapshot([], [], `Hoàn tất Quick Sort: **[${a.join(', ')}]**.`);
+  snapshot([], [], `Hoàn tất **Quick Sort**: **[${a.join(', ')}]**. Tổng số lần đổi chỗ: **${swapCount}**.`);
   return steps;
 }
 
-function genBstSteps(keys) {
+// 5) HEAP SORT (CÓ ĐẾM LẦN ĐỔI CHỖ)
+function genHeapSortSteps(inputArr) {
+  const a = [...inputArr];
+  const n = a.length;
   const steps = [];
-  let root = null;
+  let swapCount = 0;
 
-  function preorderList(node, out = []) {
-    if (!node) return out;
-    out.push({
-      value: `${node.val}${node.tag || ''}`,
-      state: node.state || ''
-    });
-    preorderList(node.left, out);
-    preorderList(node.right, out);
-    return out;
-  }
-
-  function clearMarks(node) {
-    if (!node) return;
-    node.state = '';
-    node.tag = '';
-    clearMarks(node.left);
-    clearMarks(node.right);
-  }
-
-  keys.forEach(k => {
-    clearMarks(root);
-    if (!root) {
-      root = { val: k, left: null, right: null, state: 'done', tag: ' (root)' };
-      steps.push({
-        cells: preorderList(root),
-        description: `Cây rỗng -> chèn **${k}** làm nút gốc (\`root\`).`
-      });
-      return;
-    }
-
-    let cur = root;
-    const path = [];
-    while (true) {
-      cur.state = 'compare';
-      if (k === cur.val) {
-        steps.push({
-          cells: preorderList(root),
-          description: `Khóa **${k}** đã tồn tại trên cây -> bỏ qua (BST không chứa khóa trùng).`
-        });
-        break;
-      }
-      if (k < cur.val) {
-        path.push(`${k} < ${cur.val} (trái)`);
-        if (!cur.left) {
-          cur.left = { val: k, left: null, right: null, state: 'done', tag: ` (L của ${cur.val})` };
-          steps.push({
-            cells: preorderList(root),
-            description: `Chèn **${k}**: đi theo ${path.join(' -> ')} và gắn làm **con trái của ${cur.val}**.`
-          });
-          break;
-        }
-        cur = cur.left;
-      } else {
-        path.push(`${k} > ${cur.val} (phải)`);
-        if (!cur.right) {
-          cur.right = { val: k, left: null, right: null, state: 'done', tag: ` (R của ${cur.val})` };
-          steps.push({
-            cells: preorderList(root),
-            description: `Chèn **${k}**: đi theo ${path.join(' -> ')} và gắn làm **con phải của ${cur.val}**.`
-          });
-          break;
-        }
-        cur = cur.right;
-      }
-    }
-  });
-
-  clearMarks(root);
-  const inorder = [];
-  (function walk(n) {
-    if (!n) return;
-    walk(n.left);
-    inorder.push(n.val);
-    walk(n.right);
-  })(root);
-
-  steps.push({
-    cells: inorder.map(v => ({ value: `${v}`, state: 'done' })),
-    description: `Duyệt trung tố (\`In-order\`) cây BST thu được dãy tăng dần: **[${inorder.join(', ')}]**.`
-  });
-
-  return steps;
-}
-
-function genAvlSteps(keys) {
-  const steps = [];
-  let root = null;
-
-  const h = n => (n ? n.height : 0);
-  const bf = n => (n ? h(n.left) - h(n.right) : 0);
-  const upd = n => {
-    if (n) n.height = 1 + Math.max(h(n.left), h(n.right));
-  };
-
-  function serialize(node, out = []) {
-    if (!node) return out;
-    const b = bf(node);
-    out.push({
-      value: `${node.val} (BF=${b >= 0 ? '+' + b : b})`,
-      state: Math.abs(b) > 1 ? 'compare' : node.highlight ? 'done' : 'active'
-    });
-    serialize(node.left, out);
-    serialize(node.right, out);
-    return out;
-  }
-
-  function clearHighlight(node) {
-    if (!node) return;
-    node.highlight = false;
-    clearHighlight(node.left);
-    clearHighlight(node.right);
-  }
-
-  function rotRight(y) {
-    const x = y.left;
-    const t2 = x.right;
-    x.right = y;
-    y.left = t2;
-    upd(y);
-    upd(x);
-    return x;
-  }
-
-  function rotLeft(x) {
-    const y = x.right;
-    const t2 = y.left;
-    y.left = x;
-    x.right = t2;
-    upd(x);
-    upd(y);
-    return y;
-  }
-
-  function insert(node, key) {
-    if (!node) return { val: key, left: null, right: null, height: 1, highlight: true };
-    if (key < node.val) node.left = insert(node.left, key);
-    else if (key > node.val) node.right = insert(node.right, key);
-    else return node;
-
-    upd(node);
-    const balance = bf(node);
-
-    if (balance > 1 && key < node.left.val) {
-      steps.push({
-        cells: serialize(root),
-        description: `Sau khi chèn **${key}**, nút **${node.val}** lệch trái \`LL (BF = +2)\` -> thực hiện **xoay phải** quanh **${node.val}**.`
-      });
-      return rotRight(node);
-    }
-    if (balance < -1 && key > node.right.val) {
-      steps.push({
-        cells: serialize(root),
-        description: `Sau khi chèn **${key}**, nút **${node.val}** lệch phải \`RR (BF = -2)\` -> thực hiện **xoay trái** quanh **${node.val}**.`
-      });
-      return rotLeft(node);
-    }
-    if (balance > 1 && key > node.left.val) {
-      steps.push({
-        cells: serialize(root),
-        description: `Sau khi chèn **${key}**, nút **${node.val}** lệch \`LR (BF = +2)\` -> **xoay trái** con trái **${node.left.val}** rồi **xoay phải** quanh **${node.val}**.`
-      });
-      node.left = rotLeft(node.left);
-      return rotRight(node);
-    }
-    if (balance < -1 && key < node.right.val) {
-      steps.push({
-        cells: serialize(root),
-        description: `Sau khi chèn **${key}**, nút **${node.val}** lệch \`RL (BF = -2)\` -> **xoay phải** con phải **${node.right.val}** rồi **xoay trái** quanh **${node.val}**.`
-      });
-      node.right = rotRight(node.right);
-      return rotLeft(node);
-    }
-
-    return node;
-  }
-
-  keys.forEach(k => {
-    clearHighlight(root);
-    root = insert(root, k);
+  function snap(heapSize, activeIdx = [], compareIdx = [], desc = '') {
     steps.push({
-      cells: serialize(root),
-      description: `Cây AVL sau khi chèn **${k}** (mọi nút đều có \`|BF| <= 1\`).`
-    });
-  });
-
-  return steps;
-}
-
-const SAMPLE_GRAPH = {
-  0: [1, 2],
-  1: [0, 3, 4],
-  2: [0, 4],
-  3: [1, 5],
-  4: [1, 2, 5],
-  5: [3, 4]
-};
-
-function genBfsSteps(start) {
-  const steps = [];
-  const visited = new Set([start]);
-  const q = [start];
-  const order = [];
-
-  steps.push({
-    cells: [
-      { value: `Queue: [${q.join(', ')}]`, state: 'active' },
-      { value: `Visited: {${start}}`, state: 'done' }
-    ],
-    description: `Đồ thị mẫu (đỉnh \`0..5\`). Bắt đầu **BFS** từ đỉnh **${start}**: đưa **${start}** vào \`Queue\` và đánh dấu \`visited\`.`
-  });
-
-  while (q.length > 0) {
-    const u = q.shift();
-    order.push(u);
-    const newlyAdded = [];
-    for (const v of SAMPLE_GRAPH[u] || []) {
-      if (!visited.has(v)) {
-        visited.add(v);
-        q.push(v);
-        newlyAdded.push(v);
-      }
-    }
-
-    steps.push({
-      cells: [
-        { value: `Đang xét: ${u}`, state: 'compare' },
-        { value: `Queue: [${q.join(', ') || 'rỗng'}]`, state: 'active' },
-        { value: `Thứ tự: ${order.join(' -> ')}`, state: 'done' }
-      ],
-      description: `Lấy đỉnh **${u}** khỏi \`Queue\`. ${
-        newlyAdded.length
-          ? `Đẩy các đỉnh kề chưa thăm **[${newlyAdded.join(', ')}]** vào \`Queue\`.`
-          : `Không còn đỉnh kề nào chưa thăm từ **${u}**.`
-      }`
+      isSort: true,
+      swapCount,
+      cells: a.map((v, idx) => ({
+        value: `${v}`,
+        state:
+          idx >= heapSize
+            ? 'done'
+            : activeIdx.includes(idx)
+            ? 'active'
+            : compareIdx.includes(idx)
+            ? 'compare'
+            : ''
+      })),
+      description: desc
     });
   }
 
-  return steps;
-}
+  snap(n, [], [], `Mảng ban đầu: **[${a.join(', ')}]**. Giai đoạn 1: Xây dựng Max-Heap từ chỉ số \`${Math.floor(n / 2) - 1}\` về \`0\`.`);
 
-function genDfsSteps(start) {
-  const steps = [];
-  const visited = new Set();
-  const order = [];
+  function heapify(heapSize, i) {
+    let largest = i;
+    const left = 2 * i + 1;
+    const right = 2 * i + 2;
 
-  steps.push({
-    cells: [{ value: `Xuất phát: ${start}`, state: 'active' }],
-    description: `Đồ thị mẫu (đỉnh \`0..5\`). Bắt đầu **DFS** đệ quy từ đỉnh **${start}**.`
-  });
+    if (left < heapSize && a[left] > a[largest]) largest = left;
+    if (right < heapSize && a[right] > a[largest]) largest = right;
 
-  function dfs(u, depth) {
-    visited.add(u);
-    order.push(u);
-    steps.push({
-      cells: [
-        { value: `Thăm: ${u} (tầng ${depth})`, state: 'active' },
-        { value: `Thứ tự: ${order.join(' -> ')}`, state: 'done' }
-      ],
-      description: `Thăm đỉnh **${u}**, đánh dấu \`visited[${u}] = true\` và kiểm tra các đỉnh kề **[${(SAMPLE_GRAPH[u] || []).join(', ')}]**.`
-    });
-
-    for (const v of SAMPLE_GRAPH[u] || []) {
-      if (!visited.has(v)) {
-        dfs(v, depth + 1);
-        steps.push({
-          cells: [
-            { value: `Quay lui về: ${u}`, state: 'compare' },
-            { value: `Thứ tự: ${order.join(' -> ')}`, state: 'done' }
-          ],
-          description: `Quay lui (\`backtrack\`) từ nhánh con trở về đỉnh **${u}** để xét các nhánh kề còn lại.`
-        });
-      }
+    if (largest !== i) {
+      snap(heapSize, [i], [largest], `Vun đống tại nút \`${i}\` (\`${a[i]}\`): con \`${largest}\` (\`${a[largest]}\`) lớn hơn nên chuẩn bị đổi chỗ.`);
+      [a[i], a[largest]] = [a[largest], a[i]];
+      swapCount++;
+      snap(heapSize, [largest], [i], `**Đổi chỗ lần thứ ${swapCount}:** Hoán đổi \`a[${i}]\` và \`a[${largest}]\` -> **[${a.join(', ')}]**.`);
+      heapify(heapSize, largest);
     }
   }
 
-  dfs(start, 0);
+  for (let i = Math.floor(n / 2) - 1; i >= 0; i--) {
+    heapify(n, i);
+  }
+
+  snap(n, [0], [], `Đã dựng xong **Max-Heap**: **[${a.join(', ')}]** (phần tử lớn nhất **${a[0]}** nằm ở gốc).`);
+
+  for (let end = n - 1; end > 0; end--) {
+    [a[0], a[end]] = [a[end], a[0]];
+    swapCount++;
+    snap(
+      end,
+      [0],
+      [],
+      `**Đổi chỗ lần thứ ${swapCount}:** Đưa gốc Max-Heap **${a[end]}** về cuối heap (\`index = ${end}\`), thu nhỏ heap còn \`${end}\` phần tử.`
+    );
+    heapify(end, 0);
+  }
+
+  snap(0, [], [], `Hoàn tất **Heap Sort**: **[${a.join(', ')}]**. Tổng số lần đổi chỗ: **${swapCount}**.`);
   return steps;
 }
 
 function renderSimStep() {
   const counterEl = document.getElementById('sim-step-counter');
+  const swapEl = document.getElementById('sim-swap-counter');
   const visualEl = document.getElementById('sim-visual');
   const descEl = document.getElementById('sim-step-desc');
 
   if (!generatedSteps.length) {
     counterEl.textContent = 'Bước 0 / 0';
+    if (swapEl) swapEl.classList.add('hidden');
     visualEl.innerHTML = '<span class="subtitle">Chưa có kịch bản bước chạy.</span>';
     descEl.textContent = '';
     return;
@@ -916,15 +923,30 @@ function renderSimStep() {
   const step = generatedSteps[simStepIndex];
 
   counterEl.textContent = `Bước ${simStepIndex + 1} / ${generatedSteps.length}`;
-  visualEl.innerHTML = '';
 
-  (step.cells || []).forEach(c => {
-    const cell = document.createElement('div');
-    cell.className = 'sim-cell';
-    if (c.state) cell.classList.add(c.state);
-    cell.textContent = c.value;
-    visualEl.appendChild(cell);
-  });
+  if (swapEl) {
+    if (step.isSort) {
+      swapEl.classList.remove('hidden');
+      swapEl.textContent = `Đổi chỗ / dịch: ${step.swapCount || 0}`;
+    } else {
+      swapEl.classList.add('hidden');
+    }
+  }
+
+  if (step.type === 'tree' && window.TreeSim) {
+    window.TreeSim.render(visualEl, step);
+  } else if (step.type === 'graph' && window.GraphSim) {
+    window.GraphSim.render(visualEl, step);
+  } else {
+    visualEl.innerHTML = '';
+    (step.cells || []).forEach(c => {
+      const cell = document.createElement('div');
+      cell.className = 'sim-cell';
+      if (c.state) cell.classList.add(c.state);
+      cell.textContent = c.value;
+      visualEl.appendChild(cell);
+    });
+  }
 
   descEl.innerHTML = formatText(step.description || '');
   document.getElementById('btn-sim-prev').disabled = simStepIndex === 0;
@@ -961,7 +983,7 @@ function toggleSimAutoPlay() {
     } else {
       stopSimAutoPlay();
     }
-  }, 1150);
+  }, 1250);
 }
 
 // ===== TẢI CÂU HỎI & BẮT ĐẦU LÀM BÀI =====
@@ -1324,6 +1346,24 @@ function bindEvents() {
   document.querySelectorAll('input[name="quiz-mode"]').forEach(radio => {
     radio.addEventListener('change', () => {
       renderSubjectContentByMode();
+    });
+  });
+
+  // Mẫu xoay nhanh cho cây AVL
+  const AVL_PRESETS = {
+    LL: '30, 20, 10',
+    RR: '10, 20, 30',
+    LR: '30, 10, 20',
+    RL: '10, 30, 20'
+  };
+
+  document.querySelectorAll('.sim-preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const type = btn.getAttribute('data-avl-preset');
+      if (!AVL_PRESETS[type]) return;
+      document.getElementById('sim-custom-input').value = AVL_PRESETS[type];
+      stopSimAutoPlay();
+      buildDynamicSteps();
     });
   });
 
