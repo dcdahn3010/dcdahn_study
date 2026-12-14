@@ -6,8 +6,14 @@ let currentIndex = 0;
 let userAnswers = []; // Lưu index đáp án đã chốt
 let stagedAnswers = []; // Lưu index đáp án đang chọn tạm (chờ nhấn Enter xác nhận ở chế độ ôn luyện)
 let flaggedQuestions = new Set();
-let quizMode = 'chill'; // 'chill' hoặc 'exam'
+let quizMode = 'chill'; // 'chill' | 'exam' | 'handbook'
 let isReviewMode = false;
+
+// Trạng thái Sổ tay & Chạy mô tả thuật toán
+let handbookTopics = [];
+let currentTopicIndex = 0;
+let simStepIndex = 0;
+let simPlayInterval = null;
 
 // Đồng hồ bấm giờ
 let timerInterval = null;
@@ -18,6 +24,7 @@ let isTimerRunning = false;
 const views = {
   home: document.getElementById('view-home'),
   subject: document.getElementById('view-subject'),
+  handbook: document.getElementById('view-handbook'),
   quiz: document.getElementById('view-quiz'),
   result: document.getElementById('view-result')
 };
@@ -55,6 +62,12 @@ function showView(viewName) {
   Object.values(views).forEach(v => v.classList.add('hidden'));
   views[viewName].classList.remove('hidden');
   if (viewName !== 'quiz') stopTimer();
+  if (viewName !== 'handbook') stopSimAutoPlay();
+}
+
+function getSelectedMode() {
+  const checked = document.querySelector('input[name="quiz-mode"]:checked');
+  return checked ? checked.value : 'chill';
 }
 
 // ===== TRANG CHỦ: MÔN HỌC & TÌM KIẾM =====
@@ -78,41 +91,215 @@ function renderSubjects(list) {
   });
 }
 
-// ===== TRANG MÔN HỌC: CHỌN CHƯƠNG =====
+// ===== TRANG MÔN HỌC: CHỌN CHƯƠNG / SỔ TAY =====
 function openSubject(sub) {
   currentSubject = sub;
   document.getElementById('subject-title').textContent = sub.name;
   document.getElementById('subject-desc').textContent = sub.description || '';
+  renderSubjectContentByMode();
+  showView('subject');
+}
+
+function renderSubjectContentByMode() {
+  if (!currentSubject) return;
+  const mode = getSelectedMode();
+  const shuffleOpts = document.getElementById('quiz-shuffle-options');
+  const sectionTitle = document.getElementById('chapter-section-title');
 
   chapterList.innerHTML = '';
+
+  if (mode === 'handbook') {
+    shuffleOpts.classList.add('hidden');
+    sectionTitle.textContent = 'Sổ tay & Mô tả thuật toán';
+
+    const openHandbookItem = document.createElement('div');
+    openHandbookItem.className = 'chapter-item chapter-all';
+    openHandbookItem.innerHTML = `<span>📖 Mở sổ tay tóm tắt & chạy thuật toán</span><span>→</span>`;
+    openHandbookItem.addEventListener('click', () => openHandbook(0));
+    chapterList.appendChild(openHandbookItem);
+
+    loadHandbookData().then(topics => {
+      topics.forEach((t, idx) => {
+        const item = document.createElement('div');
+        item.className = 'chapter-item';
+        item.innerHTML = `<span>${t.chapter}: ${t.title}</span><span>→</span>`;
+        item.addEventListener('click', () => openHandbook(idx));
+        chapterList.appendChild(item);
+      });
+    });
+    return;
+  }
+
+  shuffleOpts.classList.remove('hidden');
+  sectionTitle.textContent = '';
 
   // Mục làm tất cả các chương
   const allItem = document.createElement('div');
   allItem.className = 'chapter-item chapter-all';
   allItem.innerHTML = `<span> Tổng hợp </span><span>→</span>`;
-  allItem.addEventListener('click', () => startQuizAll(sub));
+  allItem.addEventListener('click', () => startQuizAll(currentSubject));
   chapterList.appendChild(allItem);
 
   // Mục ôn lại câu hay sai (nếu có)
-  const wrongIds = getWrongIds(sub.id);
+  const wrongIds = getWrongIds(currentSubject.id);
   if (wrongIds.length > 0) {
     const wrongItem = document.createElement('div');
     wrongItem.className = 'chapter-item';
     wrongItem.innerHTML = `<span> câu sai (${wrongIds.length} câu)</span><span>→</span>`;
-    wrongItem.addEventListener('click', () => startQuizWrongSaved(sub, wrongIds));
+    wrongItem.addEventListener('click', () => startQuizWrongSaved(currentSubject, wrongIds));
     chapterList.appendChild(wrongItem);
   }
 
   // Danh sách từng chương
-  sub.chapters.forEach(chap => {
+  currentSubject.chapters.forEach(chap => {
     const item = document.createElement('div');
     item.className = 'chapter-item';
     item.innerHTML = `<span>${chap.title}</span><span>→</span>`;
     item.addEventListener('click', () => startQuizChapter(chap));
     chapterList.appendChild(item);
   });
+}
 
-  showView('subject');
+// ===== SỔ TAY & CHẠY MÔ TẢ THUẬT TOÁN =====
+async function loadHandbookData() {
+  if (handbookTopics.length > 0) return handbookTopics;
+  try {
+    const res = await fetch('data/dsa/handbook.json');
+    handbookTopics = await res.json();
+    return handbookTopics;
+  } catch (err) {
+    console.error('Lỗi tải data/dsa/handbook.json:', err);
+    handbookTopics = [];
+    return [];
+  }
+}
+
+async function openHandbook(startIdx = 0) {
+  const topics = await loadHandbookData();
+  if (!topics.length) {
+    alert('Chưa có dữ liệu trong data/dsa-handbook.json');
+    return;
+  }
+
+  currentTopicIndex = Math.max(0, Math.min(startIdx, topics.length - 1));
+  simStepIndex = 0;
+  stopSimAutoPlay();
+
+  document.getElementById('handbook-title').textContent = `Sổ tay ${currentSubject ? currentSubject.name : 'DSA'}`;
+  document.getElementById('handbook-subtitle').textContent =
+    'Tóm tắt trọng tâm, độ phức tạp và mô tả từng bước thuật toán';
+
+  renderHandbookTopicList();
+  renderCurrentTopic();
+  showView('handbook');
+}
+
+function renderHandbookTopicList() {
+  const listEl = document.getElementById('handbook-topic-list');
+  listEl.innerHTML = '';
+
+  handbookTopics.forEach((t, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'handbook-topic-btn';
+    if (idx === currentTopicIndex) btn.classList.add('active');
+    btn.textContent = `${t.chapter} • ${t.title}`;
+    btn.addEventListener('click', () => {
+      stopSimAutoPlay();
+      currentTopicIndex = idx;
+      simStepIndex = 0;
+      renderHandbookTopicList();
+      renderCurrentTopic();
+    });
+    listEl.appendChild(btn);
+  });
+}
+
+function renderCurrentTopic() {
+  const topic = handbookTopics[currentTopicIndex];
+  if (!topic) return;
+
+  document.getElementById('topic-heading').textContent = topic.title;
+  document.getElementById('topic-complexity').textContent = topic.complexity || '';
+  document.getElementById('topic-summary').textContent = topic.summary || '';
+
+  const pointsEl = document.getElementById('topic-key-points');
+  pointsEl.innerHTML = '';
+  (topic.keyPoints || []).forEach(pt => {
+    const li = document.createElement('li');
+    li.innerHTML = formatText(pt);
+    pointsEl.appendChild(li);
+  });
+
+  renderSimStep();
+  renderMath(document.getElementById('view-handbook'));
+}
+
+function renderSimStep() {
+  const topic = handbookTopics[currentTopicIndex];
+  const steps = (topic && topic.steps) || [];
+  const counterEl = document.getElementById('sim-step-counter');
+  const visualEl = document.getElementById('sim-visual');
+  const descEl = document.getElementById('sim-step-desc');
+
+  if (!steps.length) {
+    counterEl.textContent = 'Bước 0 / 0';
+    visualEl.innerHTML = '<span class="subtitle">Chưa có kịch bản bước chạy.</span>';
+    descEl.textContent = '';
+    return;
+  }
+
+  simStepIndex = Math.max(0, Math.min(simStepIndex, steps.length - 1));
+  const step = steps[simStepIndex];
+
+  counterEl.textContent = `Bước ${simStepIndex + 1} / ${steps.length}`;
+  visualEl.innerHTML = '';
+
+  (step.cells || []).forEach(c => {
+    const cell = document.createElement('div');
+    cell.className = 'sim-cell';
+    if (c.state) cell.classList.add(c.state);
+    cell.textContent = c.value;
+    visualEl.appendChild(cell);
+  });
+
+  descEl.innerHTML = formatText(step.description || '');
+  document.getElementById('btn-sim-prev').disabled = simStepIndex === 0;
+  document.getElementById('btn-sim-next').disabled = simStepIndex === steps.length - 1;
+}
+
+function stopSimAutoPlay() {
+  clearInterval(simPlayInterval);
+  simPlayInterval = null;
+  const btnPlay = document.getElementById('btn-sim-play');
+  if (btnPlay) btnPlay.textContent = 'Chạy';
+}
+
+function toggleSimAutoPlay() {
+  const topic = handbookTopics[currentTopicIndex];
+  const steps = (topic && topic.steps) || [];
+  if (!steps.length) return;
+
+  if (simPlayInterval) {
+    stopSimAutoPlay();
+    return;
+  }
+
+  const btnPlay = document.getElementById('btn-sim-play');
+  btnPlay.textContent = 'Tạm dừng';
+
+  if (simStepIndex >= steps.length - 1) {
+    simStepIndex = 0;
+    renderSimStep();
+  }
+
+  simPlayInterval = setInterval(() => {
+    if (simStepIndex < steps.length - 1) {
+      simStepIndex++;
+      renderSimStep();
+    } else {
+      stopSimAutoPlay();
+    }
+  }, 1100);
 }
 
 // ===== TẢI CÂU HỎI & BẮT ĐẦU LÀM BÀI =====
@@ -157,7 +344,8 @@ async function startQuizWrongSaved(sub, wrongIds) {
 }
 
 function initQuiz(rawQuestions, title) {
-  quizMode = document.querySelector('input[name="quiz-mode"]:checked').value;
+  const selectedMode = getSelectedMode();
+  quizMode = selectedMode === 'exam' ? 'exam' : 'chill';
   const shuffleQ = document.getElementById('opt-shuffle-q').checked;
   const shuffleA = document.getElementById('opt-shuffle-a').checked;
 
@@ -479,7 +667,40 @@ function bindEvents() {
   document.getElementById('btn-home').addEventListener('click', () => showView('home'));
   document.getElementById('btn-back-home').addEventListener('click', () => showView('home'));
   document.getElementById('btn-back-subject').addEventListener('click', () => openSubject(currentSubject));
+  document.getElementById('btn-back-subject-from-handbook').addEventListener('click', () => openSubject(currentSubject));
   document.getElementById('btn-result-back').addEventListener('click', () => openSubject(currentSubject));
+
+  document.querySelectorAll('input[name="quiz-mode"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      renderSubjectContentByMode();
+    });
+  });
+
+  // Điều khiển sổ tay mô phỏng
+  document.getElementById('btn-sim-prev').addEventListener('click', () => {
+    stopSimAutoPlay();
+    if (simStepIndex > 0) {
+      simStepIndex--;
+      renderSimStep();
+    }
+  });
+
+  document.getElementById('btn-sim-next').addEventListener('click', () => {
+    stopSimAutoPlay();
+    const topic = handbookTopics[currentTopicIndex];
+    const steps = (topic && topic.steps) || [];
+    if (simStepIndex < steps.length - 1) {
+      simStepIndex++;
+      renderSimStep();
+    }
+  });
+
+  document.getElementById('btn-sim-play').addEventListener('click', toggleSimAutoPlay);
+  document.getElementById('btn-sim-reset').addEventListener('click', () => {
+    stopSimAutoPlay();
+    simStepIndex = 0;
+    renderSimStep();
+  });
 
   btnTheme.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme');

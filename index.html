@@ -44,16 +44,59 @@
           <div class="radio-group">
             <label><input type="radio" name="quiz-mode" value="chill" checked> Ôn luyện</label>
             <label><input type="radio" name="quiz-mode" value="exam"> Thi thử</label>
+            <label><input type="radio" name="quiz-mode" value="handbook"> Sổ tay</label>
           </div>
         </div>
-        <div class="setting-group checkboxes">
+        <div class="setting-group checkboxes" id="quiz-shuffle-options">
           <label><input type="checkbox" id="opt-shuffle-q" checked> Trộn câu hỏi</label>
           <label><input type="checkbox" id="opt-shuffle-a"> Trộn đáp án</label>
         </div>
       </div>
 
-      <h3></h3>
+      <h3 id="chapter-section-title"></h3>
       <div id="chapter-list" class="chapter-list"></div>
+    </section>
+
+    <!-- 2B. TRANG SỔ TAY & CHẠY MÔ TẢ THUẬT TOÁN -->
+    <section id="view-handbook" class="view hidden">
+      <button class="btn-back" id="btn-back-subject-from-handbook">← Quay lại môn học</button>
+      <h2 id="handbook-title">Sổ tay thuật toán</h2>
+      <p id="handbook-subtitle" class="subtitle"></p>
+
+      <div class="handbook-layout">
+        <aside class="handbook-sidebar">
+          <h4>Chủ đề & Thuật toán</h4>
+          <div id="handbook-topic-list" class="handbook-topic-list"></div>
+        </aside>
+
+        <div class="handbook-main">
+          <div class="handbook-card">
+            <div class="handbook-header">
+              <h3 id="topic-heading">Chọn một thuật toán</h3>
+              <span id="topic-complexity" class="complexity-badge"></span>
+            </div>
+            <p id="topic-summary" class="topic-summary"></p>
+            <ul id="topic-key-points" class="topic-points"></ul>
+          </div>
+
+          <div class="handbook-card sim-card">
+            <div class="sim-top">
+              <strong>Mô tả từng bước thuật toán</strong>
+              <span id="sim-step-counter" class="step-counter">Bước 0 / 0</span>
+            </div>
+
+            <div id="sim-visual" class="sim-visual"></div>
+            <div id="sim-step-desc" class="sim-step-desc"></div>
+
+            <div class="sim-controls">
+              <button id="btn-sim-prev" class="btn-nav">←</button>
+              <button id="btn-sim-play" class="btn-primary">Chạy</button>
+              <button id="btn-sim-reset" class="btn-secondary">Đặt lại</button>
+              <button id="btn-sim-next" class="btn-nav">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 3. TRANG LÀM BÀI TRẮC NGHIỆM -->

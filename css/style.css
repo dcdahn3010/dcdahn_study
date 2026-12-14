@@ -285,6 +285,153 @@ button:disabled {
   font-weight: 600;
 }
 
+/* Sổ tay & Chạy mô tả thuật toán */
+.handbook-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.handbook-sidebar,
+.handbook-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.handbook-sidebar h4 {
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.handbook-topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.handbook-topic-btn {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.handbook-topic-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.handbook-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.complexity-badge {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-family: monospace;
+  color: var(--primary);
+}
+
+.topic-summary {
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.topic-points {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+.sim-card {
+  margin-top: 18px;
+}
+
+.sim-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.step-counter {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.sim-visual {
+  min-height: 92px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.sim-cell {
+  min-width: 44px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  font-family: monospace;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sim-cell.active {
+  border-color: var(--primary);
+  background: rgba(37, 99, 235, 0.14);
+}
+
+.sim-cell.compare {
+  border-color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.sim-cell.done {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+.sim-step-desc {
+  background: var(--bg);
+  border-left: 4px solid var(--primary);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+}
+
+.sim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
 /* Trang làm bài */
 .quiz-header {
   display: flex;
@@ -501,7 +648,8 @@ button:disabled {
 
 /* Responsive cho điện thoại */
 @media (max-width: 768px) {
-  .quiz-layout {
+  .quiz-layout,
+  .handbook-layout {
     grid-template-columns: 1fr;
   }
   #search-input {

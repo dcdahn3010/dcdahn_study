@@ -1,0 +1,260 @@
+[
+  {
+    "chapter": "Ch.2",
+    "title": "Stack (LIFO)",
+    "complexity": "Time: O(1) push/pop | Space: O(n)",
+    "summary": "Vào sau ra trước (Last-In, First-Out). Thao tác chính ở đỉnh `top`: `push`, `pop`, `top/peek`.",
+    "keyPoints": [
+      "Dùng cho khử đệ quy, duyệt theo chiều sâu (`DFS`), kiểm tra ngoặc và biểu thức.",
+      "Khi đọc code C++, chú ý thứ tự `pop` ra sẽ đảo ngược thứ tự lúc `push` vào."
+    ],
+    "steps": [
+      {
+        "cells": [
+          { "value": "10 (top)", "state": "active" }
+        ],
+        "description": "`push(10)`: Đẩy **10** vào ngăn xếp rỗng."
+      },
+      {
+        "cells": [
+          { "value": "10", "state": "" },
+          { "value": "25 (top)", "state": "active" }
+        ],
+        "description": "`push(25)`: Đẩy **25** lên trên **10**."
+      },
+      {
+        "cells": [
+          { "value": "10 (top)", "state": "done" }
+        ],
+        "description": "`pop()`: Lấy **25** ra trước (LIFO), đỉnh mới là **10**."
+      }
+    ]
+  },
+  {
+    "chapter": "Ch.2",
+    "title": "Queue (FIFO)",
+    "complexity": "Time: O(1) enqueue/dequeue | Space: O(n)",
+    "summary": "Vào trước ra trước (First-In, First-Out). Thêm ở cuối (`rear`), lấy ra ở đầu (`front`).",
+    "keyPoints": [
+      "Ứng dụng cốt lõi của duyệt theo chiều rộng (`BFS`) và lập lịch hàng đợi.",
+      "Cẩn thận điều kiện tràn hoặc rỗng ở hàng đợi vòng (`circular queue`)."
+    ],
+    "steps": [
+      {
+        "cells": [
+          { "value": "[F] A", "state": "active" },
+          { "value": "[R] B", "state": "active" }
+        ],
+        "description": "Đưa **A** rồi **B** vào hàng đợi: **A** ở đầu (`front`), **B** ở cuối (`rear`)."
+      },
+      {
+        "cells": [
+          { "value": "[F/R] B", "state": "done" }
+        ],
+        "description": "`dequeue()`: **A** ra trước vì vào trước; **B** trở thành phần tử đầu."
+      }
+    ]
+  },
+  {
+    "chapter": "Ch.3",
+    "title": "Binary Search",
+    "complexity": "Time: O(log n) | Space: O(1)",
+    "summary": "Áp dụng trên mảng **đã sắp xếp**, mỗi bước chia đôi phạm vi tìm kiếm `[left, right]` quanh `mid`.",
+    "keyPoints": [
+      "Điều kiện bắt buộc: mảng đơn điệu (tăng/giảm).",
+      "Cập nhật `left = mid + 1` hoặc `right = mid - 1` để tránh lặp vô hạn."
+    ],
+    "steps": [
+      {
+        "cells": [
+          { "value": "2 [L]", "state": "active" },
+          { "value": "5", "state": "" },
+          { "value": "9 [M]", "state": "compare" },
+          { "value": "14", "state": "" },
+          { "value": "20 [R]", "state": "active" }
+        ],
+        "description": "Tìm `target = 14`: `L=0, R=4, M=2` (`a[2] = 9 < 14`) nên dời `L = M + 1 = 3`."
+      },
+      {
+        "cells": [
+          { "value": "2", "state": "" },
+          { "value": "5", "state": "" },
+          { "value": "9", "state": "" },
+          { "value": "14 [M]", "state": "done" },
+          { "value": "20", "state": "" }
+        ],
+        "description": "`L=3, R=4, M=3`: `a[3] = 14` khớp `target` — tìm thấy tại chỉ số `3`."
+      }
+    ]
+  },
+  {
+    "chapter": "Ch.3",
+    "title": "Bubble Sort",
+    "complexity": "Time: O(n^2) | Space: O(1)",
+    "summary": "So sánh từng cặp phần tử liền kề và đổi chỗ nếu sai thứ tự, đẩy phần tử lớn nhất về cuối mỗi lượt.",
+    "keyPoints": [
+      "Thuật toán **ổn định** (stable): chỉ đổi chỗ khi `a[j] > a[j+1]` nghiêm ngặt.",
+      "Sau lượt thứ `i`, `i` phần tử cuối mảng đã về đúng vị trí."
+    ],
+    "steps": [
+      {
+        "cells": [
+          { "value": "5", "state": "compare" },
+          { "value": "3", "state": "compare" },
+          { "value": "8", "state": "" },
+          { "value": "1", "state": "" }
+        ],
+        "description": "Lượt 1: So sánh `5` và `3` -> `5 > 3` nên đổi chỗ."
+      },
+      {
+        "cells": [
+          { "value": "3", "state": "" },
+          { "value": "5", "state": "" },
+          { "value": "1", "state": "compare" },
+          { "value": "8", "state": "done" }
+        ],
+        "description": "Kết thúc lượt 1: `8` đã nằm đúng vị trí cuối mảng."
+      }
+    ]
+  },
+  {
+    "chapter": "Ch.3",
+    "title": "Quick Sort (Lomuto)",
+    "complexity": "Time: O(n log n) avg, O(n^2) worst | Space: O(log n)",
+    "summary": "Chọn một phần tử làm `pivot`, phân hoạch mảng sao cho các phần tử nhỏ hơn/bằng `pivot` nằm bên trái, lớn hơn nằm bên phải rồi đệ quy hai nửa.",
+    "keyPoints": [
+      "Không ổn định (unstable) khi phân hoạch đổi chỗ các phần tử xa nhau.",
+      "Chọn `pivot` xấu (mảng đã sắp xếp với `pivot` biên) dễ đẩy độ phức tạp về `O(n^2)`."
+    ],
+    "steps": [
+      {
+        "cells": [
+          { "value": "10", "state": "compare" },
+          { "value": "80", "state": "" },
+          { "value": "30", "state": "" },
+          { "value": "90", "state": "" },
+          { "value": "50 [pivot]", "state": "active" }
+        ],
+        "description": "Chọn `pivot = 50` ở cuối: bắt đầu duyệt từ trái qua với `i = -1`."
+      },
+      {
+        "cells": [
+          { "value": "10", "state": "done" },
+          { "value": "30", "state": "done" },
+          { "value": "50 [pivot]", "state": "active" },
+          { "value": "90", "state": "" },
+          { "value": "80", "state": "" }
+        ],
+        "description": "Sau khi duyệt xong `< 50`, đưa `pivot = 50` về vị trí đúng giữa `30` và `90`."
+      }
+    ]
+  },
+  {
+    "chapter": "Ch.4",
+    "title": "Binary Search Tree (BST)",
+    "complexity": "Time: O(h) -> O(log n) cân bằng, O(n) lệch | Space: O(h)",
+    "summary": "Cây nhị phân tìm kiếm: mọi khóa ở cây con trái **nhỏ hơn** nút gốc, mọi khóa ở cây con phải **lớn hơn** nút gốc.",
+    "keyPoints": [
+      "Duyệt trung tố (`In-order`: Left -> Node -> Right) trên BST luôn cho dãy giá trị **tăng dần**.",
+      "Khi xóa nút có đủ 2 con, thay bằng nút nhỏ nhất cây con phải (`inorder successor`) hoặc lớn nhất cây con trái."
+    ],
+    "steps": [
+      {
+        "cells": [
+          { "value": "Root: 20", "state": "compare" },
+          { "value": "Left: 10", "state": "" },
+          { "value": "Right: 30", "state": "" }
+        ],
+        "description": "Chèn `25`: so sánh `25 > 20` -> rẽ sang nhánh phải (`30`)."
+      },
+      {
+        "cells": [
+          { "value": "Root: 20", "state": "" },
+          { "value": "Right: 30", "state": "compare" },
+          { "value": "Left của 30: 25", "state": "done" }
+        ],
+        "description": "So sánh `25 < 30` -> đặt `25` làm con trái của `30` để giữ tính chất BST."
+      }
+    ]
+  },
+  {
+    "chapter": "Ch.4",
+    "title": "AVL Tree (Cân bằng)",
+    "complexity": "Time: O(log n) tìm/thêm/xóa | Space: O(n)",
+    "summary": "BST tự cân bằng có hệ số cân bằng `BF = height(Left) - height(Right)` thuộc `{-1, 0, 1}` tại mọi nút.",
+    "keyPoints": [
+      "`BF > 1` là lệch trái; `BF < -1` là lệch phải.",
+      "Bốn trường hợp xoay cơ bản: `LL` (xoay phải), `RR` (xoay trái), `LR` (xoay trái rồi phải), `RL` (xoay phải rồi trái)."
+    ],
+    "steps": [
+      {
+        "cells": [
+          { "value": "30 (BF=+2)", "state": "compare" },
+          { "value": "20 (BF=+1)", "state": "active" },
+          { "value": "10", "state": "active" }
+        ],
+        "description": "Chèn lệch trái (`LL`): `30` mất cân bằng (`BF = +2`), con trái `20` có `BF >= 0`."
+      },
+      {
+        "cells": [
+          { "value": "Root: 20", "state": "done" },
+          { "value": "Left: 10", "state": "" },
+          { "value": "Right: 30", "state": "" }
+        ],
+        "description": "Thực hiện xoay phải (`Right Rotate`) quanh `30`: `20` lên làm gốc, `30` thành con phải của `20`."
+      }
+    ]
+  },
+  {
+    "chapter": "Ch.5",
+    "title": "DFS (Depth-First Search)",
+    "complexity": "Time: O(V + E) | Space: O(V)",
+    "summary": "Duyệt đồ thị đi sâu hết một nhánh trước khi quay lui (`backtrack`) sang nhánh khác, dùng đệ quy hoặc `Stack`.",
+    "keyPoints": [
+      "Dùng để kiểm tra chu trình, thành phần liên thông, sắp xếp tô-pô (`Topological Sort`) trên DAG.",
+      "Nếu dùng `Stack` lặp thay cho đệ quy, thứ tự thăm đỉnh kề có thể đảo chiều so với đệ quy."
+    ],
+    "steps": [
+      {
+        "cells": [
+          { "value": "0 (visited)", "state": "done" },
+          { "value": "Stack: [0]", "state": "active" }
+        ],
+        "description": "Bắt đầu từ `0`, đánh dấu `visited[0] = true` và đi sâu sang đỉnh kề đầu tiên `1`."
+      },
+      {
+        "cells": [
+          { "value": "0 -> 1 -> 3", "state": "done" },
+          { "value": "Backtrack về 1 -> 2", "state": "compare" }
+        ],
+        "description": "Từ `3` hết nhánh chưa thăm nên quay lui (`backtrack`) để thăm nhánh `2`."
+      }
+    ]
+  },
+  {
+    "chapter": "Ch.5",
+    "title": "BFS (Breadth-First Search)",
+    "complexity": "Time: O(V + E) | Space: O(V)",
+    "summary": "Duyệt đồ thị theo từng tầng khoảng cách từ đỉnh nguồn bằng cấu trúc `Queue`.",
+    "keyPoints": [
+      "Phải đánh dấu `visited` ngay lúc đẩy vào `Queue` để tránh đẩy trùng đỉnh.",
+      "Tìm đường đi ngắn nhất theo số cạnh trên đồ thị không trọng số."
+    ],
+    "steps": [
+      {
+        "cells": [
+          { "value": "0 (visited)", "state": "done" },
+          { "value": "Q: [1, 2]", "state": "active" }
+        ],
+        "description": "Xuất phát từ `0`: đưa các đỉnh kề `1, 2` vào hàng đợi."
+      },
+      {
+        "cells": [
+          { "value": "0, 1 (visited)", "state": "done" },
+          { "value": "Q: [2, 3]", "state": "active" }
+        ],
+        "description": "Lấy `1` khỏi `Queue`, thăm đỉnh kề chưa thăm `3` và đẩy `3` vào cuối `Queue`."
+      }
+    ]
+  }
+]
