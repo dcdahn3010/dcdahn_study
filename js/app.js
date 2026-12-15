@@ -331,6 +331,16 @@ function setupTopicInputsAndRun(resetDefaults = true) {
   renderMath(document.getElementById('view-handbook'));
 }
 
+function buildBalancedQuickSort(sorted) {
+  if (sorted.length <= 1) return [...sorted];
+  const mid = Math.floor(sorted.length / 2);
+  const pivot = sorted[mid];
+  const left = buildBalancedQuickSort(sorted.slice(0, mid));
+  const right = buildBalancedQuickSort(sorted.slice(mid + 1));
+  const rightPre = right.length > 1 ? [right[right.length - 1], ...right.slice(0, -1)] : right;
+  return [...left, ...rightPre, pivot];
+}
+
 function randomizeTopicInputs() {
   const topic = handbookTopics[currentTopicIndex];
   if (!topic) return;
@@ -348,6 +358,14 @@ function randomizeTopicInputs() {
     'shell-sort'
   ]);
 
+  const randArr = (len, min = 1, max = 50) => {
+    const set = new Set();
+    while (set.size < len) {
+      set.add(Math.floor(Math.random() * (max - min + 1)) + min);
+    }
+    return [...set];
+  };
+
   const isSortTopic = SORTING_TOPIC_IDS.has(topic.id);
   const mode = isSortTopic && randomModeSelect ? randomModeSelect.value : 'normal';
 
@@ -358,23 +376,28 @@ function randomizeTopicInputs() {
       .filter(Boolean).length || 6;
     const len = Math.max(3, Math.min(currentLen, 9));
 
-    const arr = mode === 'best'
-      ? Array.from({ length: len }, (_, i) => (i + 1) * 10)
-      : Array.from({ length: len }, (_, i) => (len - i) * 10);
+    const sortedAsc = randArr(len, 1, 90).sort((a, b) => a - b);
+    let arr;
+
+    if (topic.id === 'quick-sort') {
+      // Lomuto lấy phần tử cuối làm pivot: chia đôi cân bằng là Best, đã sắp xếp là Worst
+      arr = mode === 'best' ? buildBalancedQuickSort(sortedAsc) : sortedAsc;
+    } else if (topic.id === 'heap-sort') {
+      // Mảng giảm dần đã thỏa Max-Heap sẵn (0 swap khi dựng heap)
+      arr = mode === 'best' ? [...sortedAsc].reverse() : sortedAsc;
+    } else if (topic.id === 'selection-sort' && mode === 'worst') {
+      // Đưa phần tử nhỏ nhất ra cuối để gây tối đa (n - 1) lần đổi chỗ
+      arr = [...sortedAsc.slice(1), sortedAsc[0]];
+    } else {
+      // Insertion Sort & Bubble Sort: tăng dần là Best, giảm dần là Worst
+      arr = mode === 'best' ? sortedAsc : [...sortedAsc].reverse();
+    }
 
     mainInput.value = arr.join(', ');
     stopSimAutoPlay();
     buildDynamicSteps();
     return;
   }
-
-  const randArr = (len, min = 1, max = 50) => {
-    const set = new Set();
-    while (set.size < len) {
-      set.add(Math.floor(Math.random() * (max - min + 1)) + min);
-    }
-    return [...set];
-  };
 
   if (topic.id === 'binary-search') {
     const arr = randArr(7, 2, 60).sort((a, b) => a - b);
@@ -398,12 +421,14 @@ function randomizeTopicInputs() {
 function parseNumberList(raw, fallback) {
   const nums = raw
     .split(/[\s,;]+/)
-    .map(s => Number(s.trim()))
+    .map(s => s.trim())
+    .filter(Boolean)
+    .map(Number)
     .filter(n => !Number.isNaN(n));
   return nums.length > 0 ? nums.slice(0, 9) : fallback;
 }
 
-function buildDynamicSteps() {
+function buildDynamicSteps(syncInputText = true) {
   const topic = handbookTopics[currentTopicIndex];
   if (!topic) return;
 
@@ -419,8 +444,11 @@ function buildDynamicSteps() {
       break;
     case 'binary-search': {
       const arr = parseNumberList(rawInput, [2, 5, 9, 14, 20, 27, 35]).sort((a, b) => a - b);
-      document.getElementById('sim-custom-input').value = arr.join(', ');
-      const target = Number(rawTarget.trim());
+      if (syncInputText) {
+        document.getElementById('sim-custom-input').value = arr.join(', ');
+      }
+      const trimmedTarget = rawTarget.trim();
+      const target = trimmedTarget === '' ? NaN : Number(trimmedTarget);
       generatedSteps = genBinarySearchSteps(arr, Number.isNaN(target) ? arr[Math.floor(arr.length / 2)] : target);
       break;
     }
@@ -1424,20 +1452,27 @@ function bindEvents() {
     randomizeTopicInputs();
   });
 
-  document.getElementById('sim-custom-input').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      stopSimAutoPlay();
-      buildDynamicSteps();
-    }
-  });
+  const simCustomInput = document.getElementById('sim-custom-input');
+  const simTargetInput = document.getElementById('sim-target-input');
 
-  document.getElementById('sim-target-input').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
+  [simCustomInput, simTargetInput].forEach(inputEl => {
+    inputEl.addEventListener('input', () => {
       stopSimAutoPlay();
-      buildDynamicSteps();
-    }
+      buildDynamicSteps(false);
+    });
+
+    inputEl.addEventListener('change', () => {
+      stopSimAutoPlay();
+      buildDynamicSteps(true);
+    });
+
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        stopSimAutoPlay();
+        buildDynamicSteps(true);
+      }
+    });
   });
 
   document.getElementById('btn-sim-prev').addEventListener('click', () => {
@@ -1459,8 +1494,7 @@ function bindEvents() {
   document.getElementById('btn-sim-play').addEventListener('click', toggleSimAutoPlay);
   document.getElementById('btn-sim-reset').addEventListener('click', () => {
     stopSimAutoPlay();
-    simStepIndex = 0;
-    renderSimStep();
+    buildDynamicSteps(true);
   });
 
   btnTheme.addEventListener('click', () => {
