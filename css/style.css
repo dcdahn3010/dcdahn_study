@@ -747,3 +747,13 @@ button:disabled {
     width: 140px;
   }
 }
+
+/* Làm dịu inline code ở chế độ sáng */
+body:not(.dark):not([data-theme="dark"]) :not(pre):not(#question-code-wrap) > code,
+[data-theme="light"] :not(pre):not(#question-code-wrap) > code {
+  background-color: #eef2f6 !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 5px !important;
+  padding: 1px 6px !important;
+}

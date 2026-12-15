@@ -927,7 +927,7 @@ function renderSimStep() {
   if (swapEl) {
     if (step.isSort) {
       swapEl.classList.remove('hidden');
-      swapEl.textContent = `Đổi chỗ / dịch: ${step.swapCount || 0}`;
+      swapEl.textContent = `Lượt: ${step.swapCount || 0}`;
     } else {
       swapEl.classList.add('hidden');
     }
