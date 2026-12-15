@@ -748,12 +748,22 @@ button:disabled {
   }
 }
 
-/* Làm dịu inline code ở chế độ sáng */
-body:not(.dark):not([data-theme="dark"]) :not(pre):not(#question-code-wrap) > code,
-[data-theme="light"] :not(pre):not(#question-code-wrap) > code {
+/* 1. Mặc định (Chế độ sáng) */
+:not(pre):not(#question-code-wrap) > code {
   background-color: #eef2f6 !important;
   color: #1e293b !important;
   border: 1px solid #cbd5e1 !important;
   border-radius: 5px !important;
-  padding: 1px 6px !important;
+  padding: 2px 6px !important;
+}
+
+/* 2. Khi bật chế độ tối (tự động bắt mọi kiểu class/attribute dark mode phổ biến) */
+html.dark :not(pre):not(#question-code-wrap) > code,
+body.dark :not(pre):not(#question-code-wrap) > code,
+.dark-mode :not(pre):not(#question-code-wrap) > code,
+.theme-dark :not(pre):not(#question-code-wrap) > code,
+[data-theme="dark"] :not(pre):not(#question-code-wrap) > code {
+  background-color: rgba(56, 189, 248, 0.12) !important;
+  color: #38bdf8 !important;
+  border: 1px solid rgba(56, 189, 248, 0.25) !important;
 }
