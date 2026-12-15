@@ -4,7 +4,6 @@ let currentSubject = null;
 let questions = [];
 let currentIndex = 0;
 let userAnswers = [];
-let stagedAnswers = [];
 let flaggedQuestions = new Set();
 let quizMode = 'chill'; // 'chill' | 'exam' | 'handbook'
 let isReviewMode = false;
@@ -1132,7 +1131,6 @@ function initQuiz(rawQuestions, title) {
 
   currentIndex = 0;
   userAnswers = new Array(questions.length).fill(null);
-  stagedAnswers = new Array(questions.length).fill(null);
   flaggedQuestions.clear();
   isReviewMode = false;
 
@@ -1147,7 +1145,6 @@ function initQuiz(rawQuestions, title) {
 function renderQuestion() {
   const q = questions[currentIndex];
   const userAns = userAnswers[currentIndex];
-  const stagedAns = stagedAnswers[currentIndex];
 
   document.getElementById('question-counter').textContent = `Câu ${currentIndex + 1} / ${questions.length}`;
 
@@ -1195,13 +1192,11 @@ function renderQuestion() {
       btn.disabled = true;
       if (idx === q.answer) btn.classList.add('correct');
       else if (idx === userAns) btn.classList.add('wrong');
-    } else if (quizMode === 'chill') {
-      if (stagedAns === idx) btn.classList.add('selected');
     } else if (userAns === idx) {
       btn.classList.add('selected');
     }
 
-    btn.addEventListener('click', () => handleOptionClick(idx));
+    btn.addEventListener('click', () => selectOption(idx));
     optionsEl.appendChild(btn);
   });
 
@@ -1229,35 +1224,11 @@ function renderQuestion() {
   renderPalette();
 }
 
-function handleOptionClick(idx) {
-  if (isReviewMode) return;
-  if (quizMode === 'chill' && userAnswers[currentIndex] !== null) return;
-
-  if (quizMode === 'chill') {
-    stagedAnswers[currentIndex] = idx;
-    renderQuestion();
-  } else {
-    selectOption(idx);
-  }
-}
-
-function confirmChillAnswer() {
-  if (isReviewMode || quizMode !== 'chill') return false;
-  if (userAnswers[currentIndex] !== null) return false;
-
-  const chosen = stagedAnswers[currentIndex];
-  if (chosen === null || chosen === undefined) return false;
-
-  selectOption(chosen);
-  return true;
-}
-
 function selectOption(idx) {
   if (isReviewMode) return;
   if (quizMode === 'chill' && userAnswers[currentIndex] !== null) return;
 
   userAnswers[currentIndex] = idx;
-  stagedAnswers[currentIndex] = idx;
 
   const q = questions[currentIndex];
   if (quizMode === 'chill' && currentSubject) {
@@ -1573,20 +1544,13 @@ function bindEvents() {
       const optIdx = Number(e.key) - 1;
       if (optIdx < q.options.length) {
         e.preventDefault();
-        handleOptionClick(optIdx);
+        selectOption(optIdx);
       }
       return;
     }
 
     if (e.key === 'Enter') {
       e.preventDefault();
-      if (!isReviewMode && quizMode === 'chill' && userAnswers[currentIndex] === null) {
-        if (stagedAnswers[currentIndex] !== null) {
-          confirmChillAnswer();
-        }
-        return;
-      }
-
       if (currentIndex < questions.length - 1) {
         goNextQuestion();
       }
