@@ -249,8 +249,26 @@ function setupTopicInputsAndRun(resetDefaults = true) {
   const mainInput = document.getElementById('sim-custom-input');
   const targetInput = document.getElementById('sim-target-input');
   const avlPresets = document.getElementById('sim-avl-presets');
+  const randomModeSelect = document.getElementById('sim-random-mode');
   targetInput.classList.add('hidden');
   if (avlPresets) avlPresets.classList.toggle('hidden', topic.id !== 'avl');
+
+  const SORTING_TOPIC_IDS = new Set([
+    'selection-sort',
+    'insertion-sort',
+    'bubble-sort',
+    'quick-sort',
+    'heap-sort',
+    'merge-sort',
+    'shell-sort'
+  ]);
+  const isSortTopic = SORTING_TOPIC_IDS.has(topic.id);
+  if (randomModeSelect) {
+    randomModeSelect.classList.toggle('hidden', !isSortTopic);
+    if (!isSortTopic || resetDefaults) {
+      randomModeSelect.value = 'normal';
+    }
+  }
 
   if (resetDefaults) {
     switch (topic.id) {
@@ -312,11 +330,43 @@ function setupTopicInputsAndRun(resetDefaults = true) {
   buildDynamicSteps();
   renderMath(document.getElementById('view-handbook'));
 }
+
 function randomizeTopicInputs() {
   const topic = handbookTopics[currentTopicIndex];
   if (!topic) return;
   const mainInput = document.getElementById('sim-custom-input');
   const targetInput = document.getElementById('sim-target-input');
+  const randomModeSelect = document.getElementById('sim-random-mode');
+
+  const SORTING_TOPIC_IDS = new Set([
+    'selection-sort',
+    'insertion-sort',
+    'bubble-sort',
+    'quick-sort',
+    'heap-sort',
+    'merge-sort',
+    'shell-sort'
+  ]);
+
+  const isSortTopic = SORTING_TOPIC_IDS.has(topic.id);
+  const mode = isSortTopic && randomModeSelect ? randomModeSelect.value : 'normal';
+
+  if (isSortTopic && (mode === 'best' || mode === 'worst')) {
+    const currentLen = mainInput.value
+      .split(/[\s,;]+/)
+      .map(s => s.trim())
+      .filter(Boolean).length || 6;
+    const len = Math.max(3, Math.min(currentLen, 9));
+
+    const arr = mode === 'best'
+      ? Array.from({ length: len }, (_, i) => (i + 1) * 10)
+      : Array.from({ length: len }, (_, i) => (len - i) * 10);
+
+    mainInput.value = arr.join(', ');
+    stopSimAutoPlay();
+    buildDynamicSteps();
+    return;
+  }
 
   const randArr = (len, min = 1, max = 50) => {
     const set = new Set();
@@ -1368,12 +1418,11 @@ function bindEvents() {
   });
 
   // Điều khiển sổ tay mô phỏng động
-  document.getElementById('btn-sim-apply').addEventListener('click', () => {
-    stopSimAutoPlay();
-    buildDynamicSteps();
-  });
-
   document.getElementById('btn-sim-random').addEventListener('click', randomizeTopicInputs);
+
+  document.getElementById('sim-random-mode')?.addEventListener('change', () => {
+    randomizeTopicInputs();
+  });
 
   document.getElementById('sim-custom-input').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {

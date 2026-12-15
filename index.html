@@ -91,7 +91,11 @@
             <div class="sim-input-bar">
               <input type="text" id="sim-custom-input" placeholder="Nhập dữ liệu (VD: 15, 3, 9, 2, 11)..." autocomplete="off">
               <input type="text" id="sim-target-input" class="hidden" placeholder="Target..." autocomplete="off">
-              <button id="btn-sim-apply" class="btn-secondary btn-small">Chạy dữ liệu này</button>
+              <select id="sim-random-mode" class="btn-small hidden" aria-label="Chế độ dữ liệu ngẫu nhiên">
+                <option value="normal">Normal</option>
+                <option value="best">Best case</option>
+                <option value="worst">Worst case</option>
+              </select>
               <button id="btn-sim-random" class="btn-secondary btn-small">🎲 Ngẫu nhiên</button>
             </div>
 
