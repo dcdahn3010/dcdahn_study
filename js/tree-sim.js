@@ -663,6 +663,264 @@
     `;
     container.appendChild(statusBar);
   }
+    // ===== 4. SƠ ĐỒ CÂY HEAP & MẢNG (HEAP SORT: SIFT-DOWN / SIFT-UP) =====
+  function buildHeapSortSteps(inputArr, mode = 'down') {
+    const a = [...inputArr];
+    const n = a.length;
+    const steps = [];
+    let heapSize = n;
+    let cmpCount = 0;
+    let swapCount = 0;
+
+    const snap = (desc, opts = {}) => {
+      steps.push({
+        type: 'heap',
+        isSort: true,
+        cmpCount,
+        swapCount,
+        arr: [...a],
+        heapSize,
+        compareIdx: opts.compareIdx || [],
+        swapIdx: opts.swapIdx || [],
+        activeIdx: opts.activeIdx || [],
+        description: desc
+      });
+    };
+
+    function siftDown(i) {
+      while (2 * i + 1 < heapSize) {
+        let j = 2 * i + 1;
+        if (j + 1 < heapSize) {
+          cmpCount++;
+          snap(
+            `So sánh hai con của nút \`${i}\`: \`a[${j}] = ${a[j]}\` và \`a[${j + 1}] = ${a[j + 1]}\`.`,
+            { compareIdx: [j, j + 1], activeIdx: [i] }
+          );
+          if (a[j + 1] > a[j]) j++;
+        }
+        cmpCount++;
+        snap(
+          `So sánh cha \`a[${i}] = ${a[i]}\` với con lớn hơn \`a[${j}] = ${a[j]}\`.`,
+          { compareIdx: [i, j] }
+        );
+        if (a[i] >= a[j]) {
+          snap(
+            `\`${a[i]} >= ${a[j]}\`: nút \`${i}\` đã thỏa Max-Heap, dừng \`siftDown\`.`,
+            { activeIdx: [i] }
+          );
+          return;
+        }
+        [a[i], a[j]] = [a[j], a[i]];
+        swapCount++;
+        snap(
+          `**Đổi chỗ lần thứ ${swapCount}:** Hoán đổi \`a[${i}]\` và \`a[${j}]\` (\`${a[j]}\` chìm xuống vị trí \`${j}\`).`,
+          { swapIdx: [i, j] }
+        );
+        i = j;
+      }
+    }
+
+    function siftUp(i) {
+      while (i > 0) {
+        const p = (i - 1) >> 1;
+        cmpCount++;
+        snap(
+          `So sánh \`a[${i}] = ${a[i]}\` với cha \`a[${p}] = ${a[p]}\`.`,
+          { compareIdx: [i, p] }
+        );
+        if (a[i] <= a[p]) {
+          snap(
+            `\`${a[i]} <= ${a[p]}\`: đã thỏa Max-Heap, dừng \`siftUp\`.`,
+            { activeIdx: [i] }
+          );
+          return;
+        }
+        [a[i], a[p]] = [a[p], a[i]];
+        swapCount++;
+        snap(
+          `**Đổi chỗ lần thứ ${swapCount}:** Hoán đổi \`a[${i}]\` và \`a[${p}]\` (\`${a[p]}\` nổi lên vị trí \`${p}\`).`,
+          { swapIdx: [i, p] }
+        );
+        i = p;
+      }
+    }
+
+    snap(
+      `Mảng ban đầu: **[${a.join(', ')}]**. Pha 1: Dựng Max-Heap bằng **${mode === 'up' ? 'Sift-up' : 'Sift-down'}**.`
+    );
+
+    if (mode === 'up') {
+      for (let i = 1; i < heapSize; i++) {
+        snap(`Xét phần tử \`a[${i}] = ${a[i]}\` để \`siftUp\` lên vị trí hợp lệ.`, { activeIdx: [i] });
+        siftUp(i);
+      }
+    } else {
+      for (let i = (heapSize >> 1) - 1; i >= 0; i--) {
+        snap(`Vun đống (\`siftDown\`) tại nút \`${i}\` (giá trị **${a[i]}**).`, { activeIdx: [i] });
+        siftDown(i);
+      }
+    }
+
+    snap(
+      `Đã dựng xong **Max-Heap**: **[${a.join(', ')}]** (gốc **${a[0]}** lớn nhất). Pha 2: Sắp xếp.`,
+      { activeIdx: [0] }
+    );
+
+    for (let end = n - 1; end > 0; end--) {
+      [a[0], a[end]] = [a[end], a[0]];
+      swapCount++;
+      snap(
+        `**Đổi chỗ lần thứ ${swapCount}:** Đưa Max ở gốc (**${a[end]}**) về cuối heap (\`index = ${end}\`).`,
+        { swapIdx: [0, end] }
+      );
+      heapSize = end;
+      snap(
+        `Cố định **${a[end]}** tại vị trí \`${end}\`, thu nhỏ heap còn \`${end}\` phần tử và \`siftDown(0)\`.`,
+        { activeIdx: [0] }
+      );
+      siftDown(0);
+    }
+
+    heapSize = 0;
+    snap(`Hoàn tất **Heap Sort**: **[${a.join(', ')}]**. Tổng: **${cmpCount}** so sánh, **${swapCount}** đổi chỗ.`);
+    return steps;
+  }
+
+  function renderHeapSvgToContainer(container, step) {
+    container.innerHTML = '';
+    const arr = step.arr || [];
+    const n = arr.length;
+    if (!n) return;
+
+    const cmpSet = new Set(step.compareIdx || []);
+    const swapSet = new Set(step.swapIdx || []);
+    const actSet = new Set(step.activeIdx || []);
+
+    const getState = (i) => {
+      if (swapSet.has(i)) return 'swap';
+      if (i >= step.heapSize) return 'done';
+      if (cmpSet.has(i)) return 'compare';
+      if (actSet.has(i)) return 'active';
+      return '';
+    };
+
+    const maxDepth = Math.floor(Math.log2(n));
+    const svgW = 640;
+    const padTop = 34;
+    const levelH = 66;
+    const svgH = Math.max(210, padTop + maxDepth * levelH + 46);
+
+    const pos = (i) => {
+      const d = Math.floor(Math.log2(i + 1));
+      return {
+        x: (svgW * (i - Math.pow(2, d) + 1.5)) / Math.pow(2, d),
+        y: padTop + d * levelH
+      };
+    };
+
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${svgW} ${svgH}`);
+    svg.setAttribute('class', 'sim-tree-svg');
+
+    for (let i = 1; i < n; i++) {
+      const p = pos((i - 1) >> 1);
+      const c = pos(i);
+      const line = document.createElementNS(SVG_NS, 'line');
+      line.setAttribute('x1', p.x);
+      line.setAttribute('y1', p.y);
+      line.setAttribute('x2', c.x);
+      line.setAttribute('y2', c.y);
+      const sortedOut = i >= step.heapSize;
+      line.setAttribute('stroke', sortedOut ? '#475569' : '#94a3b8');
+      line.setAttribute('stroke-width', '2');
+      if (sortedOut) line.setAttribute('stroke-dasharray', '4,4');
+      svg.appendChild(line);
+    }
+
+    for (let i = 0; i < n; i++) {
+      const { x, y } = pos(i);
+      const st = getState(i);
+      const g = document.createElementNS(SVG_NS, 'g');
+      g.setAttribute('transform', `translate(${x}, ${y})`);
+
+      const circle = document.createElementNS(SVG_NS, 'circle');
+      circle.setAttribute('r', '19');
+      circle.setAttribute('stroke-width', st ? '3' : '2');
+
+      if (st === 'swap') {
+        circle.setAttribute('fill', '#fee2e2');
+        circle.setAttribute('stroke', '#dc2626');
+      } else if (st === 'done') {
+        circle.setAttribute('fill', '#d1fae5');
+        circle.setAttribute('stroke', '#059669');
+      } else if (st === 'compare') {
+        circle.setAttribute('fill', '#fef3c7');
+        circle.setAttribute('stroke', '#d97706');
+      } else if (st === 'active') {
+        circle.setAttribute('fill', '#dbeafe');
+        circle.setAttribute('stroke', '#2563eb');
+      } else {
+        circle.setAttribute('fill', '#ffffff');
+        circle.setAttribute('stroke', '#64748b');
+      }
+      g.appendChild(circle);
+
+      const txt = document.createElementNS(SVG_NS, 'text');
+      txt.setAttribute('text-anchor', 'middle');
+      txt.setAttribute('dominant-baseline', 'central');
+      txt.setAttribute('font-size', '13');
+      txt.setAttribute('font-weight', '800');
+      txt.setAttribute('fill', st === 'swap' ? '#991b1b' : '#0f172a');
+      txt.textContent = arr[i];
+      g.appendChild(txt);
+
+      const idxLabel = document.createElementNS(SVG_NS, 'text');
+      idxLabel.setAttribute('x', '0');
+      idxLabel.setAttribute('y', '28');
+      idxLabel.setAttribute('text-anchor', 'middle');
+      idxLabel.setAttribute('font-size', '10');
+      idxLabel.setAttribute('font-weight', '600');
+      idxLabel.setAttribute('fill', '#94a3b8');
+      idxLabel.textContent = i;
+      g.appendChild(idxLabel);
+
+      svg.appendChild(g);
+    }
+
+    const wrap = document.createElement('div');
+    wrap.style.width = '100%';
+    wrap.appendChild(svg);
+
+    const arrRow = document.createElement('div');
+    arrRow.style.cssText = 'display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px;';
+
+    arr.forEach((v, i) => {
+      const st = getState(i);
+      const cell = document.createElement('div');
+      cell.className = 'sim-cell';
+      if (st === 'done' || st === 'compare' || st === 'active') {
+        cell.classList.add(st);
+      } else if (st === 'swap') {
+        cell.style.borderColor = '#ef4444';
+        cell.style.background = 'rgba(239, 68, 68, 0.22)';
+      }
+      cell.style.minWidth = '40px';
+      cell.style.display = 'flex';
+      cell.style.flexDirection = 'column';
+      cell.style.alignItems = 'center';
+      cell.style.lineHeight = '1.25';
+      cell.innerHTML = `<span>${v}</span><small style="font-size:11px;opacity:0.7;font-weight:500;">${i}</small>`;
+      arrRow.appendChild(cell);
+    });
+
+    const legend = document.createElement('div');
+    legend.style.cssText = 'text-align:center;font-size:12px;opacity:0.75;margin-top:8px;';
+    legend.textContent = 'Vàng: so sánh · Đỏ: vừa đổi chỗ · Xanh lá: đã cố định cuối mảng';
+
+    wrap.appendChild(arrRow);
+    wrap.appendChild(legend);
+    container.appendChild(wrap);
+  }
 
   window.TreeSim = {
     buildBstSteps: buildBstSequenceSteps,
@@ -674,5 +932,9 @@
     buildBfsSteps: buildBfsGraphSteps,
     buildDfsSteps: buildDfsGraphSteps,
     render: renderGraphSvgToContainer
+  };
+    window.HeapSim = {
+    buildSteps: buildHeapSortSteps,
+    render: renderHeapSvgToContainer
   };
 })();

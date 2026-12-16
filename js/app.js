@@ -9,6 +9,7 @@ let quizMode = 'chill'; // 'chill' | 'exam' | 'handbook'
 let isReviewMode = false;
 
 // Trạng thái Sổ tay & Chạy mô tả thuật toán động
+let heapBuildMode = 'down'; // 'down' | 'up'
 let handbookTopics = [];
 let currentTopicIndex = 0;
 let generatedSteps = [];
@@ -248,9 +249,15 @@ function setupTopicInputsAndRun(resetDefaults = true) {
   const mainInput = document.getElementById('sim-custom-input');
   const targetInput = document.getElementById('sim-target-input');
   const avlPresets = document.getElementById('sim-avl-presets');
+  const heapModes = document.getElementById('sim-heap-modes');
   const randomModeSelect = document.getElementById('sim-random-mode');
   targetInput.classList.add('hidden');
   if (avlPresets) avlPresets.classList.toggle('hidden', topic.id !== 'avl');
+  if (heapModes) heapModes.classList.toggle('hidden', topic.id !== 'heap-sort');
+
+  document.querySelectorAll('.sim-heap-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-heap-mode') === heapBuildMode);
+  });
 
   const SORTING_TOPIC_IDS = new Set([
     'selection-sort',
@@ -373,7 +380,8 @@ function randomizeTopicInputs() {
       .split(/[\s,;]+/)
       .map(s => s.trim())
       .filter(Boolean).length || 6;
-    const len = Math.max(3, Math.min(currentLen, 9));
+    const maxLen = topic.id === 'heap-sort' ? 15 : 9;
+    const len = Math.max(3, Math.min(currentLen, maxLen));
 
     const sortedAsc = randArr(len, 1, 90).sort((a, b) => a - b);
     let arr;
@@ -417,14 +425,14 @@ function randomizeTopicInputs() {
   buildDynamicSteps();
 }
 
-function parseNumberList(raw, fallback) {
+function parseNumberList(raw, fallback, maxLen = 9) {
   const nums = raw
     .split(/[\s,;]+/)
     .map(s => s.trim())
     .filter(Boolean)
     .map(Number)
     .filter(n => !Number.isNaN(n));
-  return nums.length > 0 ? nums.slice(0, 9) : fallback;
+  return nums.length > 0 ? nums.slice(0, maxLen) : fallback;
 }
 
 function buildDynamicSteps(syncInputText = true) {
@@ -463,9 +471,13 @@ function buildDynamicSteps(syncInputText = true) {
     case 'quick-sort':
       generatedSteps = genQuickSortSteps(parseNumberList(rawInput, [10, 80, 30, 90, 40, 50]));
       break;
-    case 'heap-sort':
-      generatedSteps = genHeapSortSteps(parseNumberList(rawInput, [4, 10, 3, 5, 1, 8]));
+    case 'heap-sort': {
+      const arr = parseNumberList(rawInput, [4, 10, 3, 5, 1, 8], 15);
+      generatedSteps = window.HeapSim
+        ? window.HeapSim.buildSteps(arr, heapBuildMode)
+        : genHeapSortSteps(arr);
       break;
+    }
     case 'bst': {
       const keys = parseNumberList(rawInput, [20, 10, 30, 25, 5, 35]);
       generatedSteps = window.TreeSim ? window.TreeSim.buildBstSteps(keys) : [];
@@ -915,7 +927,7 @@ function genQuickSortSteps(inputArr) {
   return steps;
 }
 
-// 5) HEAP SORT (CÓ ĐẾM LẦN ĐỔI CHỖ)
+// 5) HEAP SORT (CÓ ĐẾM LẦN ĐỔI CHỖ - DỰ PHÒNG NẾU KHÔNG CÓ HeapSim)
 function genHeapSortSteps(inputArr) {
   const a = [...inputArr];
   const n = a.length;
@@ -1004,7 +1016,9 @@ function renderSimStep() {
   if (swapEl) {
     if (step.isSort) {
       swapEl.classList.remove('hidden');
-      swapEl.textContent = `Lượt: ${step.swapCount || 0}`;
+      swapEl.textContent = step.cmpCount !== undefined
+        ? `So sánh: ${step.cmpCount} • Đổi chỗ: ${step.swapCount || 0}`
+        : `Lượt: ${step.swapCount || 0}`;
     } else {
       swapEl.classList.add('hidden');
     }
@@ -1014,6 +1028,8 @@ function renderSimStep() {
     window.TreeSim.render(visualEl, step);
   } else if (step.type === 'graph' && window.GraphSim) {
     window.GraphSim.render(visualEl, step);
+  } else if (step.type === 'heap' && window.HeapSim) {
+    window.HeapSim.render(visualEl, step);
   } else {
     visualEl.innerHTML = '';
     (step.cells || []).forEach(c => {
@@ -1411,6 +1427,20 @@ function bindEvents() {
       const type = btn.getAttribute('data-avl-preset');
       if (!AVL_PRESETS[type]) return;
       document.getElementById('sim-custom-input').value = AVL_PRESETS[type];
+      stopSimAutoPlay();
+      buildDynamicSteps();
+    });
+  });
+
+  // Chọn cách dựng Heap (Sift-down / Sift-up)
+  document.querySelectorAll('.sim-heap-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-heap-mode');
+      if (mode !== 'down' && mode !== 'up') return;
+      heapBuildMode = mode;
+      document.querySelectorAll('.sim-heap-btn').forEach(b => {
+        b.classList.toggle('active', b === btn);
+      });
       stopSimAutoPlay();
       buildDynamicSteps();
     });
