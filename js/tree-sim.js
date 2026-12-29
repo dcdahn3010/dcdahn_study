@@ -1,4 +1,4 @@
-// Bộ mô phỏng trực quan bằng SVG cho Cây (BST, AVL) và Đồ thị (BFS, DFS)
+// Bộ mô phỏng trực quan bằng SVG cho Cây (BST, AVL, Heap) và Đồ thị (BFS, DFS, Dijkstra, Kruskal)
 (function () {
   const SVG_NS = 'http://www.w3.org/2000/svg';
   let uid = 1;
@@ -390,7 +390,7 @@
         meta.setAttribute('text-anchor', 'middle');
         meta.setAttribute('font-size', '10');
         meta.setAttribute('font-weight', '700');
-        meta.setAttribute('fill', isBad ? '#dc2626' : '#475569');
+        meta.setAttribute('fill', isBad ? '#dc2626' : '#94a3b8');
         const bfStr = n.bf > 0 ? `+${n.bf}` : `${n.bf}`;
         meta.textContent = `h:${n.height} BF:${bfStr}`;
         g.appendChild(meta);
@@ -429,7 +429,7 @@
     container.appendChild(svg);
   }
 
-  // ===== 3. SƠ ĐỒ ĐỒ THỊ (BFS & DFS) =====
+  // ===== 3. SƠ ĐỒ ĐỒ THỊ (BFS, DFS, DIJKSTRA, KRUSKAL) =====
   const GRAPH_NODES = [
     { id: 0, x: 110, y: 150 },
     { id: 1, x: 250, y: 65 },
@@ -448,6 +448,8 @@
     [3, 5],
     [4, 5]
   ];
+
+  const DEFAULT_EDGE_WEIGHTS = [4, 2, 5, 3, 1, 8, 6];
 
   const GRAPH_ADJ = {
     0: [1, 2],
@@ -579,6 +581,222 @@
     return steps;
   }
 
+  function buildDijkstraGraphSteps(start, customWeights = null) {
+    const weights = GRAPH_EDGES.map((_, idx) =>
+      customWeights && customWeights[idx] > 0 ? customWeights[idx] : DEFAULT_EDGE_WEIGHTS[idx]
+    );
+    const adj = Array.from({ length: GRAPH_NODES.length }, () => []);
+    GRAPH_EDGES.forEach(([u, v], idx) => {
+      adj[u].push({ to: v, w: weights[idx] });
+      adj[v].push({ to: u, w: weights[idx] });
+    });
+
+    const n = GRAPH_NODES.length;
+    const dist = Array(n).fill(Infinity);
+    const parent = Array(n).fill(null);
+    const visited = new Set();
+    const order = [];
+    const steps = [];
+
+    dist[start] = 0;
+
+    const formatDist = () =>
+      dist.map((d, i) => `${i}:${d === Infinity ? '∞' : d}`).join(' | ');
+    const getTreeEdges = () =>
+      parent.map((p, v) => (p !== null ? [p, v] : null)).filter(Boolean);
+    const getFrontier = () =>
+      dist.map((d, i) => (!visited.has(i) && d < Infinity ? i : -1)).filter(i => i !== -1);
+
+    steps.push({
+      type: 'graph',
+      edgeWeights: weights,
+      current: start,
+      frontier: [start],
+      visited: [],
+      order: [],
+      selectedEdges: [],
+      structureLabel: `dist: [${formatDist()}]`,
+      secondaryLabel: `Đã chốt: chưa có`,
+      description: `Khởi tạo **Dijkstra** từ đỉnh nguồn **${start}**: đặt \`dist[${start}] = 0\`, các đỉnh còn lại bằng \`∞\`.`
+    });
+
+    while (visited.size < n) {
+      let u = -1;
+      let best = Infinity;
+      for (let i = 0; i < n; i++) {
+        if (!visited.has(i) && dist[i] < best) {
+          best = dist[i];
+          u = i;
+        }
+      }
+      if (u === -1) break;
+
+      visited.add(u);
+      order.push(u);
+
+      steps.push({
+        type: 'graph',
+        edgeWeights: weights,
+        current: u,
+        frontier: getFrontier(),
+        visited: [...visited],
+        order: [...order],
+        selectedEdges: getTreeEdges(),
+        structureLabel: `dist: [${formatDist()}]`,
+        secondaryLabel: `Đã chốt: ${order.join(' → ')}`,
+        description: `Chọn đỉnh **${u}** có \`dist[${u}] = ${dist[u]}\` nhỏ nhất trong các đỉnh chưa chốt và đánh dấu đã chốt.`
+      });
+
+      for (const { to: v, w } of adj[u]) {
+        if (visited.has(v)) continue;
+        const cand = dist[u] + w;
+        const improved = cand < dist[v];
+        const oldStr = dist[v] === Infinity ? '∞' : dist[v];
+        if (improved) {
+          dist[v] = cand;
+          parent[v] = u;
+        }
+        steps.push({
+          type: 'graph',
+          edgeWeights: weights,
+          current: u,
+          frontier: getFrontier(),
+          visited: [...visited],
+          order: [...order],
+          activeEdge: [u, v],
+          selectedEdges: getTreeEdges(),
+          structureLabel: `dist: [${formatDist()}]`,
+          secondaryLabel: `Đã chốt: ${order.join(' → ')}`,
+          description: improved
+            ? `Nới lỏng cạnh \`(${u}, ${v})\` trọng số **${w}**: \`${dist[u]} + ${w} = ${cand} < ${oldStr}\` → cập nhật \`dist[${v}] = ${cand}\`.`
+            : `Xét cạnh \`(${u}, ${v})\` trọng số **${w}**: \`${dist[u]} + ${w} = ${cand} >= ${oldStr}\` → giữ nguyên \`dist[${v}] = ${oldStr}\`.`
+        });
+      }
+    }
+
+    steps.push({
+      type: 'graph',
+      edgeWeights: weights,
+      current: null,
+      frontier: [],
+      visited: [...visited],
+      order: [...order],
+      selectedEdges: getTreeEdges(),
+      structureLabel: `dist: [${formatDist()}]`,
+      secondaryLabel: `Đường ngắn nhất từ ${start}: đã xong`,
+      description: `Hoàn tất **Dijkstra** từ đỉnh **${start}**! Kết quả khoảng cách ngắn nhất: \`[${formatDist()}]\`.`
+    });
+
+    return steps;
+  }
+
+  function buildKruskalGraphSteps(customWeights = null) {
+    const weights = GRAPH_EDGES.map((_, idx) =>
+      customWeights && customWeights[idx] > 0 ? customWeights[idx] : DEFAULT_EDGE_WEIGHTS[idx]
+    );
+    const edges = GRAPH_EDGES
+      .map(([u, v], idx) => ({ u, v, w: weights[idx] }))
+      .sort((a, b) => a.w - b.w);
+
+    const n = GRAPH_NODES.length;
+    const parent = Array.from({ length: n }, (_, i) => i);
+    const find = (x) => (parent[x] === x ? x : (parent[x] = find(parent[x])));
+    const union = (a, b) => {
+      const ra = find(a);
+      const rb = find(b);
+      if (ra === rb) return false;
+      parent[rb] = ra;
+      return true;
+    };
+
+    const mstEdges = [];
+    const connectedNodes = new Set();
+    let totalWeight = 0;
+    const steps = [];
+
+    const edgeSummary = edges.map(e => `(${e.u}-${e.v}:${e.w})`).join(', ');
+
+    steps.push({
+      type: 'graph',
+      edgeWeights: weights,
+      current: null,
+      frontier: [],
+      visited: [],
+      order: [],
+      selectedEdges: [],
+      structureLabel: `Cạnh tăng dần: ${edgeSummary}`,
+      secondaryLabel: `MST: 0 cạnh • Tổng = 0`,
+      description: `Khởi tạo **Kruskal**: sắp xếp ${edges.length} cạnh theo trọng số tăng dần: \`${edgeSummary}\`.`
+    });
+
+    for (const e of edges) {
+      steps.push({
+        type: 'graph',
+        edgeWeights: weights,
+        current: null,
+        frontier: [e.u, e.v],
+        visited: [...connectedNodes],
+        order: [],
+        activeEdge: [e.u, e.v],
+        selectedEdges: mstEdges.map(m => [m.u, m.v]),
+        structureLabel: `Đang xét: (${e.u}, ${e.v}) trọng số ${e.w}`,
+        secondaryLabel: `MST: ${mstEdges.length}/${n - 1} cạnh • Tổng = ${totalWeight}`,
+        description: `Xét cạnh nhỏ nhất tiếp theo \`(${e.u}, ${e.v})\` có trọng số **${e.w}**.`
+      });
+
+      if (union(e.u, e.v)) {
+        mstEdges.push(e);
+        connectedNodes.add(e.u);
+        connectedNodes.add(e.v);
+        totalWeight += e.w;
+
+        steps.push({
+          type: 'graph',
+          edgeWeights: weights,
+          current: null,
+          frontier: [],
+          visited: [...connectedNodes],
+          order: [],
+          selectedEdges: mstEdges.map(m => [m.u, m.v]),
+          structureLabel: `Đã nối (${e.u}, ${e.v}) — không tạo chu trình`,
+          secondaryLabel: `MST: ${mstEdges.length}/${n - 1} cạnh • Tổng = ${totalWeight}`,
+          description: `**Chọn cạnh \`(${e.u}, ${e.v})\` (w = ${e.w})**: 2 đỉnh khác thành phần liên thông → thêm vào MST (tổng = **${totalWeight}**).`
+        });
+
+        if (mstEdges.length === n - 1) break;
+      } else {
+        steps.push({
+          type: 'graph',
+          edgeWeights: weights,
+          current: null,
+          frontier: [e.u, e.v],
+          visited: [...connectedNodes],
+          order: [],
+          rejectedEdge: [e.u, e.v],
+          selectedEdges: mstEdges.map(m => [m.u, m.v]),
+          structureLabel: `Bỏ qua (${e.u}, ${e.v}) — tạo chu trình!`,
+          secondaryLabel: `MST: ${mstEdges.length}/${n - 1} cạnh • Tổng = ${totalWeight}`,
+          description: `**Bỏ qua cạnh \`(${e.u}, ${e.v})\` (w = ${e.w})**: đỉnh \`${e.u}\` và \`${e.v}\` đã cùng tập liên thông → thêm sẽ tạo **chu trình**.`
+        });
+      }
+    }
+
+    steps.push({
+      type: 'graph',
+      edgeWeights: weights,
+      current: null,
+      frontier: [],
+      visited: [...connectedNodes],
+      order: [],
+      selectedEdges: mstEdges.map(m => [m.u, m.v]),
+      structureLabel: `Cạnh MST: ${mstEdges.map(m => `(${m.u}-${m.v})`).join(', ')}`,
+      secondaryLabel: `Hoàn tất MST • Tổng trọng số = ${totalWeight}`,
+      description: `Hoàn tất **Kruskal**: đã đủ **${mstEdges.length}** cạnh tạo cây khung nhỏ nhất với tổng trọng số = **${totalWeight}**.`
+    });
+
+    return steps;
+  }
+
   function renderGraphSvgToContainer(container, step) {
     container.innerHTML = '';
 
@@ -589,19 +807,65 @@
     const nodeMap = new Map(GRAPH_NODES.map(n => [n.id, n]));
     const visitedSet = new Set(step.visited || []);
     const frontierSet = new Set(step.frontier || []);
+    const selectedList = step.selectedEdges || [];
+    const edgeMatch = (pair, u, v) =>
+      pair && ((pair[0] === u && pair[1] === v) || (pair[0] === v && pair[1] === u));
 
-    GRAPH_EDGES.forEach(([u, v]) => {
+    GRAPH_EDGES.forEach(([u, v], idx) => {
       const a = nodeMap.get(u);
       const b = nodeMap.get(v);
+      const isSelected = selectedList.some(p => edgeMatch(p, u, v));
+      const isRejected = edgeMatch(step.rejectedEdge, u, v);
+      const isActive = edgeMatch(step.activeEdge, u, v) ||
+        (!step.edgeWeights && (step.current === u || step.current === v));
+
       const line = document.createElementNS(SVG_NS, 'line');
       line.setAttribute('x1', a.x);
       line.setAttribute('y1', a.y);
       line.setAttribute('x2', b.x);
       line.setAttribute('y2', b.y);
-      const activeEdge = step.current === u || step.current === v;
-      line.setAttribute('stroke', activeEdge ? '#f59e0b' : '#94a3b8');
-      line.setAttribute('stroke-width', activeEdge ? '3' : '2.2');
+
+      if (isRejected) {
+        line.setAttribute('stroke', '#ef4444');
+        line.setAttribute('stroke-width', '3.2');
+        line.setAttribute('stroke-dasharray', '5,4');
+      } else if (isActive) {
+        line.setAttribute('stroke', '#f59e0b');
+        line.setAttribute('stroke-width', '3.6');
+      } else if (isSelected) {
+        line.setAttribute('stroke', '#10b981');
+        line.setAttribute('stroke-width', '3.6');
+      } else {
+        line.setAttribute('stroke', '#94a3b8');
+        line.setAttribute('stroke-width', '2.2');
+      }
       svg.appendChild(line);
+
+      if (step.edgeWeights && step.edgeWeights[idx] !== undefined) {
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2;
+        const pill = document.createElementNS(SVG_NS, 'rect');
+        pill.setAttribute('x', mx - 12);
+        pill.setAttribute('y', my - 10);
+        pill.setAttribute('width', '24');
+        pill.setAttribute('height', '20');
+        pill.setAttribute('rx', '6');
+        pill.setAttribute('fill', isRejected ? '#fee2e2' : isActive ? '#fef3c7' : isSelected ? '#d1fae5' : '#f1f5f9');
+        pill.setAttribute('stroke', isRejected ? '#ef4444' : isActive ? '#d97706' : isSelected ? '#059669' : '#94a3b8');
+        pill.setAttribute('stroke-width', '1.4');
+        svg.appendChild(pill);
+
+        const wTxt = document.createElementNS(SVG_NS, 'text');
+        wTxt.setAttribute('x', mx);
+        wTxt.setAttribute('y', my);
+        wTxt.setAttribute('text-anchor', 'middle');
+        wTxt.setAttribute('dominant-baseline', 'central');
+        wTxt.setAttribute('font-size', '11');
+        wTxt.setAttribute('font-weight', '800');
+        wTxt.setAttribute('fill', '#0f172a');
+        wTxt.textContent = step.edgeWeights[idx];
+        svg.appendChild(wTxt);
+      }
     });
 
     GRAPH_NODES.forEach(n => {
@@ -640,15 +904,17 @@
       txt.textContent = n.id;
       g.appendChild(txt);
 
-      const tag = document.createElementNS(SVG_NS, 'text');
-      tag.setAttribute('x', '0');
-      tag.setAttribute('y', '35');
-      tag.setAttribute('text-anchor', 'middle');
-      tag.setAttribute('font-size', '10');
-      tag.setAttribute('font-weight', '700');
-      tag.setAttribute('fill', isCurrent ? '#b45309' : isVisited ? '#047857' : '#64748b');
-      tag.textContent = isCurrent ? 'Đang xét' : inFrontier ? 'Trong hàng' : isVisited ? 'Đã thăm' : '';
-      g.appendChild(tag);
+      if (!step.edgeWeights) {
+        const tag = document.createElementNS(SVG_NS, 'text');
+        tag.setAttribute('x', '0');
+        tag.setAttribute('y', '35');
+        tag.setAttribute('text-anchor', 'middle');
+        tag.setAttribute('font-size', '10');
+        tag.setAttribute('font-weight', '700');
+        tag.setAttribute('fill', isCurrent ? '#b45309' : isVisited ? '#047857' : '#94a3b8');
+        tag.textContent = isCurrent ? 'Đang xét' : inFrontier ? 'Trong hàng' : isVisited ? 'Đã thăm' : '';
+        g.appendChild(tag);
+      }
 
       svg.appendChild(g);
     });
@@ -657,13 +923,17 @@
 
     const statusBar = document.createElement('div');
     statusBar.className = 'sim-graph-status';
+    const secondText = step.secondaryLabel
+      ? step.secondaryLabel
+      : `Thứ tự thăm: ${step.order.length ? step.order.join(' → ') : 'chưa có'}`;
     statusBar.innerHTML = `
       <span class="sim-cell active">${step.structureLabel}</span>
-      <span class="sim-cell done">Thứ tự thăm: ${step.order.length ? step.order.join(' → ') : 'chưa có'}</span>
+      <span class="sim-cell done">${secondText}</span>
     `;
     container.appendChild(statusBar);
   }
-    // ===== 4. SƠ ĐỒ CÂY HEAP & MẢNG (HEAP SORT: SIFT-DOWN / SIFT-UP) =====
+
+  // ===== 4. SƠ ĐỒ CÂY HEAP & MẢNG (HEAP SORT: SIFT-DOWN / SIFT-UP) =====
   function buildHeapSortSteps(inputArr, mode = 'down') {
     const a = [...inputArr];
     const n = a.length;
@@ -915,7 +1185,7 @@
 
     const legend = document.createElement('div');
     legend.style.cssText = 'text-align:center;font-size:12px;opacity:0.75;margin-top:8px;';
-    legend.textContent = 'Vàng: so sánh · Đỏ: vừa đổi chỗ · Xanh lá: đã cố định cuối mảng';
+    legend.textContent = 'Xanh dương: đang xét · Vàng: so sánh · Đỏ: vừa đổi chỗ · Xanh lá: đã cố định cuối mảng';
 
     wrap.appendChild(arrRow);
     wrap.appendChild(legend);
@@ -931,9 +1201,12 @@
   window.GraphSim = {
     buildBfsSteps: buildBfsGraphSteps,
     buildDfsSteps: buildDfsGraphSteps,
+    buildDijkstraSteps: buildDijkstraGraphSteps,
+    buildKruskalSteps: buildKruskalGraphSteps,
     render: renderGraphSvgToContainer
   };
-    window.HeapSim = {
+
+  window.HeapSim = {
     buildSteps: buildHeapSortSteps,
     render: renderHeapSvgToContainer
   };

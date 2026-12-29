@@ -8,13 +8,24 @@ let flaggedQuestions = new Set();
 let quizMode = 'chill'; // 'chill' | 'exam' | 'handbook'
 let isReviewMode = false;
 
-// Trạng thái Sổ tay & Chạy mô tả thuật toán động
+// Trạng thái Sổ tay (hỗ trợ cả danh sách phẳng & cây nhánh nhiều cấp)
 let heapBuildMode = 'down'; // 'down' | 'up'
 let handbookTopics = [];
-let currentTopicIndex = 0;
+const handbookCache = new Map();
+let selectedTopicPath = [0];
+const expandedTreePaths = new Set(['0']);
 let generatedSteps = [];
 let simStepIndex = 0;
 let simPlayInterval = null;
+
+const SORTING_TOPIC_IDS = new Set([
+  'selection-sort',
+  'insertion-sort',
+  'bubble-sort',
+  'quick-sort',
+  'heap-sort',
+  'merge-sort'
+]);
 
 // Đồng hồ bấm giờ
 let timerInterval = null;
@@ -42,15 +53,28 @@ document.addEventListener('DOMContentLoaded', () => {
   bindEvents();
 });
 
+const ICON_SUN = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+const ICON_MOON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
+function updateThemeIcon(theme) {
+  btnTheme.innerHTML = theme === 'dark' ? ICON_SUN : ICON_MOON;
+}
+
 function initTheme() {
-  const saved = localStorage.getItem('theme') || 'light';
+  let saved = 'light';
+  try {
+    saved = localStorage.getItem('theme') || 'light';
+  } catch (err) {
+    console.warn('Không thể đọc theme từ localStorage:', err);
+  }
   document.documentElement.setAttribute('data-theme', saved);
-  btnTheme.textContent = saved === 'dark' ? '☀️' : '🌙';
+  updateThemeIcon(saved);
 }
 
 async function loadSubjects() {
   try {
     const res = await fetch('data/subjects.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     subjects = await res.json();
     renderSubjects(subjects);
   } catch (err) {
@@ -71,6 +95,18 @@ function getSelectedMode() {
   return checked ? checked.value : 'chill';
 }
 
+function bindCardKeyboard(el, handler) {
+  el.setAttribute('role', 'button');
+  el.setAttribute('tabindex', '0');
+  el.addEventListener('click', handler);
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handler(e);
+    }
+  });
+}
+
 // ===== TRANG CHỦ: MÔN HỌC & TÌM KIẾM =====
 function renderSubjects(list) {
   subjectGrid.innerHTML = '';
@@ -83,26 +119,31 @@ function renderSubjects(list) {
     const card = document.createElement('div');
     card.className = 'subject-card';
     card.innerHTML = `
-      <h3>${sub.name}</h3>
-      <p>${sub.description || ''}</p>
+      <h3>${escapeHtml(sub.name)}</h3>
+      <p>${escapeHtml(sub.description || '')}</p>
       <div class="subject-meta">📂 ${sub.chapters.length} chương</div>
     `;
-    card.addEventListener('click', () => openSubject(sub));
+    bindCardKeyboard(card, () => openSubject(sub));
     subjectGrid.appendChild(card);
   });
 }
 
 // ===== TRANG MÔN HỌC: CHỌN CHƯƠNG / SỔ TAY =====
 function openSubject(sub) {
+  if (!sub) {
+    showView('home');
+    return;
+  }
   currentSubject = sub;
   document.getElementById('subject-title').textContent = sub.name;
   document.getElementById('subject-desc').textContent = sub.description || '';
-  renderSubjectContentByMode();
+  renderChapterList();
   showView('subject');
 }
 
-function renderSubjectContentByMode() {
+function renderChapterList() {
   if (!currentSubject) return;
+  const targetSubject = currentSubject;
   const mode = getSelectedMode();
   const shuffleOpts = document.getElementById('quiz-shuffle-options');
   const sectionTitle = document.getElementById('chapter-section-title');
@@ -111,20 +152,30 @@ function renderSubjectContentByMode() {
 
   if (mode === 'handbook') {
     shuffleOpts.classList.add('hidden');
-    sectionTitle.textContent = 'Sổ tay & Mô phỏng thuật toán';
+    sectionTitle.textContent = targetSubject.id === 'dsa'
+      ? 'Sổ tay & Mô phỏng thuật toán'
+      : 'Sổ tay lý thuyết & Mạch điện';
 
     const openHandbookItem = document.createElement('div');
     openHandbookItem.className = 'chapter-item chapter-all';
-    openHandbookItem.innerHTML = `<span>📖 Mở sổ tay tóm tắt & chạy thuật toán</span><span>→</span>`;
-    openHandbookItem.addEventListener('click', () => openHandbook(0));
+    openHandbookItem.innerHTML = targetSubject.id === 'dsa'
+      ? `<span>📖 Mở sổ tay tóm tắt &amp; chạy thuật toán</span><span>→</span>`
+      : `<span>📖 Mở toàn bộ sổ tay ${escapeHtml(targetSubject.name)}</span><span>→</span>`;
+    bindCardKeyboard(openHandbookItem, () => openHandbook([0]));
     chapterList.appendChild(openHandbookItem);
 
     loadHandbookData().then(topics => {
+      // Tránh race condition nếu người dùng đã chuyển chế độ hoặc đổi môn khi đang tải
+      if (getSelectedMode() !== 'handbook' || currentSubject !== targetSubject) return;
       topics.forEach((t, idx) => {
         const item = document.createElement('div');
         item.className = 'chapter-item';
-        item.innerHTML = `<span>${t.chapter}: ${t.title}</span><span>→</span>`;
-        item.addEventListener('click', () => openHandbook(idx));
+        const label = t.chapter ? `${t.chapter}: ${t.title}` : t.title;
+        const badge = Array.isArray(t.children) && t.children.length
+          ? `<span class="chapter-badge">${t.children.length} mục</span>`
+          : '';
+        item.innerHTML = `<span>${escapeHtml(label)}${badge}</span><span>→</span>`;
+        bindCardKeyboard(item, () => openHandbook([idx]));
         chapterList.appendChild(item);
       });
     });
@@ -132,30 +183,85 @@ function renderSubjectContentByMode() {
   }
 
   shuffleOpts.classList.remove('hidden');
-  sectionTitle.textContent = '';
+  sectionTitle.textContent = 'Danh sách chương';
 
   const allItem = document.createElement('div');
   allItem.className = 'chapter-item chapter-all';
-  allItem.innerHTML = `<span> Tổng hợp </span><span>→</span>`;
-  allItem.addEventListener('click', () => startQuizAll(currentSubject));
+  allItem.innerHTML = `<span>Tổng hợp</span><span>→</span>`;
+  bindCardKeyboard(allItem, () => startQuizAll(targetSubject));
   chapterList.appendChild(allItem);
 
-  const wrongIds = getWrongIds(currentSubject.id);
+  const wrongIds = getWrongIds(targetSubject.id);
   if (wrongIds.length > 0) {
     const wrongItem = document.createElement('div');
     wrongItem.className = 'chapter-item';
-    wrongItem.innerHTML = `<span> câu sai (${wrongIds.length} câu)</span><span>→</span>`;
-    wrongItem.addEventListener('click', () => startQuizWrongSaved(currentSubject, wrongIds));
+    wrongItem.innerHTML = `<span>Ôn lại câu sai (${wrongIds.length} câu)</span><span>→</span>`;
+    bindCardKeyboard(wrongItem, () => startQuizWrongSaved(targetSubject, wrongIds));
     chapterList.appendChild(wrongItem);
   }
 
-  currentSubject.chapters.forEach(chap => {
+  targetSubject.chapters.forEach(chap => {
     const item = document.createElement('div');
     item.className = 'chapter-item';
-    item.innerHTML = `<span>${chap.title}</span><span>→</span>`;
-    item.addEventListener('click', () => startQuizChapter(chap));
+    item.innerHTML = `<span>${escapeHtml(chap.title)}</span><span>→</span>`;
+    bindCardKeyboard(item, () => startQuizChapter(chap));
     chapterList.appendChild(item);
   });
+}
+
+// ===== TIỆN ÍCH CÂY NHÁNH SỔ TAY =====
+function pathToKey(path) {
+  return path.join('-');
+}
+
+function getNodeByPath(path) {
+  let list = handbookTopics;
+  let node = null;
+  for (const idx of path) {
+    if (!Array.isArray(list) || !list[idx]) return null;
+    node = list[idx];
+    list = node.children || [];
+  }
+  return node;
+}
+
+function getBreadcrumbNodes(path) {
+  const crumbs = [];
+  let list = handbookTopics;
+  const cur = [];
+  for (const idx of path) {
+    if (!Array.isArray(list) || !list[idx]) break;
+    cur.push(idx);
+    const node = list[idx];
+    crumbs.push({ node, path: [...cur] });
+    list = node.children || [];
+  }
+  return crumbs;
+}
+
+function hasAnyChildren(nodes = handbookTopics) {
+  return nodes.some(n => Array.isArray(n.children) && n.children.length > 0);
+}
+
+function expandAncestors(path) {
+  for (let i = 1; i <= path.length; i++) {
+    const sub = path.slice(0, i);
+    const node = getNodeByPath(sub);
+    if (node && Array.isArray(node.children) && node.children.length > 0) {
+      expandedTreePaths.add(pathToKey(sub));
+    }
+  }
+}
+
+function collectParentKeys(nodes, prefix = [], out = []) {
+  nodes.forEach((n, idx) => {
+    const p = [...prefix, idx];
+    if (Array.isArray(n.children) && n.children.length > 0) {
+      out.push(pathToKey(p));
+      collectParentKeys(n.children, p, out);
+    }
+  });
+  return out;
 }
 
 // ===== SỔ TAY & BỘ SINH BƯỚC CHẠY THUẬT TOÁN ĐỘNG =====
@@ -164,10 +270,17 @@ async function loadHandbookData() {
     (currentSubject && currentSubject.handbook) ||
     `data/${currentSubject && currentSubject.id ? currentSubject.id : 'dsa'}/handbook.json`;
 
+  if (handbookCache.has(handbookUrl)) {
+    handbookTopics = handbookCache.get(handbookUrl);
+    return handbookTopics;
+  }
+
   try {
     const res = await fetch(handbookUrl);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    handbookTopics = await res.json();
+    const data = await res.json();
+    handbookCache.set(handbookUrl, data);
+    handbookTopics = data;
     return handbookTopics;
   } catch (err) {
     console.error('Lỗi tải dữ liệu sổ tay:', handbookUrl, err);
@@ -176,7 +289,7 @@ async function loadHandbookData() {
   }
 }
 
-async function openHandbook(startIdx = 0) {
+async function openHandbook(startPath = [0]) {
   handbookTopics = [];
   const topics = await loadHandbookData();
   if (!topics.length) {
@@ -184,7 +297,11 @@ async function openHandbook(startIdx = 0) {
     return;
   }
 
-  currentTopicIndex = Math.max(0, Math.min(startIdx, topics.length - 1));
+  const normalized = Array.isArray(startPath) ? startPath : [startPath];
+  const firstIdx = Math.max(0, Math.min(normalized[0] || 0, topics.length - 1));
+  selectedTopicPath = normalized.length > 1 ? normalized : [firstIdx];
+  expandedTreePaths.clear();
+  expandAncestors(selectedTopicPath);
   stopSimAutoPlay();
 
   document.getElementById('handbook-title').textContent =
@@ -201,28 +318,161 @@ function renderHandbookTopicList() {
   const listEl = document.getElementById('handbook-topic-list');
   listEl.innerHTML = '';
 
-  handbookTopics.forEach((t, idx) => {
-    const btn = document.createElement('button');
-    btn.className = 'handbook-topic-btn';
-    if (idx === currentTopicIndex) btn.classList.add('active');
-    btn.textContent = `${t.chapter} • ${t.title}`;
-    btn.addEventListener('click', () => {
-      stopSimAutoPlay();
-      currentTopicIndex = idx;
-      renderHandbookTopicList();
-      setupTopicInputsAndRun(true);
+  const isTree = hasAnyChildren();
+  const toggleAllBtn = document.getElementById('btn-toggle-all-tree');
+  if (toggleAllBtn) {
+    toggleAllBtn.classList.toggle('hidden', !isTree);
+    const allKeys = collectParentKeys(handbookTopics);
+    const allOpen = allKeys.length > 0 && allKeys.every(k => expandedTreePaths.has(k));
+    toggleAllBtn.textContent = allOpen ? 'Thu gọn' : 'Mở hết';
+  }
+
+  const activeKey = pathToKey(selectedTopicPath);
+
+  function renderNodes(nodes, parentPath, container) {
+    nodes.forEach((node, idx) => {
+      const path = [...parentPath, idx];
+      const key = pathToKey(path);
+      const hasKids = Array.isArray(node.children) && node.children.length > 0;
+      const isExpanded = expandedTreePaths.has(key);
+      const label = node.chapter && parentPath.length === 0
+        ? `${node.chapter} • ${node.title}`
+        : node.title;
+
+      if (!isTree) {
+        const btn = document.createElement('button');
+        btn.className = 'handbook-topic-btn';
+        if (key === activeKey) btn.classList.add('active');
+        btn.textContent = label;
+        btn.addEventListener('click', () => {
+          stopSimAutoPlay();
+          selectedTopicPath = path;
+          renderHandbookTopicList();
+          setupTopicInputsAndRun(true);
+        });
+        container.appendChild(btn);
+        return;
+      }
+
+      const branch = document.createElement('div');
+      branch.className = 'tree-branch';
+
+      const row = document.createElement('div');
+      row.className = 'tree-node-row';
+      if (hasKids) row.classList.add('is-parent');
+      if (key === activeKey) row.classList.add('active');
+
+      const icon = document.createElement('span');
+      if (hasKids) {
+        icon.className = `tree-chevron ${isExpanded ? 'open' : ''}`;
+        icon.textContent = '▸';
+      } else {
+        icon.className = 'tree-dot';
+        icon.textContent = '•';
+      }
+
+      const text = document.createElement('span');
+      text.textContent = label;
+
+      row.appendChild(icon);
+      row.appendChild(text);
+
+      bindCardKeyboard(row, (e) => {
+        e.stopPropagation();
+        stopSimAutoPlay();
+        if (hasKids) {
+          if (key === activeKey) {
+            if (isExpanded) expandedTreePaths.delete(key);
+            else expandedTreePaths.add(key);
+          } else {
+            expandedTreePaths.add(key);
+          }
+        }
+        selectedTopicPath = path;
+        renderHandbookTopicList();
+        setupTopicInputsAndRun(true);
+      });
+
+      branch.appendChild(row);
+
+      if (hasKids && isExpanded) {
+        const childWrap = document.createElement('div');
+        childWrap.className = 'tree-children';
+        renderNodes(node.children, path, childWrap);
+        branch.appendChild(childWrap);
+      }
+
+      container.appendChild(branch);
     });
-    listEl.appendChild(btn);
-  });
+  }
+
+  renderNodes(handbookTopics, [], listEl);
 }
 
 function setupTopicInputsAndRun(resetDefaults = true) {
-  const topic = handbookTopics[currentTopicIndex];
+  const topic = getNodeByPath(selectedTopicPath);
   if (!topic) return;
 
+  // Breadcrumb
+  const bcEl = document.getElementById('topic-breadcrumb');
+  const crumbs = getBreadcrumbNodes(selectedTopicPath);
+  if (bcEl) {
+    if (crumbs.length > 1 || hasAnyChildren()) {
+      bcEl.classList.remove('hidden');
+      bcEl.innerHTML = '';
+      crumbs.forEach((c, i) => {
+        if (i > 0) {
+          const sep = document.createElement('span');
+          sep.className = 'crumb-sep';
+          sep.textContent = '›';
+          bcEl.appendChild(sep);
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'crumb-item';
+        btn.textContent = c.node.title;
+        if (i === crumbs.length - 1) {
+          btn.classList.add('current');
+          btn.disabled = true;
+        } else {
+          btn.addEventListener('click', () => {
+            stopSimAutoPlay();
+            selectedTopicPath = c.path;
+            expandAncestors(c.path);
+            renderHandbookTopicList();
+            setupTopicInputsAndRun(true);
+          });
+        }
+        bcEl.appendChild(btn);
+      });
+    } else {
+      bcEl.classList.add('hidden');
+    }
+  }
+
   document.getElementById('topic-heading').textContent = topic.title;
-  document.getElementById('topic-complexity').textContent = topic.complexity || topic.formula || '';
+
+  const badgeEl = document.getElementById('topic-complexity');
+  const badgeText = topic.complexity || topic.formula || '';
+  if (topic.formula && !topic.complexity) {
+    badgeEl.innerHTML = formatBadgeFormula(badgeText);
+  } else {
+    badgeEl.textContent = badgeText;
+  }
+  badgeEl.classList.toggle('hidden', !badgeText);
+
   document.getElementById('topic-summary').innerHTML = formatText(topic.summary || '');
+
+  const svgWrap = document.getElementById('topic-svg-wrap');
+  if (svgWrap) {
+    if (topic.svg) {
+      svgWrap.innerHTML = topic.svg;
+      svgWrap.classList.remove('hidden');
+    } else {
+      svgWrap.innerHTML = '';
+      svgWrap.classList.add('hidden');
+    }
+  }
 
   const pointsEl = document.getElementById('topic-key-points');
   pointsEl.innerHTML = '';
@@ -232,13 +482,51 @@ function setupTopicInputsAndRun(resetDefaults = true) {
     pointsEl.appendChild(li);
   });
 
-  const isDsa = !currentSubject || currentSubject.id === 'dsa';
-  const simCard = document.querySelector('#view-handbook .sim-card');
-  if (simCard) {
-    simCard.classList.toggle('hidden', !isDsa);
+  // Thẻ điều hướng các mục con (nếu là nút nhánh cha)
+  const childWrap = document.getElementById('topic-children-wrap');
+  const childGrid = document.getElementById('topic-children-grid');
+  if (childWrap && childGrid) {
+    const kids = Array.isArray(topic.children) ? topic.children : [];
+    if (kids.length > 0) {
+      childGrid.innerHTML = '';
+      kids.forEach((k, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'topic-child-card';
+        const subInfo = Array.isArray(k.children) && k.children.length
+          ? `${k.children.length} mục con →`
+          : (k.complexity ? escapeHtml(k.complexity) : (k.formula ? formatBadgeFormula(k.formula) : 'Xem chi tiết →'));
+        card.innerHTML = `<strong>${escapeHtml(k.title)}</strong><span>${subInfo}</span>`;
+        card.addEventListener('click', () => {
+          stopSimAutoPlay();
+          const nextPath = [...selectedTopicPath, idx];
+          selectedTopicPath = nextPath;
+          expandAncestors(nextPath);
+          renderHandbookTopicList();
+          setupTopicInputsAndRun(true);
+        });
+        childGrid.appendChild(card);
+      });
+      childWrap.classList.remove('hidden');
+    } else {
+      childWrap.classList.add('hidden');
+      childGrid.innerHTML = '';
+    }
   }
 
-  if (!isDsa) {
+  const isDsa = !currentSubject || currentSubject.id === 'dsa';
+  const SIM_SUPPORTED_IDS = new Set([
+    'stack', 'queue', 'binary-search',
+    'selection-sort', 'insertion-sort', 'bubble-sort', 'quick-sort', 'merge-sort', 'heap-sort',
+    'bst', 'avl', 'dfs', 'bfs', 'dijkstra', 'kruskal'
+  ]);
+  const hasSim = isDsa && Boolean(topic.id && SIM_SUPPORTED_IDS.has(topic.id));
+  const simCard = document.querySelector('#view-handbook .sim-card');
+  if (simCard) {
+    simCard.classList.toggle('hidden', !hasSim);
+  }
+
+  if (!hasSim) {
     stopSimAutoPlay();
     generatedSteps = [];
     simStepIndex = 0;
@@ -259,15 +547,6 @@ function setupTopicInputsAndRun(resetDefaults = true) {
     b.classList.toggle('active', b.getAttribute('data-heap-mode') === heapBuildMode);
   });
 
-  const SORTING_TOPIC_IDS = new Set([
-    'selection-sort',
-    'insertion-sort',
-    'bubble-sort',
-    'quick-sort',
-    'heap-sort',
-    'merge-sort',
-    'shell-sort'
-  ]);
   const isSortTopic = SORTING_TOPIC_IDS.has(topic.id);
   if (randomModeSelect) {
     randomModeSelect.classList.toggle('hidden', !isSortTopic);
@@ -309,6 +588,10 @@ function setupTopicInputsAndRun(resetDefaults = true) {
         mainInput.placeholder = 'Mảng cần phân hoạch (VD: 10, 80, 30, 90, 40, 50)';
         mainInput.value = '10, 80, 30, 90, 40, 50';
         break;
+      case 'merge-sort':
+        mainInput.placeholder = 'Mảng cần trộn (VD: 38, 27, 43, 3, 9, 82)';
+        mainInput.value = '38, 27, 43, 3, 9, 82';
+        break;
       case 'heap-sort':
         mainInput.placeholder = 'Mảng cần vun đống (VD: 4, 10, 3, 5, 1, 8)';
         mainInput.value = '4, 10, 3, 5, 1, 8';
@@ -323,11 +606,17 @@ function setupTopicInputsAndRun(resetDefaults = true) {
         break;
       case 'dfs':
       case 'bfs':
+      case 'dijkstra':
         mainInput.placeholder = 'Đỉnh bắt đầu (0 đến 5, VD: 0)';
         mainInput.value = '0';
         break;
+      case 'kruskal':
+        mainInput.placeholder = '7 trọng số cạnh (VD: 4, 2, 5, 3, 1, 8, 6)';
+        mainInput.value = '4, 2, 5, 3, 1, 8, 6';
+        break;
       default:
         mainInput.value = '5, 3, 8, 1, 4';
+        break;
     }
   } else if (topic.id === 'binary-search') {
     targetInput.classList.remove('hidden');
@@ -348,21 +637,11 @@ function buildBalancedQuickSort(sorted) {
 }
 
 function randomizeTopicInputs() {
-  const topic = handbookTopics[currentTopicIndex];
+  const topic = getNodeByPath(selectedTopicPath);
   if (!topic) return;
   const mainInput = document.getElementById('sim-custom-input');
   const targetInput = document.getElementById('sim-target-input');
   const randomModeSelect = document.getElementById('sim-random-mode');
-
-  const SORTING_TOPIC_IDS = new Set([
-    'selection-sort',
-    'insertion-sort',
-    'bubble-sort',
-    'quick-sort',
-    'heap-sort',
-    'merge-sort',
-    'shell-sort'
-  ]);
 
   const randArr = (len, min = 1, max = 50) => {
     const set = new Set();
@@ -387,16 +666,12 @@ function randomizeTopicInputs() {
     let arr;
 
     if (topic.id === 'quick-sort') {
-      // Lomuto lấy phần tử cuối làm pivot: chia đôi cân bằng là Best, đã sắp xếp là Worst
       arr = mode === 'best' ? buildBalancedQuickSort(sortedAsc) : sortedAsc;
     } else if (topic.id === 'heap-sort') {
-      // Mảng giảm dần đã thỏa Max-Heap sẵn (0 swap khi dựng heap)
       arr = mode === 'best' ? [...sortedAsc].reverse() : sortedAsc;
     } else if (topic.id === 'selection-sort' && mode === 'worst') {
-      // Đưa phần tử nhỏ nhất ra cuối để gây tối đa (n - 1) lần đổi chỗ
       arr = [...sortedAsc.slice(1), sortedAsc[0]];
     } else {
-      // Insertion Sort & Bubble Sort: tăng dần là Best, giảm dần là Worst
       arr = mode === 'best' ? sortedAsc : [...sortedAsc].reverse();
     }
 
@@ -413,8 +688,10 @@ function randomizeTopicInputs() {
     targetInput.value = pickExisting
       ? String(arr[Math.floor(Math.random() * arr.length)])
       : String(Math.floor(Math.random() * 60) + 1);
-  } else if (topic.id === 'dfs' || topic.id === 'bfs') {
+  } else if (topic.id === 'dfs' || topic.id === 'bfs' || topic.id === 'dijkstra') {
     mainInput.value = String(Math.floor(Math.random() * 6));
+  } else if (topic.id === 'kruskal') {
+    mainInput.value = Array.from({ length: 7 }, () => Math.floor(Math.random() * 15) + 1).join(', ');
   } else if (topic.id === 'avl' || topic.id === 'bst') {
     mainInput.value = randArr(6, 5, 60).join(', ');
   } else {
@@ -436,7 +713,7 @@ function parseNumberList(raw, fallback, maxLen = 9) {
 }
 
 function buildDynamicSteps(syncInputText = true) {
-  const topic = handbookTopics[currentTopicIndex];
+  const topic = getNodeByPath(selectedTopicPath);
   if (!topic) return;
 
   const rawInput = document.getElementById('sim-custom-input').value;
@@ -471,6 +748,9 @@ function buildDynamicSteps(syncInputText = true) {
     case 'quick-sort':
       generatedSteps = genQuickSortSteps(parseNumberList(rawInput, [10, 80, 30, 90, 40, 50]));
       break;
+    case 'merge-sort':
+      generatedSteps = genMergeSortSteps(parseNumberList(rawInput, [38, 27, 43, 3, 9, 82]));
+      break;
     case 'heap-sort': {
       const arr = parseNumberList(rawInput, [4, 10, 3, 5, 1, 8], 15);
       generatedSteps = window.HeapSim
@@ -496,6 +776,20 @@ function buildDynamicSteps(syncInputText = true) {
     case 'bfs': {
       const start = Math.max(0, Math.min(5, Number(rawInput.trim()) || 0));
       generatedSteps = window.GraphSim ? window.GraphSim.buildBfsSteps(start) : [];
+      break;
+    }
+    case 'dijkstra': {
+      const start = Math.max(0, Math.min(5, Number(rawInput.trim()) || 0));
+      generatedSteps = window.GraphSim?.buildDijkstraSteps
+        ? window.GraphSim.buildDijkstraSteps(start)
+        : [];
+      break;
+    }
+    case 'kruskal': {
+      const weights = parseNumberList(rawInput, [4, 2, 5, 3, 1, 8, 6], 7);
+      generatedSteps = window.GraphSim?.buildKruskalSteps
+        ? window.GraphSim.buildKruskalSteps(weights)
+        : [];
       break;
     }
     default:
@@ -638,7 +932,7 @@ function genBinarySearchSteps(arr, target) {
   return steps;
 }
 
-// 1) SELECTION SORT (CÓ ĐẾM LẦN ĐỔI CHỖ)
+// 1) SELECTION SORT
 function genSelectionSortSteps(inputArr) {
   const a = [...inputArr];
   const n = a.length;
@@ -714,7 +1008,7 @@ function genSelectionSortSteps(inputArr) {
   return steps;
 }
 
-// 2) INSERTION SORT (CÓ ĐẾM LẦN DỊCH / CHÈN)
+// 2) INSERTION SORT
 function genInsertionSortSteps(inputArr) {
   const a = [...inputArr];
   const n = a.length;
@@ -778,7 +1072,7 @@ function genInsertionSortSteps(inputArr) {
   return steps;
 }
 
-// 3) BUBBLE SORT (CÓ ĐẾM LẦN ĐỔI CHỖ)
+// 3) BUBBLE SORT
 function genBubbleSortSteps(inputArr) {
   const a = [...inputArr];
   const n = a.length;
@@ -854,7 +1148,7 @@ function genBubbleSortSteps(inputArr) {
   return steps;
 }
 
-// 4) QUICK SORT LOMUTO (CÓ ĐẾM LẦN ĐỔI CHỖ)
+// 4) QUICK SORT LOMUTO
 function genQuickSortSteps(inputArr) {
   const a = [...inputArr];
   const steps = [];
@@ -927,7 +1221,62 @@ function genQuickSortSteps(inputArr) {
   return steps;
 }
 
-// 5) HEAP SORT (CÓ ĐẾM LẦN ĐỔI CHỖ - DỰ PHÒNG NẾU KHÔNG CÓ HeapSim)
+// 5) MERGE SORT
+function genMergeSortSteps(inputArr) {
+  const a = [...inputArr];
+  const steps = [];
+  let mergeOps = 0;
+
+  const snap = (leftIdx = [], rightIdx = [], doneRange = [-1, -1], desc = '') => {
+    steps.push({
+      isSort: true,
+      swapCount: mergeOps,
+      cells: a.map((v, idx) => ({
+        value: `${v}`,
+        state:
+          idx >= doneRange[0] && idx <= doneRange[1]
+            ? 'done'
+            : leftIdx.includes(idx)
+            ? 'active'
+            : rightIdx.includes(idx)
+            ? 'compare'
+            : ''
+      })),
+      description: desc
+    });
+  };
+
+  snap([], [], [-1, -1], `Mảng ban đầu: **[${a.join(', ')}]**. Chia đôi đệ quy rồi trộn từng cặp đoạn đã sắp xếp.`);
+
+  function sort(l, r) {
+    if (l >= r) return;
+    const m = Math.floor((l + r) / 2);
+    sort(l, m);
+    sort(m + 1, r);
+
+    const leftIdx = Array.from({ length: m - l + 1 }, (_, k) => l + k);
+    const rightIdx = Array.from({ length: r - m }, (_, k) => m + 1 + k);
+    snap(leftIdx, rightIdx, [-1, -1], `Trộn đoạn trái \`[${l}..${m}]\` với đoạn phải \`[${m + 1}..${r}]\`.`);
+
+    const L = a.slice(l, m + 1);
+    const R = a.slice(m + 1, r + 1);
+    let i = 0, j = 0, k = l;
+    while (i < L.length && j < R.length) {
+      a[k++] = L[i] <= R[j] ? L[i++] : R[j++];
+      mergeOps++;
+    }
+    while (i < L.length) { a[k++] = L[i++]; mergeOps++; }
+    while (j < R.length) { a[k++] = R[j++]; mergeOps++; }
+
+    snap([], [], [l, r], `Đã trộn xong đoạn \`[${l}..${r}]\` → **[${a.slice(l, r + 1).join(', ')}]** (số lượt ghi: **${mergeOps}**).`);
+  }
+
+  sort(0, a.length - 1);
+  snap([], [], [0, a.length - 1], `Hoàn tất **Merge Sort**: **[${a.join(', ')}]**.`);
+  return steps;
+}
+
+// 6) HEAP SORT DỰ PHÒNG
 function genHeapSortSteps(inputArr) {
   const a = [...inputArr];
   const n = a.length;
@@ -1080,9 +1429,17 @@ function toggleSimAutoPlay() {
 }
 
 // ===== TẢI CÂU HỎI & BẮT ĐẦU LÀM BÀI =====
+const POSITION_DEPENDENT_OPTION_RE = /(tất cả các (phương án|đáp án|cách|ý)|tất cả (phương án|đáp án)|các phương án trên|phương án trên|đáp án trên|cách trên|câu trên|cả [a-d] và [a-d]|cả [23] (phương án|đáp án))/i;
+
+function shouldPreserveOptionOrder(q) {
+  if (q && q.noShuffleOptions) return true;
+  return Array.isArray(q && q.options) && q.options.some(opt => POSITION_DEPENDENT_OPTION_RE.test(String(opt)));
+}
+
 async function startQuizChapter(chapter) {
   try {
     const res = await fetch(chapter.file);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     initQuiz(data, `${currentSubject.name} - ${chapter.title}`);
   } catch (err) {
@@ -1094,7 +1451,11 @@ async function startQuizChapter(chapter) {
 async function startQuizAll(sub) {
   try {
     const allData = await Promise.all(
-      sub.chapters.map(c => fetch(c.file).then(r => r.json()))
+      sub.chapters.map(async c => {
+        const res = await fetch(c.file);
+        if (!res.ok) throw new Error(`HTTP ${res.status} (${c.file})`);
+        return res.json();
+      })
     );
     const merged = allData.flat();
     initQuiz(merged, `${sub.name} - Tất cả các chương`);
@@ -1107,7 +1468,11 @@ async function startQuizAll(sub) {
 async function startQuizWrongSaved(sub, wrongIds) {
   try {
     const allData = await Promise.all(
-      sub.chapters.map(c => fetch(c.file).then(r => r.json()))
+      sub.chapters.map(async c => {
+        const res = await fetch(c.file);
+        if (!res.ok) throw new Error(`HTTP ${res.status} (${c.file})`);
+        return res.json();
+      })
     );
     const filtered = allData.flat().filter(q => wrongIds.includes(q.id));
     if (filtered.length === 0) {
@@ -1117,6 +1482,7 @@ async function startQuizWrongSaved(sub, wrongIds) {
     initQuiz(filtered, `${sub.name} - Câu hay sai`);
   } catch (err) {
     alert('Lỗi khi tải các câu hay sai.');
+    console.error(err);
   }
 }
 
@@ -1135,6 +1501,7 @@ function initQuiz(rawQuestions, title) {
 
   if (shuffleA) {
     questions.forEach(q => {
+      if (shouldPreserveOptionOrder(q)) return;
       const mapped = q.options.map((text, idx) => ({
         text,
         isCorrect: idx === q.answer
@@ -1175,7 +1542,7 @@ function renderQuestion() {
     if (q.image.trim().startsWith('<svg')) {
       imgEl.innerHTML = q.image;
     } else {
-      imgEl.innerHTML = `<img src="${q.image}" alt="Hình minh họa" style="max-width:100%; border-radius:8px;">`;
+      imgEl.innerHTML = `<img src="${q.image}" alt="Hình minh họa">`;
     }
     imgEl.style.display = 'block';
   } else {
@@ -1229,11 +1596,7 @@ function renderQuestion() {
   document.getElementById('btn-next').disabled = currentIndex === questions.length - 1;
 
   const btnSubmit = document.getElementById('btn-submit');
-  if (isReviewMode) {
-    btnSubmit.textContent = 'Xem lại điểm';
-  } else {
-    btnSubmit.textContent = 'Kết thúc';
-  }
+  btnSubmit.textContent = isReviewMode ? 'Xem lại điểm' : 'Kết thúc';
   btnSubmit.classList.remove('hidden');
 
   renderMath(document.querySelector('.quiz-main'));
@@ -1300,6 +1663,13 @@ function renderPalette() {
 
 // ===== NỘP BÀI & KẾT QUẢ =====
 function submitQuiz() {
+  if (quizMode === 'exam') {
+    const unanswered = userAnswers.filter(a => a === null).length;
+    if (unanswered > 0 && !confirm(`Bạn còn ${unanswered} câu chưa trả lời. Bạn vẫn muốn nộp bài chứ?`)) {
+      return;
+    }
+  }
+
   stopTimer();
   let correctCount = 0;
 
@@ -1358,25 +1728,43 @@ function resetTimer() {
 }
 
 // ===== LƯU CÂU HAY SAI (LOCALSTORAGE) =====
+function readWrongQuestionsStore() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem('wrong_questions') || '{}');
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch (err) {
+    console.warn('Không thể đọc danh sách câu sai từ localStorage:', err);
+    return {};
+  }
+}
+
+function writeWrongQuestionsStore(data) {
+  try {
+    localStorage.setItem('wrong_questions', JSON.stringify(data));
+  } catch (err) {
+    console.warn('Không thể lưu danh sách câu sai vào localStorage:', err);
+  }
+}
+
 function getWrongIds(subjectId) {
-  const data = JSON.parse(localStorage.getItem('wrong_questions') || '{}');
-  return data[subjectId] || [];
+  const data = readWrongQuestionsStore();
+  return Array.isArray(data[subjectId]) ? data[subjectId] : [];
 }
 
 function saveWrongId(subjectId, qId) {
-  const data = JSON.parse(localStorage.getItem('wrong_questions') || '{}');
-  if (!data[subjectId]) data[subjectId] = [];
+  const data = readWrongQuestionsStore();
+  if (!Array.isArray(data[subjectId])) data[subjectId] = [];
   if (!data[subjectId].includes(qId)) {
     data[subjectId].push(qId);
-    localStorage.setItem('wrong_questions', JSON.stringify(data));
+    writeWrongQuestionsStore(data);
   }
 }
 
 function removeWrongId(subjectId, qId) {
-  const data = JSON.parse(localStorage.getItem('wrong_questions') || '{}');
-  if (data[subjectId]) {
+  const data = readWrongQuestionsStore();
+  if (Array.isArray(data[subjectId])) {
     data[subjectId] = data[subjectId].filter(id => id !== qId);
-    localStorage.setItem('wrong_questions', JSON.stringify(data));
+    writeWrongQuestionsStore(data);
   }
 }
 
@@ -1402,7 +1790,14 @@ function renderMath(el) {
 
 // ===== GẮN SỰ KIỆN NÚT BẤM & BÀN PHÍM =====
 function bindEvents() {
-  document.getElementById('btn-home').addEventListener('click', () => showView('home'));
+  const btnHome = document.getElementById('btn-home');
+  btnHome.addEventListener('click', () => showView('home'));
+  btnHome.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      showView('home');
+    }
+  });
   document.getElementById('btn-back-home').addEventListener('click', () => showView('home'));
   document.getElementById('btn-back-subject').addEventListener('click', () => openSubject(currentSubject));
   document.getElementById('btn-back-subject-from-handbook').addEventListener('click', () => openSubject(currentSubject));
@@ -1410,8 +1805,17 @@ function bindEvents() {
 
   document.querySelectorAll('input[name="quiz-mode"]').forEach(radio => {
     radio.addEventListener('change', () => {
-      renderSubjectContentByMode();
+      renderChapterList();
     });
+  });
+
+  document.getElementById('btn-toggle-all-tree')?.addEventListener('click', () => {
+    const allKeys = collectParentKeys(handbookTopics);
+    const allOpen = allKeys.length > 0 && allKeys.every(k => expandedTreePaths.has(k));
+    expandedTreePaths.clear();
+    if (!allOpen) allKeys.forEach(k => expandedTreePaths.add(k));
+    expandAncestors(selectedTopicPath);
+    renderHandbookTopicList();
   });
 
   // Mẫu xoay nhanh cho cây AVL
@@ -1448,7 +1852,6 @@ function bindEvents() {
 
   // Điều khiển sổ tay mô phỏng động
   document.getElementById('btn-sim-random').addEventListener('click', randomizeTopicInputs);
-
   document.getElementById('sim-random-mode')?.addEventListener('change', () => {
     randomizeTopicInputs();
   });
@@ -1502,11 +1905,22 @@ function bindEvents() {
     const current = document.documentElement.getAttribute('data-theme');
     const next = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    btnTheme.textContent = next === 'dark' ? '☀️' : '🌙';
+    try {
+      localStorage.setItem('theme', next);
+    } catch (err) {
+      console.warn('Không thể lưu theme vào localStorage:', err);
+    }
+    updateThemeIcon(next);
   });
 
   searchInput.addEventListener('input', (e) => {
+    const inActiveQuiz = !views.quiz.classList.contains('hidden') && !isReviewMode && userAnswers.some(a => a !== null);
+    if (inActiveQuiz && !confirm('Bạn đang làm bài. Thoát ra để tìm kiếm môn học?')) {
+      e.target.value = '';
+      e.target.blur();
+      return;
+    }
+
     const keyword = e.target.value.toLowerCase().trim();
     const filtered = subjects.filter(s =>
       s.name.toLowerCase().includes(keyword) ||
@@ -1588,12 +2002,37 @@ function bindEvents() {
   });
 }
 
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatBadgeFormula(str) {
+  if (!str) return '';
+  return escapeHtml(str)
+    .replace(/_{([^}]+)}/g, '<sub>$1</sub>')
+    .replace(/_([A-Za-z0-9γ+\-]+)/g, '<sub>$1</sub>')
+    .replace(/\^{([^}]+)}/g, '<sup>$1</sup>')
+    .replace(/\^([A-Za-z0-9+\-]+)/g, '<sup>$1</sup>');
+}
+
 function formatText(str) {
   if (!str) return '';
   return str
-    .replace(/`([^`]+)`/g, (_, code) => {
-      const safe = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      return `<code style="background:#1e293b;padding:2px 6px;border-radius:4px;color:#38bdf8;font-family:monospace">${safe}</code>`;
+    .split(/(`[^`]+`|\$\$[\s\S]*?\$\$|\$[^$]+\$)/g)
+    .map(part => {
+      if (!part) return '';
+      if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
+        return `<code class="inline-code">${escapeHtml(part.slice(1, -1))}</code>`;
+      }
+      if ((part.startsWith('$$') && part.endsWith('$$')) || (part.startsWith('$') && part.endsWith('$'))) {
+        return escapeHtml(part);
+      }
+      return escapeHtml(part).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     })
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    .join('');
 }
