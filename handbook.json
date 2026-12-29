@@ -1,0 +1,227 @@
+[
+  {
+    "chapter": "Ch.1",
+    "title": "Độ phức tạp & Đệ quy",
+    "complexity": "Big-O | Master Theorem",
+    "summary": "Đánh giá thời gian chạy, không gian bộ nhớ của thuật toán và kỹ thuật phân rã bài toán bằng đệ quy.",
+    "children": [
+      {
+        "title": "Đánh giá độ phức tạp (Big-O)",
+        "complexity": "O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ)",
+        "summary": "Ký hiệu $O(\\cdot)$ biểu diễn cận trên tăng trưởng của số phép toán khi kích thước dữ liệu $n \\to \\infty$.",
+        "keyPoints": [
+          "**Quy tắc bỏ hằng số & bậc thấp:** $3n^2 + 5n + 10 \\Rightarrow O(n^2)$.",
+          "**Vòng lặp lồng nhau:** 2 vòng lặp phụ thuộc $n$ cho $O(n^2)$; chia đôi liên tiếp ($n, n/2, n/4, \\dots$) cho $O(\\log n)$.",
+          "**Định lý Thợ (Master):** $T(n) = aT(n/b) + f(n)$ dùng để giải nhanh các thuật toán chia để trị như Merge Sort, Binary Search."
+        ]
+      },
+      {
+        "title": "Đệ quy & Chia để trị",
+        "complexity": "Base case + Recursive step",
+        "summary": "Hàm tự gọi lại chính nó trên bài toán con nhỏ hơn cho tới khi chạm điều kiện dừng.",
+        "keyPoints": [
+          "**2 thành phần bắt buộc:** Trường hợp cơ sở (`base case`) để dừng và bước gọi đệ quy tiến dần về `base case`.",
+          "**Chi phí bộ nhớ:** Mỗi lần gọi lưu khung ngăn xếp (`Call Stack`), dễ gây tràn stack nếu độ sâu đệ quy quá lớn."
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": "Ch.2",
+    "title": "Cấu trúc dữ liệu tuyến tính",
+    "complexity": "Stack | Queue | Linked List",
+    "summary": "Các cấu trúc lưu trữ tuần tự cơ bản; chọn **Stack** hoặc **Queue** để chạy mô phỏng từng bước.",
+    "children": [
+      {
+        "id": "stack",
+        "title": "Ngăn xếp (Stack - LIFO)",
+        "complexity": "push / pop / peek: O(1)",
+        "summary": "Cấu trúc vào sau ra trước (**Last-In, First-Out**): mọi thao tác thêm và lấy đều thực hiện ở đỉnh (`top`).",
+        "keyPoints": [
+          "`push(x)`: Đẩy phần tử vào đỉnh ngăn xếp.",
+          "`pop()`: Lấy và xóa phần tử ở đỉnh ngăn xếp.",
+          "**Ứng dụng:** Khử đệ quy, duyệt DFS, chuyển biểu thức trung tố sang hậu tố (RPN), kiểm tra ngoặc hợp lệ."
+        ]
+      },
+      {
+        "id": "queue",
+        "title": "Hàng đợi (Queue - FIFO)",
+        "complexity": "enqueue / dequeue: O(1)",
+        "summary": "Cấu trúc vào trước ra trước (**First-In, First-Out**): thêm ở cuối (`rear`) và lấy ra ở đầu (`front`).",
+        "keyPoints": [
+          "`enqueue(x)`: Thêm phần tử vào cuối hàng đợi.",
+          "`dequeue()`: Lấy phần tử ở đầu hàng đợi ra.",
+          "**Ứng dụng:** Duyệt đồ thị theo chiều rộng (**BFS**), lập lịch CPU, hàng đợi xử lý tác vụ."
+        ]
+      },
+      {
+        "title": "Danh sách liên kết (Linked List)",
+        "complexity": "Chèn/Xóa tại nút biết trước: O(1) | Truy cập: O(n)",
+        "summary": "Gồm các nút (`Node`) liên kết qua con trỏ, không đòi hỏi vùng nhớ liên tục như mảng.",
+        "keyPoints": [
+          "**Ưu điểm:** Thêm/xóa ở đầu hoặc sau một nút chỉ tốn $O(1)$ đổi con trỏ.",
+          "**Nhược điểm:** Không truy cập ngẫu nhiên theo chỉ số `a[i]` được, phải duyệt tuần tự $O(n)$."
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": "Ch.3",
+    "title": "Tìm kiếm & Sắp xếp",
+    "complexity": "Binary Search | 6 thuật toán Sort",
+    "summary": "Tổng hợp thuật toán tìm kiếm và nhánh các thuật toán sắp xếp phổ biến kèm mô phỏng Normal / Best case / Worst case.",
+    "children": [
+      {
+        "id": "binary-search",
+        "title": "Binary Search (Tìm kiếm nhị phân)",
+        "complexity": "O(log n)",
+        "summary": "Liên tục so sánh `target` với phần tử giữa `M = (L + R) / 2` để loại bỏ một nửa mảng sau mỗi bước.",
+        "keyPoints": [
+          "**Điều kiện bắt buộc:** Mảng đầu vào phải **đã được sắp xếp** theo thứ tự.",
+          "**Tốt nhất:** $O(1)$ khi phần tử giữa đầu tiên chính là `target`."
+        ]
+      },
+      {
+        "title": "Thuật toán Sắp xếp (Sorting)",
+        "complexity": "O(n²) và O(n log n)",
+        "summary": "Chọn từng thuật toán sắp xếp bên dưới để xem lý thuyết, so sánh ổn định (`stable`) và chạy mô phỏng.",
+        "children": [
+          {
+            "id": "selection-sort",
+            "title": "Selection Sort (Sắp xếp lựa chọn)",
+            "complexity": "Best/Avg/Worst: O(n²) | Space: O(1)",
+            "summary": "Mỗi lượt tìm phần tử nhỏ nhất trong đoạn chưa sắp xếp và đổi chỗ về đầu đoạn đó.",
+            "keyPoints": [
+              "**Số lần đổi chỗ ít:** Tối đa $n - 1$ lần đổi chỗ.",
+              "**Không ổn định** (trên cài đặt hoán đổi trực tiếp) và luôn duyệt $O(n^2)$ phép so sánh."
+            ]
+          },
+          {
+            "id": "insertion-sort",
+            "title": "Insertion Sort (Sắp xếp chèn)",
+            "complexity": "Best: O(n) | Worst: O(n²) | Stable",
+            "summary": "Lấy từng phần tử `key` chèn vào đúng vị trí trong đoạn đã sắp xếp phía bên trái.",
+            "keyPoints": [
+              "**Hiệu quả trên mảng gần như đã sắp xếp:** Khi mảng tăng dần, vòng lặp trong dừng ngay → $O(n)$.",
+              "**Ổn định (`stable`)** và sắp xếp tại chỗ (`in-place`)."
+            ]
+          },
+          {
+            "id": "bubble-sort",
+            "title": "Bubble Sort (Sắp xếp nổi bọt)",
+            "complexity": "Best: O(n) | Worst: O(n²) | Stable",
+            "summary": "So sánh từng cặp phần tử kề nhau và đổi chỗ nếu sai thứ tự để phần tử lớn nổi dần về cuối.",
+            "keyPoints": [
+              "**Cờ tối ưu `swapped`:** Nếu một lượt không có hoán đổi nào thì dừng sớm ngay ($O(n)$ ở Best case).",
+              "**Ổn định (`stable`)**, dễ cài đặt nhưng chậm với dữ liệu lớn."
+            ]
+          },
+          {
+            "id": "quick-sort",
+            "title": "Quick Sort (Phân hoạch Lomuto)",
+            "complexity": "Avg: O(n log n) | Worst: O(n²)",
+            "summary": "Chọn `pivot` (ở cuối đoạn trong Lomuto), đưa các phần tử $\\le$ `pivot` sang trái và $>$ `pivot` sang phải rồi đệ quy.",
+            "keyPoints": [
+              "**Best / Average:** `pivot` chia mảng thành 2 phần cân bằng → $O(n \\log n)$.",
+              "**Worst case với Lomuto:** Mảng đã sắp xếp (tăng hoặc giảm) khiến `pivot` luôn là cực trị → $O(n^2)$."
+            ]
+          },
+          {
+            "id": "merge-sort",
+            "title": "Merge Sort (Sắp xếp trộn)",
+            "complexity": "Best/Avg/Worst: O(n log n) | Space: O(n) | Stable",
+            "summary": "Chia đôi mảng thành hai nửa, đệ quy sắp xếp từng nửa rồi trộn (`merge`) hai mảng đã có thứ tự.",
+            "keyPoints": [
+              "**Ổn định về thời gian:** Luôn đạt $O(n \\log n)$ ở mọi trường hợp (kể cả Worst case).",
+              "**Đánh đổi bộ nhớ:** Cần mảng phụ $O(n)$ để trộn hai nửa."
+            ]
+          },
+          {
+            "id": "heap-sort",
+            "title": "Heap Sort (Sắp xếp vun đống)",
+            "complexity": "Best/Avg/Worst: O(n log n) | Space: O(1)",
+            "summary": "Dựng cây nhị phân **Max-Heap** (cha $\\ge$ con), sau đó lần lượt đưa gốc lớn nhất về cuối mảng và `siftDown`.",
+            "keyPoints": [
+              "**Dựng Heap:** `Sift-down` (Floyd) tốn $O(n)$, nhanh hơn `Sift-up` ($O(n \\log n)$).",
+              "**Sắp xếp tại chỗ (`in-place`):** Không cần mảng phụ $O(n)$ như Merge Sort."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": "Ch.4",
+    "title": "Cây (Trees)",
+    "complexity": "BST | AVL",
+    "summary": "Cấu trúc dữ liệu phân cấp; nhấn vào từng loại cây để xem mô phỏng trực quan bằng SVG.",
+    "children": [
+      {
+        "id": "bst",
+        "title": "Binary Search Tree (Cây BST)",
+        "complexity": "Avg: O(log n) | Worst (lệch): O(n)",
+        "summary": "Mọi nút thỏa tính chất: khóa nhánh trái $<$ nút gốc $<$ khóa nhánh phải.",
+        "keyPoints": [
+          "**Duyệt trung tố (`In-order`):** Trái → Gốc → Phải luôn cho dãy giá trị **tăng dần**.",
+          "**Hạn chế:** Nếu chèn dãy tăng/giảm dần, cây bị suy biến thành danh sách liên kết cao $O(n)$."
+        ]
+      },
+      {
+        "id": "avl",
+        "title": "Cây cân bằng AVL",
+        "complexity": "Tìm / Chèn / Xóa: O(log n)",
+        "summary": "Cây BST tự cân bằng sao cho hệ số cân bằng $BF = h(\\text{trái}) - h(\\text{phải}) \\in \\{-1, 0, +1\\}$ tại mọi nút.",
+        "keyPoints": [
+          "**Xoay đơn:** `LL` → xoay phải; `RR` → xoay trái.",
+          "**Xoay kép:** `LR` → xoay trái con trái rồi xoay phải gốc; `RL` → xoay phải con phải rồi xoay trái gốc."
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": "Ch.5",
+    "title": "Đồ thị (Graphs)",
+    "complexity": "DFS | BFS | Dijkstra | Kruskal",
+    "summary": "Các thuật toán duyệt đồ thị cơ bản, tìm đường đi ngắn nhất và cây khung nhỏ nhất.",
+    "children": [
+      {
+        "id": "dfs",
+        "title": "DFS (Duyệt theo chiều sâu)",
+        "complexity": "O(V + E)",
+        "summary": "Đi sâu hết mức theo một nhánh cho tới khi gặp ngõ cụt rồi quay lui (`backtrack`) bằng đệ quy / Stack.",
+        "keyPoints": [
+          "**Ứng dụng:** Kiểm tra liên thông, phát hiện chu trình, sắp xếp tô-pô (`Topological Sort`)."
+        ]
+      },
+      {
+        "id": "bfs",
+        "title": "BFS (Duyệt theo chiều rộng)",
+        "complexity": "O(V + E)",
+        "summary": "Dùng hàng đợi (`Queue`) để loang theo từng lớp khoảng cách tính từ đỉnh xuất phát.",
+        "keyPoints": [
+          "**Ứng dụng:** Tìm đường đi ngắn nhất (ít cạnh nhất) trên **đồ thị không trọng số**."
+        ]
+      },
+      {
+        "id": "dijkstra",
+        "title": "Dijkstra (Đường đi ngắn nhất)",
+        "complexity": "O((V + E) log V)",
+        "summary": "Tìm đường đi ngắn nhất từ một đỉnh nguồn tới mọi đỉnh còn lại trên đồ thị **trọng số không âm** bằng kỹ thuật nới lỏng cạnh (`relaxation`).",
+        "keyPoints": [
+          "**Bước lặp tham lam:** Chọn đỉnh `u` chưa chốt có `dist[u]` nhỏ nhất, chốt `u` và cập nhật `dist[v] = min(dist[v], dist[u] + w(u, v))`.",
+          "**Lưu ý:** Không áp dụng được nếu đồ thị có **cạnh trọng số âm** (khi đó dùng Bellman-Ford)."
+        ]
+      },
+      {
+        "id": "kruskal",
+        "title": "Kruskal (Cây khung nhỏ nhất - MST)",
+        "complexity": "O(E log E)",
+        "summary": "Sắp xếp tất cả các cạnh theo trọng số tăng dần, lần lượt chọn cạnh nhỏ nhất nếu nó **không tạo chu trình** (kiểm tra bằng Disjoint Set / Union-Find).",
+        "keyPoints": [
+          "**Điều kiện dừng:** Đủ $V - 1$ cạnh (với đồ thị liên thông $V$ đỉnh).",
+          "**Khác với Prim:** Kruskal xét theo **cạnh toàn cục** (rất hợp đồ thị thưa), còn Prim mở rộng từ một đỉnh."
+        ]
+      }
+    ]
+  }
+]

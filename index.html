@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ôn Tập Cơ Sở Ngành</title>
+  <title>DCDAHN Study - Ôn Tập Cơ Sở Ngành</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M26 15v5M6 15l10-5 10 5-10 5zM10 17v4c2.5 2.5 9.5 2.5 12 0v-4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
 
   <!-- Thư viện hiển thị công thức toán học (KaTeX) -->
@@ -18,10 +27,18 @@
 <body>
   <!-- Thanh điều hướng trên cùng -->
   <header class="navbar">
-    <div class="nav-brand" id="btn-home">🏛️</div>
+        <div class="nav-brand" id="btn-home" role="button" tabindex="0" title="Về Trang chủ">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </span>
+      <span class="brand-name">DCDAHN <span class="brand-tag">Study</span></span>
+    </div>
     <div class="nav-actions">
       <input type="text" id="search-input" placeholder="Tìm kiếm môn học..." autocomplete="off">
-      <button id="btn-theme" title="Đổi giao diện Sáng/Tối">🌙</button>
+        <button id="btn-theme" title="Đổi giao diện Sáng/Tối" aria-label="Đổi giao diện Sáng/Tối"></button>
     </div>
   </header>
 
@@ -60,23 +77,33 @@
     <!-- 2B. TRANG SỔ TAY & CHẠY MÔ TẢ THUẬT TOÁN -->
     <section id="view-handbook" class="view hidden">
       <button class="btn-back" id="btn-back-subject-from-handbook">← Quay lại môn học</button>
-      <h2 id="handbook-title">Sổ tay thuật toán</h2>
+      <h2 id="handbook-title">Sổ tay</h2>
       <p id="handbook-subtitle" class="subtitle"></p>
 
       <div class="handbook-layout">
         <aside class="handbook-sidebar">
-          <h4>Chủ đề & Thuật toán</h4>
+          <div class="handbook-sidebar-head">
+            <h4>Mục lục sổ tay</h4>
+            <button type="button" id="btn-toggle-all-tree" class="btn-tiny hidden">Mở hết</button>
+          </div>
           <div id="handbook-topic-list" class="handbook-topic-list"></div>
         </aside>
 
         <div class="handbook-main">
           <div class="handbook-card">
+            <nav id="topic-breadcrumb" class="topic-breadcrumb hidden" aria-label="Đường dẫn mục"></nav>
             <div class="handbook-header">
-              <h3 id="topic-heading">Chọn một thuật toán</h3>
-              <span id="topic-complexity" class="complexity-badge"></span>
+              <h3 id="topic-heading">Chọn một chủ đề</h3>
+              <span id="topic-complexity" class="complexity-badge hidden"></span>
             </div>
             <p id="topic-summary" class="topic-summary"></p>
+            <div id="topic-svg-wrap" class="topic-svg-wrap hidden"></div>
             <ul id="topic-key-points" class="topic-points"></ul>
+
+            <div id="topic-children-wrap" class="topic-children-wrap hidden">
+              <div class="topic-children-title">Các mục trong phần này</div>
+              <div id="topic-children-grid" class="topic-children-grid"></div>
+            </div>
           </div>
 
           <div class="handbook-card sim-card">
@@ -96,7 +123,10 @@
                 <option value="best">Best case</option>
                 <option value="worst">Worst case</option>
               </select>
-              <button id="btn-sim-random" class="btn-secondary btn-small">🎲 Ngẫu nhiên</button>
+              <button id="btn-sim-random" class="btn-secondary btn-small">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                Ngẫu nhiên
+              </button>
             </div>
 
             <div id="sim-avl-presets" class="sim-presets hidden">
@@ -116,10 +146,10 @@
             <div id="sim-step-desc" class="sim-step-desc"></div>
 
             <div class="sim-controls">
-              <button id="btn-sim-prev" class="btn-nav">←</button>
+              <button id="btn-sim-prev" class="btn-nav" aria-label="Bước trước">←</button>
               <button id="btn-sim-play" class="btn-primary">Chạy</button>
               <button id="btn-sim-reset" class="btn-secondary">Đặt lại</button>
-              <button id="btn-sim-next" class="btn-nav">→</button>
+              <button id="btn-sim-next" class="btn-nav" aria-label="Bước tiếp theo">→</button>
             </div>
           </div>
         </div>
@@ -144,7 +174,12 @@
         <div class="quiz-main">
           <div class="question-meta">
             <span id="question-counter">Câu 1 / 10</span>
-            <button id="btn-flag" class="btn-small">🚩</button>
+              <button id="btn-flag" class="btn-small" title="Đánh dấu câu hỏi" aria-label="Đánh dấu câu hỏi">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                <line x1="4" y1="22" x2="4" y2="15"/>
+              </svg>
+            </button>
           </div>
 
           <div id="question-text" class="question-text"></div>
@@ -159,8 +194,8 @@
           </div>
 
           <div class="quiz-nav">
-            <button id="btn-prev" class="btn-nav">←</button>
-            <button id="btn-next" class="btn-nav">→</button>
+            <button id="btn-prev" class="btn-nav" aria-label="Câu trước">←</button>
+            <button id="btn-next" class="btn-nav" aria-label="Câu tiếp theo">→</button>
           </div>
         </div>
 
